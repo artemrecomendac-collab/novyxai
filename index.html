@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Novyx — Terminal coding assistant for Ollama and cloud models</title>
+<meta name="description" content="Plan edits, review patches and preview a site in your terminal. Run Novyx with npx and choose Ollama, Gemini, OpenRouter or another provider.">
+<meta property="og:title" content="Novyx — A coding assistant for your terminal"><meta property="og:description" content="Build a timer, review a patch and preview it with Novyx. Get started with npx novyxai.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23155642' d='M1 31V1H9L23 18V1H31V31H23L9 14V31Z'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#142620;font:17px/1.5 Arial,sans-serif}main,header,footer{width:min(1180px,90%);margin:auto}header,nav,footer,.bar,.copy,.tabs{display:flex;align-items:center;justify-content:space-between;gap:22px}header,footer{padding:22px 0;font-size:15px}header,.bar,.row{border-bottom:1px solid #bbc3bc}a{color:inherit;text-underline-offset:4px}nav a,.brand{text-decoration:none}a:hover{text-decoration:underline}.brand{display:flex;align-items:center;gap:9px;font-size:26px;font-weight:bold;letter-spacing:-1.2px}.brand svg{width:31px;height:31px}
+.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%;padding:clamp(60px,8vw,115px) 0}h1,h2,h3,p{margin:0}h1,h2{letter-spacing:-.066em;line-height:1;font-weight:600}h1{font-size:clamp(54px,6.3vw,88px);margin:20px 0 24px}h2{font-size:clamp(42px,5vw,68px)}h3{font-size:23px;letter-spacing:-.035em}p{color:#465850;max-width:46ch}.lead{font-size:20px;line-height:1.45}.small,code,button,.term,.label{font:15px/1.55 Consolas,'Courier New',monospace}.label,.small{font-size:13px}.label{color:#16634a;font-weight:bold}.copy{margin:30px 0 12px;background:#143d32;color:white;width:100%;max-width:380px;padding:9px 9px 9px 20px;border-radius:7px;gap:8px}.copy code{font-size:17px}.copy code:before{content:'$ ';color:#afe5ab}button{cursor:pointer;border:0;color:inherit;background:transparent;padding:10px 14px;border-radius:4px}.copy button,.tabs button[aria-pressed=true]{background:#cdf596;color:#132b20}button:hover{box-shadow:inset 0 0 0 1px currentColor}.term{background:#101f1c;color:#edf6ea;border-radius:12px;overflow:hidden;box-shadow:0 19px 34px #1835281a;min-width:0}.bar{padding:16px 22px;border-color:#364940;color:#bbcec3;font-size:13px}.art{width:100%;height:136px;display:block}.screen{padding:0 26px 22px;min-height:205px;overflow-wrap:anywhere;white-space:pre-wrap}.screen b{color:#cdf596}.tabs{border-top:1px solid #364940;gap:4px;padding:12px;justify-content:flex-start}.tabs button{font-size:14px}.guide{padding:56px 0 78px;border-top:1px solid #bbc3bc;display:grid;grid-template-columns:2fr 3fr;gap:6%}.row{padding:21px 0}.row:first-child{padding-top:0}.row p{margin-top:7px;max-width:58ch}p code{color:#135239;background:#e3e9de;padding:2px 4px}footer{border-top:1px solid #bbc3bc;flex-wrap:wrap}
+@media(max-width:850px){.hero,.guide{grid-template-columns:1fr;gap:40px}main,header,footer{width:min(90%,610px)}header nav{gap:14px}.lead{font-size:18px}.hero{padding:48px 0}.screen{font-size:14px;padding:0 16px 16px;min-height:235px}.tabs button{padding:9px}.art{height:108px}}
+@media(max-width:430px){header nav a:first-child{display:none}.brand{font-size:22px}h1{font-size:49px}.tabs button{font-size:13px;padding:8px 6px}}
+</style></head><body>
+<header><a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#155642" d="M1 31V1H9L23 18V1H31V31H23L9 14V31Z"/><path fill="#69a55f" d="M13 1H19V8Z M13 24L19 31H13Z"/></svg>Novyx</a><nav><a href="#start">Quick start</a><a href="https://github.com/artemrecomendac-collab/novyxai#readme">Docs</a><a href="https://github.com/artemrecomendac-collab/novyxai">GitHub ↗</a></nav></header>
+<main><section class="hero"><div><a class="label" href="https://www.npmjs.com/package/novyxai">novyxai / v0.2.0 · alpha</a>
+<h1>From prompt<br>to patch.</h1><p class="lead">A coding assistant for your terminal. Choose a local or cloud model, review the changes and decide what runs.</p>
+<div class="copy"><code id="cmd">npx novyxai</code><button id="copy" aria-live="polite">Copy</button></div><p class="small">Requires <a href="https://nodejs.org/">Node.js 22.18+</a> · <a href="#start">Setup guide ↓</a></p></div>
+<div class="term"><div class="bar"><span>~/timer</span><span>Novyx · example</span></div>
+<svg class="art" viewBox="0 0 500 140" aria-hidden="true"><defs><pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#40534b"/></pattern></defs><rect width="500" height="140" fill="url(#dots)"/><g id="waves" fill="none"></g></svg>
+<div class="screen" aria-live="polite"><b id="prompt">› /agent Build a timer with start, pause and reset.</b><span id="output">
+
+Plan
+  + index.html    Timer and controls
+  + style.css     Layout and focus states
+  + app.js        Clock and reset logic</span></div>
+<div class="tabs" aria-label="Example steps"><button aria-pressed="true">01 Plan</button><button aria-pressed="false">02 Review</button><button aria-pressed="false">03 Preview</button></div></div></section>
+<section id="start" class="guide"><h2>First session</h2><div>
+<div class="row"><h3>01 &nbsp; Open a project folder</h3><p>Start in an empty folder and run <code>npx novyxai</code>. For a global install, run <code>npm install -g novyxai</code> and then <code>novyxai</code>. On Windows you can use <code>npx.cmd novyxai</code>.</p></div>
+<div class="row"><h3>02 &nbsp; Choose your model</h3><p>Use <code>/pick</code> for an installed Ollama model or <code>/connect</code> for Gemini, OpenRouter, Anthropic, OpenAI, Groq or DeepSeek. Cloud providers receive selected context and may charge for requests.</p></div>
+<div class="row"><h3>03 &nbsp; Try a small change</h3><p>Enter <code>/agent Build a timer in index.html, style.css and app.js</code>. Review the files before approving. Run <code>/preview index.html</code> to see the result and <code>/stop</code> when done.</p></div>
+<div class="row"><h3>04 &nbsp; Keep exploring</h3><p>Type <code>/help</code> for commands, <code>/cost</code> for token usage or <code>/undo</code> to revert the last write in this session. <a href="https://github.com/artemrecomendac-collab/novyxai#command-guide">Read the command guide ↗</a></p></div></div></section></main>
+<footer><b>Novyx</b><nav><a href="https://www.npmjs.com/package/novyxai">npm ↗</a><a href="https://github.com/artemrecomendac-collab/novyxai/issues/new">Report an issue ↗</a></nav></footer>
+<script>
+const $=id=>document.getElementById(id),buttons=document.querySelectorAll('.tabs button');
+const steps=[[$('prompt').textContent,$('output').textContent],['› Review changes · app.js','\n\n+ function reset() {\n+   clearInterval(timer);\n+   seconds = 0;\n+   render();\n+ }'],['› /preview index.html','\n\nOpen the timer in your browser.\nStart → Pause → Reset\n\n› /stop']];
+function select(i){
+buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+$('prompt').textContent=steps[i][0];$('output').textContent=steps[i][1];
+$('waves').replaceChildren();
+for(let j=0;j<24;j++){
+const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+let d='';for(let x=0;x<=500;x+=2){const t=x/500,y=55+j*1.4+Math.sin(t*10+j*.105+i*2)*Math.sin(t*Math.PI)**2*49;d+=(x?' L':'M')+x+' '+y.toFixed(1)}
+path.setAttribute('d',d);path.setAttribute('stroke',j<10?'#7ad4c2':'#cdf596');$('waves').append(path)
+}}
+buttons.forEach((b,i)=>b.onclick=()=>select(i));select(0);
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('cmd').textContent);$('copy').textContent='Copied!'}catch{const range=document.createRange();range.selectNodeContents($('cmd'));const s=getSelection();s.removeAllRanges();s.addRange(range);$('copy').textContent='Selected'}setTimeout(()=>$('copy').textContent='Copy',2000)}
+</script></body></html>
