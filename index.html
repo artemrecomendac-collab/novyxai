@@ -16,45 +16,50 @@
 <div class="term"><div class="bar"><span>~/timer</span><span>Novyx · <span data-t="example">Example</span></span><button id="motion" aria-label="Pause animation">Ⅱ</button></div><canvas id="ribbon" aria-hidden="true"></canvas><div id="screen"><b id="prompt"></b><pre id="output"></pre><div id="timer" hidden><div id="clock">00:00</div><button id="run"><span data-t="run">Start</span></button> <button id="reset"><span data-t="reset">Reset</span></button></div></div><div class="tabs"><button aria-pressed="true">01 <span data-t="plan">Plan</span></button><button aria-pressed="false">02 <span data-t="review">Review</span></button><button aria-pressed="false">03 <span data-t="preview">Preview</span></button></div></div></section>
 <section id="start" class="guide"><div><span class="label">01 / CLI</span><h2><span data-t="first">First session</span></h2><p>Windows · macOS · Linux</p><a href="https://github.com/artemrecomendac-collab/novyxai/actions/runs/51019579408"><span data-t="test">Test results</span> ↗</a></div><div><div class="row"><h3><b>01</b><span data-t="folder">Open an empty folder</span></h3><p><span data-t="setup">Run npx novyxai with Node.js 22.18+. On Windows, try npx.cmd novyxai if PowerShell blocks scripts. For a global install, run the command below, then type novyxai.</span></p><div class="snippet flex"><code id="install">npm install -g novyxai</code><button data-copy="install"><span data-t="copy">Copy</span></button></div></div><div class="row"><h3><b>02</b><span data-t="model">Choose your model</span></h3><p><span data-t="models">Use /pick for an installed Ollama model or /connect for a cloud API key. Cloud providers receive selected context and may charge for usage.</span></p><div class="snippet">Ollama · Gemini · OpenRouter · Groq · OpenAI · Anthropic · DeepSeek</div></div><div class="row"><h3><b>03</b><span data-t="task">Try a three-file project</span></h3><p><span data-t="try">Paste this into Novyx. Check the proposed edits before accepting. Open the result with /preview index.html and stop the server with /stop.</span></p><div class="snippet flex"><code id="task"></code><button data-copy="task"><span data-t="copy">Copy</span></button></div></div></div></section>
 <section id="features" class="guide"><div><span class="label">02 / Novyx</span><h2><span data-t="work">Inside Novyx</span></h2></div><div><details open><summary><span data-t="ask">Understand a file</span></summary><p><span data-t="askBody">Read a file locally with /read. Use /ask to send it to your model with a question about a specific line or function.</span></p><code>/read app.js</code></details><details ><summary><span data-t="changes">Control each edit</span></summary><p><span data-t="changesBody">Use /edit for one file or /agent for several. Inspect the plan before writing. /undo reverts the last write in this session. Keep a Git backup for lasting history.</span></p><code>/checkpoints</code></details><details ><summary><span data-t="ctx">Manage context</span></summary><p><span data-t="ctxBody">Save a project note with /memory, trim context with /saver on and check reported token usage with /cost. Resume an unfinished agent task with /continue.</span></p><code>/saver on</code></details></div></section>
-<section id="demo" class="guide"><div><span class="label">03 / Ubuntu</span><h2><span data-t="record">A real CLI session</span></h2><p><span data-t="recordBody">Recorded /help output on Ubuntu, in Russian. The CLI supports English and Russian. The website language is independent.</span></p><code>/lang en · /lang ru</code></div><div class="term"><div class="bar"><span>npx novyxai --plain</span><button id="play">▶ <span data-t="replay">Replay</span></button></div><pre id="log" lang="ru" tabindex="0">Novyx / 0.2.0
+<section id="demo" class="guide"><div><span class="label">03 / Ubuntu</span><h2><span data-t="record">CLI command guide</span></h2><p><span data-t="recordBody">This example follows the site language. In your terminal, choose English or Russian with /lang.</span></p><code>/lang en · /lang ru</code></div><div class="term"><div class="bar"><span>npx novyxai --plain</span><button id="play">▶ <span data-t="replay">Replay</span></button></div><pre id="log" lang="en" tabindex="0">Novyx / 0.2.0
 /home/runner/work/novyxai/novyxai
-Запусти Ollama или выбери /connect.
-/help — команды   /exit — выход   Ctrl+C — остановить ответ
+Start Ollama or use /connect.
+/help · commands   /exit · exit   Ctrl+C · cancel
 
-Novyx > Novyx 0.2.0 · novyxai
-Установка: npm install -g novyxai
-Запуск: novyxai или npx novyxai
-Режим без оформления: novyxai --plain
+Novyx > /help
+Novyx 0.2.0 · novyxai
+Install · npm install -g novyxai
+Run · novyxai or npx novyxai
+Plain text · novyxai --plain
 Tab — Chat / Plan / Code / Debug / Agent
-Chat — диалог, Plan — план, Code — пример кода, Debug — разбор ошибки.
-Agent готовит правки нескольких файлов. Для записи нужно подтверждение.
-/agent задача               план, изменения и тесты
-/setup    /lang en | ru     меню и язык
-/continue                   продолжить черновик Agent
-/preview index.html         открыть статический сайт
-/stop                       остановить просмотр
-/install                    предложить установку зависимостей
-/saver on | off             экономия контекста и статистика
-Стрелки вверх/вниз — история ввода. / и Tab — дополнение команды.
-/launch calculator.py       проверить и запустить Python или Node.js
-В Chat можно написать «Создай и запусти калькулятор на Python».
-/checkpoints                последние 10 групп правок в памяти
-/memory текст               заметка проекта (clear удаляет)
-/route ID                   модель для коротких задач Agent, off выключает
-/connect                    подключить облачный API и выбрать модель
-/disconnect                 удалить локальный ключ
-/pick                       выбрать локальную модель стрелками
-/models                     локальные модели и доступные провайдеры
-/model ollama qwen3.5:4b    сменить провайдера и модель, очистить чат
-/read файл                  прочитать файл локально
-/ask файл | вопрос          отправить текст файла выбранной модели
-/edit файл | задача         показать новую версию файла и запросить запись
-/undo                       отменить последнюю запись в этой сессии
-/run команда                выполнить свою команду после подтверждения
-/cost                       токены с начала запуска
-/history   /new             показать диалог или очистить его
-/save      /resume          сохранить или открыть локальную копию диалога
-/exit                       выйти
+Chat answers questions. Plan outlines steps. Code shows examples. Debug explains errors.
+Agent edits up to 20 files per task and asks before writing.
+/agent task                 plan edits and run checks
+/setup                      open the start menu
+/lang en | ru               select English or Russian
+/continue                   resume an unfinished Agent task
+/preview index.html         preview a static site in the browser
+/stop                       stop the preview server
+/install                    review a dependency installation
+/saver on | off             control context saving and view stats
+Use ↑ ↓ for history. Type / and press Tab to complete a command.
+/launch calculator.py       check and run a Python or Node.js file
+Try “Create and run a Python calculator” in Chat.
+/checkpoints                list the last 10 sets of edits in memory
+/memory text                save a project note (clear to remove)
+/route ID                   choose a model for short tasks (off to disable)
+/connect                    connect a cloud provider and select a model
+/disconnect                 remove a saved API key
+/pick                       choose a local model
+/models                     list local models and providers
+/model ollama qwen3.5:4b    switch provider and model and clear chat
+/read file                  read a local file
+/ask file | question        send file contents and a question to the model
+/edit file | task           preview changes before saving
+/undo                       undo the last write in this session
+/run command                run a command after approval
+/cost                       show session token usage
+/history                    show the conversation
+/new                        clear the conversation
+/save                       save the conversation locally
+/resume                     open a saved conversation
+/help                       show this command list
+/exit                       quit Novyx
 
 Novyx ></pre></div></section>
 <section class="guide" id="support"><div><span class="label">04 / GitHub</span><h2><span data-t="share">Help improve Novyx</span></h2><p><span data-t="privacy">This opens a public GitHub issue draft. Remove secrets and personal details first. You choose whether to publish.</span></p><a id="supportMail" href="mailto:support@novyxai.pulseone.top"><span data-t="support">Email support</span> ↗<br>support@novyxai.pulseone.top</a></div><form id="report"><label><span data-t="topic">Topic</span><select id="topic"><option value="start" data-t="start">Quick start</option><option value="model" data-t="model">Choose your model</option><option value="site" data-t="site">Website</option><option value="idea" data-t="idea">Suggestion</option><option>Agent</option></select></label><label><span data-t="message">What happened? What did you expect?</span><textarea id="details" rows="4" required maxlength="600"></textarea></label><label><span data-t="system">System and version (optional)</span><input id="os" maxlength="75" placeholder="Windows 11 · Node 22.18 · Novyx 0.2.0"></label><p role="alert" id="error"></p><button><span data-t="send">Review on GitHub ↗</span></button></form></section></main>
@@ -388,22 +393,8 @@ const langs=["en","ru","uk","es","de","fr"],D={
   "Speichere Notizen mit /memory, kürze den Kontext mit /saver on und prüfe Tokens mit /cost. Setze Aufgaben mit /continue fort.",
   "Enregistrez une note avec /memory, limitez le contexte avec /saver on et consultez les jetons avec /cost. Reprenez une tâche avec /continue."
  ],
- "record": [
-  "A real CLI session",
-  "Реальный запуск CLI",
-  "Справжній запуск CLI",
-  "Una sesión real",
-  "Echte CLI-Sitzung",
-  "Une session réelle"
- ],
- "recordBody": [
-  "Recorded /help output on Ubuntu, in Russian. The CLI supports English and Russian. The website language is independent.",
-  "Запись вывода /help на Ubuntu на русском языке. Язык терминала выбирается отдельно от сайта. В CLI доступны русский и английский.",
-  "Запис виводу /help в Ubuntu російською. Мова термінала не залежить від сайту. CLI підтримує англійську й російську.",
-  "Salida real de /help en Ubuntu en ruso. El idioma de la web es independiente. La CLI admite inglés y ruso.",
-  "Aufzeichnung von /help auf Ubuntu auf Russisch. Die CLI unterstützt Englisch und Russisch, unabhängig von der Website.",
-  "Sortie réelle de /help sur Ubuntu en russe. La langue du site est indépendante. La CLI prend en charge l’anglais et le russe."
- ],
+ "record": ["CLI command guide","Команды CLI","Команди CLI","Guía de comandos","CLI-Befehle","Commandes du CLI"],
+ "recordBody": ["This example follows the site language. In your terminal, choose English or Russian with /lang.","Пример показан на языке сайта. В терминале выбери английский или русский через /lang.","Приклад подано мовою сайту. У терміналі вибери англійську або російську через /lang.","El ejemplo sigue el idioma del sitio. En la terminal, elige inglés o ruso con /lang.","Das Beispiel folgt der Sprache der Website. Im Terminal wählst du mit /lang Englisch oder Russisch.","Cet exemple suit la langue du site. Dans le terminal, choisissez l’anglais ou le russe avec /lang."],
  "replay": [
   "Replay",
   "Повторить",
@@ -519,7 +510,15 @@ const langs=["en","ru","uk","es","de","fr"],D={
 };
 const $=id=>document.getElementById(id),tabs=[...document.querySelectorAll('.tabs button')],reduce=matchMedia('(prefers-reduced-motion: reduce)');
 let lang='en',step=0,paused=reduce.matches,elapsed=0,running=false,started=0,tickId,playId;
-const t=k=>D[k][langs.indexOf(lang)],logText=$('log').textContent;
+const t=k=>D[k][langs.indexOf(lang)];
+const examples={en:$('log').textContent,...{
+  "ru": "Novyx / 0.2.0\n/home/runner/work/novyxai/novyxai\nЗапусти Ollama или выбери /connect.\n/help — команды   /exit — выход   Ctrl+C — остановить ответ\n\nNovyx > /help\nNovyx 0.2.0 · novyxai\nУстановка: npm install -g novyxai\nЗапуск: novyxai или npx novyxai\nРежим без оформления: novyxai --plain\nTab — Chat / Plan / Code / Debug / Agent\nChat — диалог, Plan — план, Code — пример кода, Debug — разбор ошибки.\nAgent готовит правки нескольких файлов. Для записи нужно подтверждение.\n/agent задача               план, изменения и тесты\n/setup    /lang en | ru     меню и язык\n/continue                   продолжить черновик Agent\n/preview index.html         открыть статический сайт\n/stop                       остановить просмотр\n/install                    предложить установку зависимостей\n/saver on | off             экономия контекста и статистика\nСтрелки вверх/вниз — история ввода. / и Tab — дополнение команды.\n/launch calculator.py       проверить и запустить Python или Node.js\nВ Chat можно написать «Создай и запусти калькулятор на Python».\n/checkpoints                последние 10 групп правок в памяти\n/memory текст               заметка проекта (clear удаляет)\n/route ID                   модель для коротких задач Agent, off выключает\n/connect                    подключить облачный API и выбрать модель\n/disconnect                 удалить локальный ключ\n/pick                       выбрать локальную модель стрелками\n/models                     локальные модели и доступные провайдеры\n/model ollama qwen3.5:4b    сменить провайдера и модель, очистить чат\n/read файл                  прочитать файл локально\n/ask файл | вопрос          отправить текст файла выбранной модели\n/edit файл | задача         показать новую версию файла и запросить запись\n/undo                       отменить последнюю запись в этой сессии\n/run команда                выполнить свою команду после подтверждения\n/cost                       токены с начала запуска\n/history   /new             показать диалог или очистить его\n/save      /resume          сохранить или открыть локальную копию диалога\n/help                       показать команды\n/exit                       выйти\n\nNovyx >",
+  "uk": "Novyx / 0.2.0\n/home/runner/work/novyxai/novyxai\nЗапусти Ollama або вибери /connect.\n/help · команди   /exit · вихід   Ctrl+C · зупинити\n\nNovyx > /help\nNovyx 0.2.0 · novyxai\nВстановлення · npm install -g novyxai\nЗапуск · novyxai або npx novyxai\nПростий текст · novyxai --plain\nTab — Chat / Plan / Code / Debug / Agent\nChat — діалог, Plan — план, Code — приклади, Debug — аналіз помилок.\nAgent змінює до 20 файлів і запитує дозвіл на запис.\n/agent завдання             спланувати зміни й перевірити код\n/setup                      відкрити меню\n/lang en | ru               вибрати англійську або російську\n/continue                   продовжити завдання Agent\n/preview index.html         відкрити сайт у браузері\n/stop                       зупинити перегляд\n/install                    переглянути пропозицію встановити залежності\n/saver on | off             економія контексту та статистика\n↑ ↓ — історія. / і Tab — доповнення команд.\n/launch calculator.py       перевірити й запустити Python або Node.js\nУ Chat спробуй «Створи й запусти калькулятор на Python».\n/checkpoints                останні 10 груп змін\n/memory текст               нотатка проєкту (clear видаляє)\n/route ID                   модель для коротких завдань (off вимикає)\n/connect                    підключити API та вибрати модель\n/disconnect                 видалити збережений ключ\n/pick                       вибрати локальну модель\n/models                     переглянути моделі й провайдерів\n/model ollama qwen3.5:4b    змінити модель і провайдера та очистити чат\n/read файл                  прочитати локальний файл\n/ask файл | запитання       надіслати файл і запитання моделі\n/edit файл | завдання       переглянути зміни перед записом\n/undo                       скасувати останній запис у сеансі\n/run команда                виконати після підтвердження\n/cost                       використання токенів за сеанс\n/history                    показати діалог\n/new                        очистити діалог\n/save                       зберегти діалог локально\n/resume                     відкрити збережений діалог\n/help                       показати команди\n/exit                       вийти\n\nNovyx >",
+  "es": "Novyx / 0.2.0\n/home/runner/work/novyxai/novyxai\nInicia Ollama o usa /connect.\n/help · comandos   /exit · salir   Ctrl+C · cancelar\n\nNovyx > /help\nNovyx 0.2.0 · novyxai\nInstalación · npm install -g novyxai\nInicio · novyxai o npx novyxai\nTexto simple · novyxai --plain\nTab — Chat / Plan / Code / Debug / Agent\nChat responde, Plan organiza pasos, Code muestra ejemplos y Debug explica errores.\nAgent edita hasta 20 archivos y pide permiso antes de guardar.\n/agent tarea                planificar cambios y ejecutar pruebas\n/setup                      abrir el menú inicial\n/lang en | ru               elegir inglés o ruso\n/continue                   reanudar la tarea de Agent\n/preview index.html         ver el sitio en el navegador\n/stop                       detener la vista previa\n/install                    revisar la instalación de dependencias\n/saver on | off             ahorro de contexto y estadísticas\n↑ ↓ para el historial. / y Tab para completar comandos.\n/launch calculator.py       comprobar y ejecutar Python o Node.js\nPrueba en Chat «Crea y ejecuta una calculadora en Python».\n/checkpoints                ver los últimos 10 grupos de cambios\n/memory texto               nota del proyecto (clear para borrar)\n/route ID                   modelo para tareas breves (off para desactivar)\n/connect                    conectar una API y elegir modelo\n/disconnect                 eliminar la clave guardada\n/pick                       elegir modelo local\n/models                     ver modelos y proveedores\n/model ollama qwen3.5:4b    cambiar de proveedor y modelo y vaciar el chat\n/read archivo               leer un archivo local\n/ask archivo | pregunta     enviar archivo y pregunta al modelo\n/edit archivo | tarea       ver cambios antes de guardar\n/undo                       deshacer el último cambio de la sesión\n/run comando                ejecutar tras confirmar\n/cost                       ver tokens usados en la sesión\n/history                    ver la conversación\n/new                        vaciar el chat\n/save                       guardar el chat localmente\n/resume                     abrir un chat guardado\n/help                       ver los comandos\n/exit                       salir\n\nNovyx >",
+  "de": "Novyx / 0.2.0\n/home/runner/work/novyxai/novyxai\nStarte Ollama oder nutze /connect.\n/help · Befehle   /exit · Beenden   Ctrl+C · Abbrechen\n\nNovyx > /help\nNovyx 0.2.0 · novyxai\nInstallation · npm install -g novyxai\nStart · novyxai oder npx novyxai\nNur Text · novyxai --plain\nTab — Chat / Plan / Code / Debug / Agent\nChat beantwortet Fragen, Plan plant Schritte, Code zeigt Beispiele und Debug erklärt Fehler.\nAgent bearbeitet bis zu 20 Dateien und fragt vor dem Speichern nach.\n/agent Aufgabe              Änderungen planen und prüfen\n/setup                      Startmenü öffnen\n/lang en | ru               Englisch oder Russisch wählen\n/continue                   Agent-Aufgabe fortsetzen\n/preview index.html         Website im Browser ansehen\n/stop                       Vorschau beenden\n/install                    Installation der Abhängigkeiten prüfen\n/saver on | off             Kontext sparen und Statistik anzeigen\n↑ ↓ für den Verlauf. / und Tab ergänzen Befehle.\n/launch calculator.py       Python oder Node.js prüfen und starten\nProbiere in Chat „Erstelle und starte einen Python-Rechner“.\n/checkpoints                letzte 10 Änderungsgruppen anzeigen\n/memory Text                Projektnotiz (clear zum Löschen)\n/route ID                   Modell für kurze Aufgaben (off zum Abschalten)\n/connect                    API verbinden und Modell wählen\n/disconnect                 gespeicherten Schlüssel löschen\n/pick                       lokales Modell wählen\n/models                     Modelle und Anbieter anzeigen\n/model ollama qwen3.5:4b    Anbieter und Modell wechseln und Chat leeren\n/read Datei                 lokale Datei lesen\n/ask Datei | Frage          Datei und Frage an das Modell senden\n/edit Datei | Aufgabe       Änderungen vor dem Speichern ansehen\n/undo                       letzten Schreibvorgang der Sitzung rückgängig machen\n/run Befehl                 nach Bestätigung ausführen\n/cost                       Tokenverbrauch der Sitzung anzeigen\n/history                    Chat anzeigen\n/new                        Chat leeren\n/save                       Chat lokal speichern\n/resume                     gespeicherten Chat öffnen\n/help                       Befehle anzeigen\n/exit                       beenden\n\nNovyx >",
+  "fr": "Novyx / 0.2.0\n/home/runner/work/novyxai/novyxai\nLancez Ollama ou utilisez /connect.\n/help · commandes   /exit · quitter   Ctrl+C · annuler\n\nNovyx > /help\nNovyx 0.2.0 · novyxai\nInstallation · npm install -g novyxai\nLancement · novyxai ou npx novyxai\nTexte brut · novyxai --plain\nTab — Chat / Plan / Code / Debug / Agent\nChat répond aux questions, Plan détaille les étapes, Code donne des exemples et Debug explique les erreurs.\nAgent modifie jusqu’à 20 fichiers et demande votre accord avant d’enregistrer.\n/agent tâche                planifier et vérifier les modifications\n/setup                      ouvrir le menu de démarrage\n/lang en | ru               choisir l’anglais ou le russe\n/continue                   reprendre la tâche de l’agent\n/preview index.html         ouvrir le site dans le navigateur\n/stop                       arrêter l’aperçu\n/install                    vérifier les dépendances à installer\n/saver on | off             économiser le contexte et voir les statistiques\n↑ ↓ pour l’historique. / et Tab pour compléter une commande.\n/launch calculator.py       vérifier et lancer Python ou Node.js\nEssayez dans Chat « Crée et lance une calculatrice en Python ».\n/checkpoints                voir les 10 derniers groupes de modifications\n/memory texte               note du projet (clear pour effacer)\n/route ID                   modèle pour tâches courtes (off pour désactiver)\n/connect                    connecter une API et choisir un modèle\n/disconnect                 supprimer la clé enregistrée\n/pick                       choisir un modèle local\n/models                     voir les modèles et fournisseurs\n/model ollama qwen3.5:4b    changer de fournisseur et de modèle et vider le chat\n/read fichier               lire un fichier local\n/ask fichier | question     envoyer le fichier et la question au modèle\n/edit fichier | tâche       voir les modifications avant d’enregistrer\n/undo                       annuler la dernière écriture de la session\n/run commande               exécuter après confirmation\n/cost                       voir les jetons utilisés pendant la session\n/history                    afficher la conversation\n/new                        vider la conversation\n/save                       enregistrer la conversation localement\n/resume                     ouvrir une conversation enregistrée\n/help                       afficher les commandes\n/exit                       quitter\n\nNovyx >"
+}};
+let logText=examples.en;
 function timerTick(){const s=Math.floor((elapsed+(running?performance.now()-started:0))/1000);$('clock').textContent=[Math.floor(s/60),s%60].map(n=>String(n).padStart(2,'0')).join(':')}
 function stopTimer(){if(running)elapsed+=performance.now()-started;running=false;clearInterval(tickId);$('run').textContent=t('run');timerTick()}
 $('run').onclick=()=>{if(running)return stopTimer();started=performance.now();running=true;tickId=setInterval(timerTick,200);$('run').textContent=t('hold')};$('reset').onclick=()=>{stopTimer();elapsed=0;timerTick()};
@@ -537,8 +536,14 @@ function animate(now){if(now-last>32){phase+=Math.min(50,now-last)*.00065;last=n
 function sync(){cancelAnimationFrame(frame);$('motion').textContent=paused?'▶':'Ⅱ';$('motion').title=t(paused?'play':'pause');$('motion').setAttribute('aria-label',$('motion').title);if(c&&visible&&!paused&&!document.hidden)frame=requestAnimationFrame(animate)}
 $('motion').onclick=()=>{paused=!paused;sync()};reduce.addEventListener('change',()=>{paused=reduce.matches;sync()});window.addEventListener('resize',size);document.addEventListener('visibilitychange',sync);canvas.onpointermove=e=>xTarget=e.offsetX/w;canvas.onpointerleave=()=>xTarget=.5;
 if('IntersectionObserver' in window){new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()}).observe(canvas);const appear=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){e.target.classList.add('entered');appear.unobserve(e.target)}});document.querySelectorAll('.guide').forEach(el=>appear.observe(el))}
-function localize(v){lang=langs.includes(v)?v:'en';document.documentElement.lang=lang;$('language').value=lang;$('language').setAttribute('aria-label',t('lang'));document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));document.title='Novyx — '+t('lead').split('. ')[0];document.querySelector('meta[name=description]').content=t('lead');$('task').textContent='/agent '+t('prompt')+' (index.html, style.css, app.js)';$('run').textContent=t(running?'hold':'run');$('error').textContent='';choose(step);sync();counts()}
-$('language').onchange=e=>{localize(e.target.value);try{localStorage.setItem('novyx-lang',lang)}catch{}};let saved;try{saved=localStorage.getItem('novyx-lang')}catch{}size();localize(saved||navigator.language.split('-')[0]);sources.forEach(metric);
+function localize(v){lang=langs.includes(v)?v:'en';document.documentElement.lang=lang;
+clearInterval(playId);
+logText=examples[lang];
+$('log').lang=lang;
+$('log').textContent=logText;
+$('log').scrollTop=0;
+$('language').value=lang;$('language').setAttribute('aria-label',t('lang'));document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));document.title='Novyx — '+t('lead').split('. ')[0];document.querySelector('meta[name=description]').content=t('lead');$('task').textContent='/agent '+t('prompt')+' (index.html, style.css, app.js)';$('run').textContent=t(running?'hold':'run');$('error').textContent='';choose(step);sync();counts()}
+$('language').onchange=e=>{localize(e.target.value);try{localStorage.setItem('novyx-lang',lang)}catch{}};let saved;try{saved=localStorage.getItem('novyx-lang')}catch{}size();localize(saved||'en');sources.forEach(metric);
 document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{let text=$(b.dataset.copy);try{await navigator.clipboard.writeText(text.textContent);b.firstElementChild.textContent=t('copied')}catch{const r=document.createRange();r.selectNodeContents(text);const s=getSelection();s.removeAllRanges();s.addRange(r);b.firstElementChild.textContent=t('manual')}setTimeout(()=>b.firstElementChild.textContent=t('copy'),1800)});
 $('play').onclick=()=>{clearInterval(playId);const p=$('log');p.scrollTop=0;if(reduce.matches||paused){p.textContent=logText;return}const lines=logText.split('\n');let i=0;function tick(){p.textContent=lines.slice(0,++i).join('\n');p.scrollTop=p.scrollHeight;if(i>=lines.length)clearInterval(playId)}playId=setInterval(tick,310);tick()};
 $('report').oninput=()=>$('error').textContent='';$('report').onsubmit=e=>{e.preventDefault();const msg=$('details').value.trim(),os=$('os').value.trim();if(msg.length<5||/(sk-|ghp_|github_pat_|AIza|npm_|Bearer\s+|-----BEGIN .*PRIVATE KEY)/i.test(msg+' '+os)){$('error').textContent=t('error');return}const u=new URL('https://github.com/artemrecomendac-collab/novyxai/issues/new');u.searchParams.set('title','['+$('topic').selectedOptions[0].textContent+'] '+msg.split('\n')[0].slice(0,60));u.searchParams.set('body',msg+'\n\n'+os);window.open(u.href,'_blank','noopener,noreferrer')};
