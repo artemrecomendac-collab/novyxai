@@ -5,29 +5,18 @@
 <meta property="og:title" content="Novyx — A coding assistant for your terminal"><meta property="og:description" content="Build a timer, review a patch and preview it with Novyx. Get started with npx novyxai.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2036%2032%22%20aria-hidden%3D%22true%22%3E%3Cpath%20fill%3D%22%23003e2e%22%20d%3D%22M0%2032V0H10L25%2015V0H36V32H26L10%2019V32Z%22%2F%3E%3Cpath%20fill%3D%22%23fff5e5%22%20d%3D%22M10%209H14L20%2015L15%2020H11L16%2015Z%22%2F%3E%3Cpath%20fill%3D%22%23adf700%22%20d%3D%22M20%2018H24V22H20Z%22%2F%3E%3C%2Fsvg%3E">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#142620;font:17px/1.5 Arial,sans-serif}main,header,footer{width:min(1180px,90%);margin:auto}header,nav,footer,.bar,.copy,.tabs{display:flex;align-items:center;justify-content:space-between;gap:22px}header,footer{padding:22px 0;font-size:15px}header,.bar,.row{border-bottom:1px solid #bbc3bc}a{color:inherit;text-underline-offset:4px}nav a,.brand{text-decoration:none}a:hover{text-decoration:underline}.brand{display:flex;align-items:center;gap:9px;font-size:26px;font-weight:bold;letter-spacing:-1.2px}.brand svg{width:31px;height:31px}
-.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%;padding:clamp(60px,8vw,115px) 0}h1,h2,h3,p{margin:0}h1,h2{letter-spacing:-.066em;line-height:1;font-weight:600}h1{font-size:clamp(54px,6.3vw,88px);margin:20px 0 24px}h2{font-size:clamp(42px,5vw,68px)}h3{font-size:23px;letter-spacing:-.035em}p{color:#465850;max-width:46ch}.lead{font-size:20px;line-height:1.45}.small,code,button,.term,.label{font:15px/1.55 Consolas,'Courier New',monospace}.label,.small{font-size:13px}.label{color:#16634a;font-weight:bold}.copy{margin:30px 0 12px;background:#143d32;color:white;width:100%;max-width:380px;padding:9px 9px 9px 20px;border-radius:7px;gap:8px}.copy code{font-size:17px}.copy code:before{content:'$ ';color:#afe5ab}button{cursor:pointer;border:0;color:inherit;background:transparent;padding:10px 14px;border-radius:4px}.copy button,.tabs button[aria-pressed=true]{background:#cdf596;color:#132b20}button:hover{box-shadow:inset 0 0 0 1px currentColor}.term{background:#101f1c;color:#edf6ea;border-radius:12px;overflow:hidden;box-shadow:0 19px 34px #1835281a;min-width:0}.bar{padding:16px 22px;border-color:#364940;color:#bbcec3;font-size:13px}.art{width:100%;height:136px;display:block}.screen{padding:0 26px 22px;min-height:205px;overflow-wrap:anywhere;white-space:pre-wrap}.screen b{color:#cdf596}.tabs{border-top:1px solid #364940;gap:4px;padding:12px;justify-content:flex-start}.tabs button{font-size:14px}.guide{padding:56px 0 78px;border-top:1px solid #bbc3bc;display:grid;grid-template-columns:2fr 3fr;gap:6%}.row{padding:21px 0}.row:first-child{padding-top:0}.row p{margin-top:7px;max-width:58ch}p code{color:#135239;background:#e3e9de;padding:2px 4px}footer{border-top:1px solid #bbc3bc;flex-wrap:wrap}
-@media(max-width:850px){.hero,.guide{grid-template-columns:1fr;gap:40px}main,header,footer{width:min(90%,610px)}header nav{gap:14px}.lead{font-size:18px}.hero{padding:48px 0}.screen{font-size:14px;padding:0 16px 16px;min-height:235px}.tabs button{padding:9px}.art{height:108px}}
-@media(max-width:430px){header nav a:first-child{display:none}.brand{font-size:22px}h1{font-size:49px}.tabs button{font-size:13px;padding:8px 6px}}
-html[lang=en] span[lang=ru],html[lang=en] #start-ru,html[lang=ru] span[lang=en],html[lang=ru] #start{display:none}#language{border:1px solid #96aa9d;padding:4px 9px}#log{padding:0 18px;height:285px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.55 Consolas,monospace}.guide>*{min-width:0}h2{overflow-wrap:anywhere}#play{color:#cdf596}.small a{display:inline-block}html[lang=ru] h1{font-size:clamp(38px,5vw,70px)}@media(max-width:720px){header{flex-wrap:wrap;gap:10px}header nav{flex-wrap:wrap;gap:12px}#quick{display:none}.bar{gap:4px;padding:12px}#play{padding:5px}.copy code{font-size:15px}.copy button{padding:9px}.guide{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:minmax(0,1fr)}} </style></head><body>
-<header><a class="brand" href="./"><svg viewBox="0 0 36 32" aria-hidden="true"><path fill="#003e2e" d="M0 32V0H10L25 15V0H36V32H26L10 19V32Z"/><path fill="#fff5e5" d="M10 9H14L20 15L15 20H11L16 15Z"/><path fill="#adf700" d="M20 18H24V22H20Z"/></svg>Novyx</a><nav><a id="quick" href="#start"><span lang="en">Quick start</span><span lang="ru">Установка</span></a><a href="#support"><span lang="en">Support</span><span lang="ru">Поддержка</span></a><a href="https://github.com/artemrecomendac-collab/novyxai#readme"><span lang="en">Docs</span><span lang="ru">Справка</span></a><a href="https://github.com/artemrecomendac-collab/novyxai">GitHub ↗</a><button id="language">RU</button></nav></header>
-<main><section class="hero"><div><a class="label" href="https://www.npmjs.com/package/novyxai">novyxai / v0.2.0 · alpha</a>
-<h1><span lang="en">From prompt<br>to patch.</span><span lang="ru">От запроса<br>к правкам.</span></h1><p class="lead"><span lang="en">A coding assistant for your terminal. Choose a local or cloud model, review the changes and decide what runs.</span><span lang="ru">Помощник программиста в терминале. Выберите локальную или облачную модель, проверьте правки и решите, что запустить.</span></p>
-<div class="copy"><code id="cmd">npx novyxai</code><button id="copy" aria-live="polite">Copy</button></div><p class="small"><span lang="en">Requires </span><span lang="ru">Нужен </span><a href="https://nodejs.org/">Node.js 22.18+</a> · <a href="#demo"><span lang="en">Watch a CLI run ↓</span><span lang="ru">Посмотреть запуск ↓</span></a></p></div>
-<div class="term"><div class="bar"><span>~/timer</span><span><span lang="en">Novyx · example</span><span lang="ru">Novyx · пример</span></span></div>
-<svg class="art" viewBox="0 0 500 140" aria-hidden="true"><defs><pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#40534b"/></pattern></defs><rect width="500" height="140" fill="url(#dots)"/><g id="waves" fill="none"></g></svg>
-<div class="screen" aria-live="polite"><b id="prompt">› /agent Build a timer with start, pause and reset.</b><span id="output">
-
-Plan
-  + index.html    Timer and controls
-  + style.css     Layout and focus states
-  + app.js        Clock and reset logic</span></div>
-<div class="tabs" aria-label="Example steps"><button aria-pressed="true"><span lang="en">01 Plan</span><span lang="ru">01 План</span></button><button aria-pressed="false"><span lang="en">02 Review</span><span lang="ru">02 Правки</span></button><button aria-pressed="false"><span lang="en">03 Preview</span><span lang="ru">03 Просмотр</span></button></div></div></section>
-<section id="start" class="guide"><h2>First session</h2><div>
-<div class="row"><h3>01 &nbsp; Open a project folder</h3><p>Start in an empty folder and run <code>npx novyxai</code>. For a global install, run <code>npm install -g novyxai</code> and then <code>novyxai</code>. On Windows you can use <code>npx.cmd novyxai</code>.</p></div>
-<div class="row"><h3>02 &nbsp; Choose your model</h3><p>Use <code>/pick</code> for an installed Ollama model or <code>/connect</code> for Gemini, OpenRouter, Anthropic, OpenAI, Groq or DeepSeek. Cloud providers receive selected context and may charge for requests.</p></div>
-<div class="row"><h3>03 &nbsp; Try a small change</h3><p>Enter <code>/agent Build a timer in index.html, style.css and app.js</code>. Review the files before approving. Run <code>/preview index.html</code> to see the result and <code>/stop</code> when done.</p></div>
-<div class="row"><h3>04 &nbsp; Keep exploring</h3><p>Type <code>/help</code> for commands, <code>/cost</code> for token usage or <code>/undo</code> to revert the last write in this session. <a href="https://github.com/artemrecomendac-collab/novyxai#command-guide">Read the command guide ↗</a></p></div></div></section><section class="guide" lang="ru" id="start-ru"><h2>Первый запуск</h2><div><div class="row"><h3>01 &nbsp; Откройте пустую папку</h3><p>В терминале выполните <code>npx novyxai</code>. Для постоянной установки выполните <code>npm install -g novyxai</code>, затем <code>novyxai</code>. В PowerShell можно использовать <code>npx.cmd novyxai</code>.</p></div><div class="row"><h3>02 &nbsp; Выберите модель</h3><p>Введите <code>/pick</code> для локальной модели Ollama или <code>/connect</code> для облачной. Провайдер получает выбранный контекст и может взимать плату.</p></div><div class="row"><h3>03 &nbsp; Создайте таймер</h3><p>Введите <code>/agent Создай таймер в index.html, style.css и app.js</code>. Проверьте изменения перед записью. Для просмотра введите <code>/preview index.html</code>, для остановки — <code>/stop</code>.</p></div><div class="row"><h3>04 &nbsp; Изучите команды</h3><p><code>/help</code> покажет справку, <code>/cost</code> — расход токенов, <code>/undo</code> отменит последнюю запись в сеансе. Язык CLI меняется командой <code>/lang ru</code>.</p></div></div></section><section class="guide" id="demo"><div><h2><span lang="en">Watch a run</span><span lang="ru">Запуск CLI</span></h2><p style="margin-top:18px"><span lang="en">Real output from an Ubuntu install. The CLI starts in Russian. Enter /lang en to switch to English.</span><span lang="ru">Реальный вывод после установки на Ubuntu. Воспроизведение не запускает команды на вашем ПК.</span></p><a class="label" href="https://github.com/artemrecomendac-collab/novyxai/actions/runs/51019579408"><span lang="en">View test log ↗</span><span lang="ru">Журнал проверки ↗</span></a></div><div class="term"><div class="bar"><span>npx novyxai --plain</span><button id="play"><span lang="en">▶ Replay</span><span lang="ru">▶ Повторить</span></button></div><pre id="log" lang="ru" tabindex="0">Novyx / 0.2.0
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:22px}body{--ink:#0b352a;--muted:#435d54;--line:#c6d3c7;--mint:#c6fc83;--paper:#f7f7ef;margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 system-ui,Arial,sans-serif;overflow-wrap:anywhere}header,main,footer{width:min(1180px,90%);margin:auto}header,nav,footer,.bar,.copy,.tabs,.brand,.stats,.flex{display:flex;align-items:center;justify-content:space-between;gap:20px}header,footer{padding:22px 0;border-bottom:1px solid var(--line);font-size:15px}a{color:inherit;text-underline-offset:4px}nav a,.brand,.stats a{text-decoration:none}nav a:hover,.stats a:hover,a.brand:hover{text-decoration:underline}.brand{font-size:27px;font-weight:750;letter-spacing:-1.4px;gap:10px}.brand svg{width:34px;transition:transform .3s}.brand:hover svg{transform:rotate(-8deg)}h1,h2,h3,p,pre{margin:0}h1,h2{font-weight:650;line-height:1.02;letter-spacing:-.068em;text-wrap:balance}h1{font-size:clamp(48px,5.7vw,79px);margin:18px 0 26px}h1 em{font:italic 1.1em/.98 Georgia,serif;color:#267257;letter-spacing:-.067em}h2{font-size:clamp(38px,4.3vw,60px)}h3{font-size:23px;letter-spacing:-.035em}p{color:var(--muted)}.lead{font-size:clamp(18px,1.6vw,21px);max-width:44ch;line-height:1.5}.hero,.guide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:5%;align-items:center;padding:clamp(54px,6.6vw,98px) 0}.guide{grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:start;padding:64px 0;border-top:1px solid var(--line)}.guide>div:first-child p,.row p{margin:12px 0}.row{border-bottom:1px solid var(--line);padding:24px 0}.row:first-child{padding-top:0}.row:last-child{border:none;padding-bottom:0}code,pre,.label,.term,button,.small{font:15px/1.55 Consolas,'Courier New',monospace}.label,.small{font-size:13px}.label{font-weight:700;color:#23694d}.dot{display:inline-block;width:8px;height:8px;background:#3c8a63;border-radius:50%;box-shadow:0 0 0 4px #deeed1;margin:0 10px 0 4px}.copy{background:#103f32;color:#fff;padding:8px 9px 8px 19px;max-width:390px;border-radius:9px;margin:28px 0 12px;gap:8px}.copy code{font-size:17px}.copy code:before{content:'$ ';color:var(--mint)}button,select{cursor:pointer}button{border:0;background:transparent;color:inherit;padding:10px 14px;border-radius:5px;transition:background-color .2s,transform .2s}button:hover{box-shadow:inset 0 0 0 1px currentColor}button:active{transform:scale(.97)}.copy button,.tabs button[aria-pressed=true]{background:var(--mint);color:#092d20}.stats{justify-content:flex-start;align-items:stretch;margin-top:27px;font-size:13px;color:var(--muted)}.stats a+a{border-left:1px solid var(--line);padding-left:24px}.stats strong{display:block;font:600 26px/1.25 monospace;color:var(--ink)}.stats small{display:block;min-height:16px}.term{background:#082c26;color:#f4f9ed;border-radius:16px;overflow:hidden;box-shadow:0 24px 48px -25px #052f2e77;min-width:0}.bar{padding:13px 22px;border-bottom:1px solid #ffffff22;color:#bfdbcf;font-size:13px}.bar button{color:var(--mint);padding:6px 10px}#ribbon{display:block;width:100%;height:180px;background:radial-gradient(ellipse at 55% 50%,#154e40,transparent 72%)}#screen{padding:12px 24px 20px;min-height:225px}#prompt{color:var(--mint)}#output,#log{white-space:pre-wrap;overflow-wrap:anywhere}#output{margin-top:18px}.tabs{justify-content:flex-start;gap:4px;padding:12px;border-top:1px solid #ffffff22;flex-wrap:wrap}.tabs button{font-size:14px}#timer{text-align:center}#clock{font-size:38px;letter-spacing:-2px;margin-top:10px}#timer button{color:var(--mint);border:1px solid #5d8373;padding:7px 10px}.snippet{background:#e6eee1;padding:11px 15px;border-radius:6px;font:15px/1.5 monospace;color:#154638}.snippet.flex{gap:6px}.snippet button{font-size:13px;padding:5px}.guide .label{display:block;margin-bottom:16px;font-size:14px}.row h3 b{color:#367458;font:15px monospace;margin-right:12px}details{border-bottom:1px solid var(--line);padding:18px 0}summary{cursor:pointer;font-size:21px;font-weight:600;letter-spacing:-.035em;list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:'+';float:right}details[open] summary:after{content:'−'}details p{margin:15px 0}#log{height:300px;overflow:auto;padding:20px;font-size:14px}form,label{display:grid;gap:7px;min-width:0}form{gap:17px}label{font-size:15px;font-weight:600}select,textarea,input{color:var(--ink);background:#fffef8;border:1px solid #9fb3a8;border-radius:7px;padding:12px;font:16px/1.4 system-ui;min-width:0;width:100%}textarea{resize:vertical}#language{width:auto;padding:7px 10px;font-size:15px;background:transparent}form button{background:var(--ink);color:var(--mint);padding:14px 19px;justify-self:start}#error{color:#a32b16}#error:empty{display:none}footer{border-top:1px solid var(--line);border-bottom:0;flex-wrap:wrap}footer nav{flex-wrap:wrap}#support a{font-size:16px}:focus-visible{outline:3px solid #50a578;outline-offset:4px}::selection{background:#c6fc83;color:#0b352a}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:no-preference){.hero>div:first-child{animation:rise .5s both}.hero .term{animation:rise .65s .1s both}.entered,details[open] p{animation:rise .38s both}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+@media(max-width:950px){main,header,footer{width:min(90%,660px)}.hero,.guide{grid-template-columns:minmax(0,1fr);gap:38px;padding:44px 0}h1{font-size:clamp(47px,10vw,72px)}header{flex-wrap:wrap;gap:14px}header nav{order:3;width:100%;gap:10px;flex-wrap:wrap}#ribbon{height:155px}.guide h2{font-size:43px}}
+@media(max-width:520px){body{font-size:16px}header{padding:15px 0}nav{font-size:14px}header nav a:nth-child(2){display:none}.bar{padding:12px 14px;gap:6px}.hero{padding-top:34px}.tabs{padding:10px 6px;gap:2px}.tabs button{font-size:12px;padding:10px 6px}#screen{padding:10px 14px;min-height:225px}#output,#prompt,#log{font-size:13px}.copy{padding-left:12px}.copy button{font-size:14px;padding:10px}.stats{gap:12px}.stats a+a{padding-left:12px}.snippet.flex{flex-wrap:wrap}#ribbon{height:130px}.guide h2{font-size:38px}.copy code{font-size:15px}#timer button{font-size:13px}#language{max-width:50%}}
+</style></head><body id="top"><header><a class="brand" href="#top"><svg viewBox="0 0 36 32" aria-hidden="true"><path fill="#003e2e" d="M0 32V0H10L25 15V0H36V32H26L10 19V32Z"/><path fill="#fff5e5" d="M10 9H14L20 15L15 20H11L16 15Z"/><path fill="#adf700" d="M20 18H24V22H20Z"/></svg>Novyx</a><nav><a href="#start"><span data-t="start">Quick start</span></a><a href="#features"><span data-t="features">Features</span></a><a href="#support"><span data-t="feedback">Feedback</span></a><a href="https://github.com/artemrecomendac-collab/novyxai">GitHub ↗</a></nav><select id="language" aria-label="Language"><option value="en" lang="en">English</option><option value="ru" lang="ru">Русский</option><option value="uk" lang="uk">Українська</option><option value="es" lang="es">Español</option><option value="de" lang="de">Deutsch</option><option value="fr" lang="fr">Français</option></select></header>
+<main><section class="hero"><div><a class="label" href="https://www.npmjs.com/package/novyxai"><i class="dot"></i>novyxai / v0.2.0 · alpha</a><h1><span data-t="title">From prompt</span><br><em><span data-t="accent">to patch.</span></em></h1><p class="lead"><span data-t="lead">A coding assistant in your terminal. Choose a local or cloud model, review the changes and decide what runs.</span></p>
+<div class="copy"><code id="cmd">npx novyxai</code><button data-copy="cmd"><span data-t="copy">Copy</span></button></div><p class="small"><a href="https://nodejs.org/">Node.js 22.18+</a> · <a href="#demo"><span data-t="watch">Watch the CLI</span> ↓</a></p>
+<div class="stats"><a href="https://www.npmjs.com/package/novyxai"><strong id="downloads">…</strong><span data-t="downloads">npm downloads · 7 days</span><small id="period"></small></a><a href="https://github.com/artemrecomendac-collab/novyxai/stargazers"><strong id="stars">…</strong><span data-t="stars">GitHub stars</span><small id="timestamp"></small></a></div></div>
+<div class="term"><div class="bar"><span>~/timer</span><span>Novyx · <span data-t="example">Example</span></span><button id="motion" aria-label="Pause animation">Ⅱ</button></div><canvas id="ribbon" aria-hidden="true"></canvas><div id="screen"><b id="prompt"></b><pre id="output"></pre><div id="timer" hidden><div id="clock">00:00</div><button id="run"><span data-t="run">Start</span></button> <button id="reset"><span data-t="reset">Reset</span></button></div></div><div class="tabs"><button aria-pressed="true">01 <span data-t="plan">Plan</span></button><button aria-pressed="false">02 <span data-t="review">Review</span></button><button aria-pressed="false">03 <span data-t="preview">Preview</span></button></div></div></section>
+<section id="start" class="guide"><div><span class="label">01 / CLI</span><h2><span data-t="first">First session</span></h2><p>Windows · macOS · Linux</p><a href="https://github.com/artemrecomendac-collab/novyxai/actions/runs/51019579408"><span data-t="test">Test results</span> ↗</a></div><div><div class="row"><h3><b>01</b><span data-t="folder">Open an empty folder</span></h3><p><span data-t="setup">Run npx novyxai with Node.js 22.18+. On Windows, try npx.cmd novyxai if PowerShell blocks scripts. For a global install, run the command below, then type novyxai.</span></p><div class="snippet flex"><code id="install">npm install -g novyxai</code><button data-copy="install"><span data-t="copy">Copy</span></button></div></div><div class="row"><h3><b>02</b><span data-t="model">Choose your model</span></h3><p><span data-t="models">Use /pick for an installed Ollama model or /connect for a cloud API key. Cloud providers receive selected context and may charge for usage.</span></p><div class="snippet">Ollama · Gemini · OpenRouter · Groq · OpenAI · Anthropic · DeepSeek</div></div><div class="row"><h3><b>03</b><span data-t="task">Try a three-file project</span></h3><p><span data-t="try">Paste this into Novyx. Check the proposed edits before accepting. Open the result with /preview index.html and stop the server with /stop.</span></p><div class="snippet flex"><code id="task"></code><button data-copy="task"><span data-t="copy">Copy</span></button></div></div></div></section>
+<section id="features" class="guide"><div><span class="label">02 / Novyx</span><h2><span data-t="work">Inside Novyx</span></h2></div><div><details open><summary><span data-t="ask">Understand a file</span></summary><p><span data-t="askBody">Read a file locally with /read. Use /ask to send it to your model with a question about a specific line or function.</span></p><code>/read app.js</code></details><details ><summary><span data-t="changes">Control each edit</span></summary><p><span data-t="changesBody">Use /edit for one file or /agent for several. Inspect the plan before writing. /undo reverts the last write in this session. Keep a Git backup for lasting history.</span></p><code>/checkpoints</code></details><details ><summary><span data-t="ctx">Manage context</span></summary><p><span data-t="ctxBody">Save a project note with /memory, trim context with /saver on and check reported token usage with /cost. Resume an unfinished agent task with /continue.</span></p><code>/saver on</code></details></div></section>
+<section id="demo" class="guide"><div><span class="label">03 / Ubuntu</span><h2><span data-t="record">A real CLI session</span></h2><p><span data-t="recordBody">Recorded /help output on Ubuntu, in Russian. The CLI supports English and Russian. The website language is independent.</span></p><code>/lang en · /lang ru</code></div><div class="term"><div class="bar"><span>npx novyxai --plain</span><button id="play">▶ <span data-t="replay">Replay</span></button></div><pre id="log" lang="ru" tabindex="0">Novyx / 0.2.0
 /home/runner/work/novyxai/novyxai
 Запусти Ollama или выбери /connect.
 /help — команды   /exit — выход   Ctrl+C — остановить ответ
@@ -67,20 +56,490 @@ Agent готовит правки нескольких файлов. Для за
 /save      /resume          сохранить или открыть локальную копию диалога
 /exit                       выйти
 
-Novyx ></pre></div></section><section class="guide" id="support"><h2><span lang="en">Support Novyx</span><span lang="ru">Поддержать Novyx</span></h2><div><div class="row"><h3><span lang="en">Try one task</span><span lang="ru">Попробуйте одно задание</span></h3><p><span lang="en">Build the timer and tell us where you got stuck. Include your OS and Node.js version. Remove API keys and private file paths.</span><span lang="ru">Создайте таймер и расскажите, где возникли трудности. Укажите ОС и версию Node.js. Удалите ключи и личные пути к файлам.</span></p></div><p style="margin-top:20px"><a href="https://github.com/artemrecomendac-collab/novyxai/issues/new"><span lang="en">Share feedback</span><span lang="ru">Оставить отзыв</span> ↗</a> · <a href="https://github.com/artemrecomendac-collab/novyxai"><span lang="en">Star on GitHub</span><span lang="ru">Поставить звезду на GitHub</span> ↗</a></p></div></section></main>
-<footer><b>Novyx</b><nav><a href="https://www.npmjs.com/package/novyxai">npm ↗</a><a href="https://github.com/artemrecomendac-collab/novyxai/issues/new"><span lang="en">Report an issue</span><span lang="ru">Сообщить об ошибке</span> ↗</a></nav></footer>
-<script>
-const $=id=>document.getElementById(id),buttons=document.querySelectorAll('.tabs button');
-const steps=[[$('prompt').textContent,$('output').textContent],['› Review changes · app.js','\n\n+ function reset() {\n+   clearInterval(timer);\n+   seconds = 0;\n+   render();\n+ }'],['› /preview index.html','\n\nOpen the timer in your browser.\nStart → Pause → Reset\n\n› /stop']];
-const russian=[['› /agent Создай таймер с кнопками запуска, паузы и сброса.','\n\nПлан\n  + index.html    Таймер и кнопки\n  + style.css     Оформление\n  + app.js        Отсчёт и сброс'],['› Проверка · app.js',steps[1][1]],['› /preview index.html','\n\nОткройте таймер в браузере.\nСтарт → Пауза → Сброс\n\n› /stop']];function select(i){const current=document.documentElement.lang==="ru"?russian:steps;
-buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
-$('prompt').textContent=current[i][0];$('output').textContent=current[i][1];
-$('waves').replaceChildren();
-for(let j=0;j<24;j++){
-const path=document.createElementNS('http://www.w3.org/2000/svg','path');
-let d='';for(let x=0;x<=500;x+=2){const t=x/500,y=55+j*1.4+Math.sin(t*10+j*.105+i*2)*Math.sin(t*Math.PI)**2*49;d+=(x?' L':'M')+x+' '+y.toFixed(1)}
-path.setAttribute('d',d);path.setAttribute('stroke',j<10?'#7ad4c2':'#cdf596');$('waves').append(path)
-}}
-buttons.forEach((b,i)=>b.onclick=()=>select(i));select(0);
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('cmd').textContent);$('copy').textContent=ru?'Готово':'Copied!'}catch{const range=document.createRange();range.selectNodeContents($('cmd'));const s=getSelection();s.removeAllRanges();s.addRange(range);$('copy').textContent=ru?'Выделено':'Selected'}setTimeout(()=>$('copy').textContent=ru?'Копировать':'Copy',2000)}
-const full=$('log').textContent;let replay; $('play').onclick=()=>{clearInterval(replay);const p=$('log');p.scrollTop=0;let n=0;function tick(){p.textContent=full.split('\n').slice(0,++n).join('\n');p.scrollTop=p.scrollHeight;if(p.textContent===full)clearInterval(replay)}replay=setInterval(tick,320);tick()};let ru=false;function language(r){ru=r;document.documentElement.lang=r?'ru':'en';$('language').textContent=r?'EN':'RU';$('language').title=r?'English':'Русский';$('copy').textContent=r?'Копировать':'Copy';$('quick').href=r?'#start-ru':'#start';document.title=r?'Novyx — помощник программиста в терминале':'Novyx — Terminal coding assistant for Ollama and cloud models';select(0)}$('language').onclick=()=>{language(!ru);try{localStorage.setItem('novyx-lang',document.documentElement.lang)}catch{}};let pref;try{pref=localStorage.getItem('novyx-lang')}catch{}language((pref||navigator.language).startsWith('ru'));</script></body></html>
+Novyx ></pre></div></section>
+<section class="guide" id="support"><div><span class="label">04 / GitHub</span><h2><span data-t="share">Help improve Novyx</span></h2><p><span data-t="privacy">This opens a public GitHub issue draft. Remove secrets and personal details first. You choose whether to publish.</span></p><a id="supportMail" hidden href="mailto:support@novyxai.pulseone.top"><span data-t="support">Email support</span> ↗</a></div><form id="report"><label><span data-t="topic">Topic</span><select id="topic"><option value="start" data-t="start">Quick start</option><option value="model" data-t="model">Choose your model</option><option value="site" data-t="site">Website</option><option value="idea" data-t="idea">Suggestion</option><option>Agent</option></select></label><label><span data-t="message">What happened? What did you expect?</span><textarea id="details" rows="4" required maxlength="600"></textarea></label><label><span data-t="system">System and version (optional)</span><input id="os" maxlength="75" placeholder="Windows 11 · Node 22.18 · Novyx 0.2.0"></label><p role="alert" id="error"></p><button><span data-t="send">Review on GitHub ↗</span></button></form></section></main>
+<footer><div><span data-t="business">Partnerships</span> · <a href="mailto:business@novyxai.pulseone.top">business@novyxai.pulseone.top</a></div><nav><a href="https://github.com/artemrecomendac-collab/novyxai#readme">README ↗</a><a href="https://www.npmjs.com/package/novyxai">npm ↗</a><a href="#top"><span data-t="back">Back to top</span> ↑</a></nav></footer><script>
+const langs=["en","ru","uk","es","de","fr"],D={
+ "lang": [
+  "Language",
+  "Язык",
+  "Мова",
+  "Idioma",
+  "Sprache",
+  "Langue"
+ ],
+ "start": [
+  "Quick start",
+  "Установка",
+  "Встановлення",
+  "Inicio",
+  "Einstieg",
+  "Installation"
+ ],
+ "features": [
+  "Features",
+  "Возможности",
+  "Можливості",
+  "Funciones",
+  "Funktionen",
+  "Fonctions"
+ ],
+ "feedback": [
+  "Feedback",
+  "Отзывы",
+  "Відгуки",
+  "Opiniones",
+  "Feedback",
+  "Avis"
+ ],
+ "title": [
+  "From prompt",
+  "От запроса",
+  "Від запиту",
+  "De la idea",
+  "Vom Prompt",
+  "De la demande"
+ ],
+ "accent": [
+  "to patch.",
+  "к правкам.",
+  "до змін.",
+  "al código.",
+  "zum Patch.",
+  "au code."
+ ],
+ "lead": [
+  "A coding assistant in your terminal. Choose a local or cloud model, review the changes and decide what runs.",
+  "Помощник программиста в терминале. Выберите локальную или облачную модель, проверьте правки и решите, что запустить.",
+  "Помічник програміста в терміналі. Виберіть локальну чи хмарну модель, перевірте зміни й вирішіть, що запустити.",
+  "Un asistente de programación en tu terminal. Elige un modelo local o en la nube, revisa los cambios y decide qué ejecutar.",
+  "Dein Programmierassistent im Terminal. Wähle ein lokales oder ein Cloud-Modell, prüfe die Änderungen und entscheide, was läuft.",
+  "Un assistant de programmation dans votre terminal. Choisissez un modèle local ou distant, vérifiez les modifications et décidez quoi exécuter."
+ ],
+ "copy": [
+  "Copy",
+  "Копировать",
+  "Копіювати",
+  "Copiar",
+  "Kopieren",
+  "Copier"
+ ],
+ "copied": [
+  "Copied!",
+  "Готово!",
+  "Готово!",
+  "¡Copiado!",
+  "Kopiert!",
+  "Copié !"
+ ],
+ "manual": [
+  "Select and copy",
+  "Выделите и скопируйте",
+  "Виділіть і скопіюйте",
+  "Selecciona y copia",
+  "Markieren und kopieren",
+  "Sélectionnez et copiez"
+ ],
+ "watch": [
+  "Watch the CLI",
+  "Запуск CLI",
+  "Запуск CLI",
+  "Ver la CLI",
+  "CLI ansehen",
+  "Voir la CLI"
+ ],
+ "downloads": [
+  "npm downloads · 7 days",
+  "Скачивания npm · 7 дней",
+  "Завантаження npm · 7 днів",
+  "Descargas npm · 7 días",
+  "npm-Downloads · 7 Tage",
+  "Téléchargements npm · 7 j"
+ ],
+ "stars": [
+  "GitHub stars",
+  "Звёзды GitHub",
+  "Зірки GitHub",
+  "Estrellas en GitHub",
+  "GitHub-Sterne",
+  "Étoiles GitHub"
+ ],
+ "missing": [
+  "Unavailable",
+  "Нет данных",
+  "Немає даних",
+  "Sin datos",
+  "Keine Daten",
+  "Indisponible"
+ ],
+ "example": [
+  "Example",
+  "Пример",
+  "Приклад",
+  "Ejemplo",
+  "Beispiel",
+  "Exemple"
+ ],
+ "pause": [
+  "Pause animation",
+  "Остановить анимацию",
+  "Зупинити анімацію",
+  "Pausar animación",
+  "Animation anhalten",
+  "Suspendre l’animation"
+ ],
+ "play": [
+  "Play animation",
+  "Включить анимацию",
+  "Увімкнути анімацію",
+  "Activar animación",
+  "Animation starten",
+  "Activer l’animation"
+ ],
+ "plan": [
+  "Plan",
+  "План",
+  "План",
+  "Plan",
+  "Plan",
+  "Plan"
+ ],
+ "review": [
+  "Review",
+  "Правки",
+  "Зміни",
+  "Revisar",
+  "Prüfen",
+  "Vérifier"
+ ],
+ "preview": [
+  "Preview",
+  "Просмотр",
+  "Перегляд",
+  "Vista previa",
+  "Vorschau",
+  "Aperçu"
+ ],
+ "prompt": [
+  "Build a timer with start, pause and reset.",
+  "Создай таймер с кнопками запуска, паузы и сброса.",
+  "Створи таймер із кнопками запуску, паузи та скидання.",
+  "Crea un temporizador con inicio, pausa y reinicio.",
+  "Erstelle einen Timer mit Start, Pause und Reset.",
+  "Crée un minuteur avec démarrage, pause et remise à zéro."
+ ],
+ "controls": [
+  "Controls",
+  "Кнопки",
+  "Кнопки",
+  "Controles",
+  "Steuerung",
+  "Commandes"
+ ],
+ "layout": [
+  "Layout",
+  "Оформление",
+  "Оформлення",
+  "Estilos",
+  "Layout",
+  "Mise en page"
+ ],
+ "logic": [
+  "Timer logic",
+  "Отсчёт и сброс",
+  "Відлік і скидання",
+  "Lógica",
+  "Zeitmessung",
+  "Décompte"
+ ],
+ "run": [
+  "Start",
+  "Старт",
+  "Старт",
+  "Iniciar",
+  "Start",
+  "Démarrer"
+ ],
+ "hold": [
+  "Pause",
+  "Пауза",
+  "Пауза",
+  "Pausa",
+  "Pause",
+  "Pause"
+ ],
+ "reset": [
+  "Reset",
+  "Сброс",
+  "Скинути",
+  "Reiniciar",
+  "Zurücksetzen",
+  "Réinitialiser"
+ ],
+ "first": [
+  "First session",
+  "Первый запуск",
+  "Перший запуск",
+  "Primera sesión",
+  "Erste Schritte",
+  "Première session"
+ ],
+ "folder": [
+  "Open an empty folder",
+  "Откройте пустую папку",
+  "Відкрийте порожню папку",
+  "Abre una carpeta vacía",
+  "Öffne einen leeren Ordner",
+  "Ouvrez un dossier vide"
+ ],
+ "setup": [
+  "Run npx novyxai with Node.js 22.18+. On Windows, try npx.cmd novyxai if PowerShell blocks scripts. For a global install, run the command below, then type novyxai.",
+  "Нужен Node.js 22.18+. Введите npx novyxai. Если PowerShell блокирует скрипты, введите npx.cmd novyxai. Для постоянной установки выполните команду ниже и запустите novyxai.",
+  "Потрібен Node.js 22.18+. Введіть npx novyxai. Якщо PowerShell блокує скрипти, спробуйте npx.cmd novyxai. Для глобального встановлення виконайте команду нижче й запустіть novyxai.",
+  "Con Node.js 22.18+ ejecuta npx novyxai. Si PowerShell bloquea los scripts, usa npx.cmd novyxai. Para instalarlo globalmente, ejecuta el comando de abajo y luego novyxai.",
+  "Starte npx novyxai mit Node.js 22.18+. Falls PowerShell Skripte blockiert, nutze npx.cmd novyxai. Für die globale Installation führe den folgenden Befehl aus und starte dann novyxai.",
+  "Avec Node.js 22.18+, lancez npx novyxai. Si PowerShell bloque les scripts, essayez npx.cmd novyxai. Pour une installation globale, exécutez la commande suivante puis novyxai."
+ ],
+ "model": [
+  "Choose your model",
+  "Выберите модель",
+  "Виберіть модель",
+  "Elige un modelo",
+  "Modell auswählen",
+  "Choisissez un modèle"
+ ],
+ "models": [
+  "Use /pick for an installed Ollama model or /connect for a cloud API key. Cloud providers receive selected context and may charge for usage.",
+  "Введите /pick для установленной модели Ollama или /connect для ввода ключа облачного сервиса. Провайдер получит выбранный контекст и может взимать плату.",
+  "Введіть /pick для встановленої моделі Ollama або /connect для ключа хмарного сервісу. Провайдер отримає вибраний контекст і може стягувати плату.",
+  "Usa /pick con Ollama o /connect con tu clave de API. El proveedor recibe el contexto seleccionado y puede cobrar por el uso.",
+  "Nutze /pick für Ollama oder /connect für deinen API-Schlüssel. Cloud-Anbieter erhalten den ausgewählten Kontext und können Gebühren berechnen.",
+  "Utilisez /pick pour Ollama ou /connect pour votre clé API. Le fournisseur reçoit le contexte sélectionné et peut facturer les requêtes."
+ ],
+ "task": [
+  "Try a three-file project",
+  "Создайте проект из трёх файлов",
+  "Створіть проєкт із трьох файлів",
+  "Prueba un proyecto de tres archivos",
+  "Projekt mit drei Dateien",
+  "Créez un projet de trois fichiers"
+ ],
+ "try": [
+  "Paste this into Novyx. Check the proposed edits before accepting. Open the result with /preview index.html and stop the server with /stop.",
+  "Вставьте задание в Novyx. Проверьте правки перед записью. Откройте результат через /preview index.html и остановите сервер командой /stop.",
+  "Вставте завдання в Novyx. Перевірте зміни перед записом. Відкрийте результат через /preview index.html і зупиніть сервер командою /stop.",
+  "Pega la tarea en Novyx y revisa los cambios. Abre el resultado con /preview index.html y detén el servidor con /stop.",
+  "Füge die Aufgabe in Novyx ein und prüfe die Änderungen. Öffne das Ergebnis mit /preview index.html und beende den Server mit /stop.",
+  "Collez cette tâche dans Novyx et vérifiez les modifications. Ouvrez le résultat avec /preview index.html puis arrêtez le serveur avec /stop."
+ ],
+ "work": [
+  "Inside Novyx",
+  "Что умеет Novyx",
+  "Що вміє Novyx",
+  "Cómo usar Novyx",
+  "So hilft Novyx",
+  "Découvrir Novyx"
+ ],
+ "ask": [
+  "Understand a file",
+  "Разобраться в коде",
+  "Зрозуміти код",
+  "Entender un archivo",
+  "Code verstehen",
+  "Comprendre un fichier"
+ ],
+ "askBody": [
+  "Read a file locally with /read. Use /ask to send it to your model with a question about a specific line or function.",
+  "Читайте файл локально через /read. Команда /ask передаст файл выбранной модели вместе с вопросом о строке или функции.",
+  "Читайте файл локально через /read. Команда /ask передасть файл моделі разом із запитанням про рядок або функцію.",
+  "Lee el archivo localmente con /read. Usa /ask para enviarlo al modelo con una pregunta sobre una línea o función.",
+  "Lies eine Datei lokal mit /read. Mit /ask sendest du sie zusammen mit einer Frage zu einer Zeile oder Funktion an das Modell.",
+  "Lisez un fichier localement avec /read. Utilisez /ask pour le transmettre au modèle avec une question sur une ligne ou une fonction."
+ ],
+ "changes": [
+  "Control each edit",
+  "Контролировать правки",
+  "Контролювати зміни",
+  "Controlar los cambios",
+  "Änderungen prüfen",
+  "Contrôler les modifications"
+ ],
+ "changesBody": [
+  "Use /edit for one file or /agent for several. Inspect the plan before writing. /undo reverts the last write in this session. Keep a Git backup for lasting history.",
+  "Для одного файла есть /edit, для нескольких — /agent. Проверьте план до записи. Команда /undo отменит последнюю запись в этом сеансе. Для полной истории используйте Git.",
+  "Для одного файлу є /edit, для кількох — /agent. Перевірте план до запису. /undo скасує останній запис у сеансі. Для повної історії використовуйте Git.",
+  "Usa /edit para un archivo o /agent para varios. Revisa el plan. /undo revierte la última escritura de la sesión. Usa Git para conservar el historial.",
+  "Mit /edit änderst du eine Datei, mit /agent mehrere. Prüfe den Plan. /undo macht den letzten Schreibvorgang der Sitzung rückgängig. Nutze Git für den Verlauf.",
+  "Utilisez /edit pour un fichier ou /agent pour plusieurs. Vérifiez le plan. /undo annule la dernière écriture de la session. Conservez l’historique avec Git."
+ ],
+ "ctx": [
+  "Manage context",
+  "Управлять контекстом",
+  "Керувати контекстом",
+  "Gestionar el contexto",
+  "Kontext steuern",
+  "Gérer le contexte"
+ ],
+ "ctxBody": [
+  "Save a project note with /memory, trim context with /saver on and check reported token usage with /cost. Resume an unfinished agent task with /continue.",
+  "Сохраните заметку о проекте через /memory, сократите контекст с /saver on и проверьте расход токенов через /cost. Продолжить задачу агента можно командой /continue.",
+  "Збережіть нотатку через /memory, скоротіть контекст із /saver on і перевірте витрати токенів через /cost. Для продовження завдання введіть /continue.",
+  "Guarda notas con /memory, reduce el contexto con /saver on y consulta los tokens con /cost. Retoma una tarea con /continue.",
+  "Speichere Notizen mit /memory, kürze den Kontext mit /saver on und prüfe Tokens mit /cost. Setze Aufgaben mit /continue fort.",
+  "Enregistrez une note avec /memory, limitez le contexte avec /saver on et consultez les jetons avec /cost. Reprenez une tâche avec /continue."
+ ],
+ "record": [
+  "A real CLI session",
+  "Реальный запуск CLI",
+  "Справжній запуск CLI",
+  "Una sesión real",
+  "Echte CLI-Sitzung",
+  "Une session réelle"
+ ],
+ "recordBody": [
+  "Recorded /help output on Ubuntu, in Russian. The CLI supports English and Russian. The website language is independent.",
+  "Запись вывода /help на Ubuntu на русском языке. Язык терминала выбирается отдельно от сайта. В CLI доступны русский и английский.",
+  "Запис виводу /help в Ubuntu російською. Мова термінала не залежить від сайту. CLI підтримує англійську й російську.",
+  "Salida real de /help en Ubuntu en ruso. El idioma de la web es independiente. La CLI admite inglés y ruso.",
+  "Aufzeichnung von /help auf Ubuntu auf Russisch. Die CLI unterstützt Englisch und Russisch, unabhängig von der Website.",
+  "Sortie réelle de /help sur Ubuntu en russe. La langue du site est indépendante. La CLI prend en charge l’anglais et le russe."
+ ],
+ "replay": [
+  "Replay",
+  "Повторить",
+  "Повторити",
+  "Repetir",
+  "Abspielen",
+  "Rejouer"
+ ],
+ "test": [
+  "Test results",
+  "Результаты тестов",
+  "Результати тестів",
+  "Resultados",
+  "Testergebnisse",
+  "Résultats des tests"
+ ],
+ "share": [
+  "Help improve Novyx",
+  "Помогите улучшить Novyx",
+  "Допоможіть покращити Novyx",
+  "Ayuda a mejorar Novyx",
+  "Hilf Novyx besser zu werden",
+  "Aidez-nous à améliorer Novyx"
+ ],
+ "privacy": [
+  "This opens a public GitHub issue draft. Remove secrets and personal details first. You choose whether to publish.",
+  "Откроется черновик публичного обращения на GitHub. Сначала уберите ключи и личные данные. Решение о публикации за вами.",
+  "Відкриється чернетка публічного звернення на GitHub. Спершу видаліть ключі й особисті дані. Ви самі вирішуєте, чи публікувати.",
+  "Se abrirá un borrador público en GitHub. Quita claves y datos personales antes de continuar. Tú decides si publicarlo.",
+  "Es öffnet sich ein Entwurf für ein öffentliches GitHub-Issue. Entferne vorher Schlüssel und persönliche Daten. Du entscheidest über die Veröffentlichung.",
+  "Un brouillon de ticket public s’ouvrira sur GitHub. Retirez d’abord les clés et les données personnelles. Vous décidez de publier ou non."
+ ],
+ "topic": [
+  "Topic",
+  "Тема",
+  "Тема",
+  "Tema",
+  "Thema",
+  "Sujet"
+ ],
+ "idea": [
+  "Suggestion",
+  "Предложение",
+  "Пропозиція",
+  "Sugerencia",
+  "Vorschlag",
+  "Suggestion"
+ ],
+ "site": [
+  "Website",
+  "Сайт",
+  "Сайт",
+  "Sitio web",
+  "Website",
+  "Site web"
+ ],
+ "message": [
+  "What happened? What did you expect?",
+  "Что произошло и чего вы ожидали?",
+  "Що сталося і чого ви очікували?",
+  "¿Qué pasó y qué esperabas?",
+  "Was ist passiert und was hast du erwartet?",
+  "Que s’est-il passé et qu’attendiez-vous ?"
+ ],
+ "system": [
+  "System and version (optional)",
+  "Система и версия (необязательно)",
+  "Система та версія (необов’язково)",
+  "Sistema y versión (opcional)",
+  "System und Version (optional)",
+  "Système et version (facultatif)"
+ ],
+ "send": [
+  "Review on GitHub ↗",
+  "Проверить на GitHub ↗",
+  "Перевірити на GitHub ↗",
+  "Revisar en GitHub ↗",
+  "Auf GitHub prüfen ↗",
+  "Vérifier sur GitHub ↗"
+ ],
+ "error": [
+  "Enter at least five characters and remove any keys.",
+  "Введите минимум пять символов и удалите ключи.",
+  "Введіть щонайменше п’ять символів і видаліть ключі.",
+  "Escribe al menos cinco caracteres y elimina las claves.",
+  "Mindestens fünf Zeichen eingeben und Schlüssel entfernen.",
+  "Saisissez au moins cinq caractères et retirez les clés."
+ ],
+ "business": [
+  "Partnerships",
+  "Партнёрство",
+  "Партнерство",
+  "Colaboraciones",
+  "Partnerschaften",
+  "Partenariats"
+ ],
+ "support": [
+  "Email support",
+  "Написать в поддержку",
+  "Написати в підтримку",
+  "Contactar con soporte",
+  "Support per E-Mail",
+  "Contacter le support"
+ ],
+ "back": [
+  "Back to top",
+  "Наверх",
+  "Нагору",
+  "Volver arriba",
+  "Nach oben",
+  "Haut de page"
+ ]
+};
+const $=id=>document.getElementById(id),tabs=[...document.querySelectorAll('.tabs button')],reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let lang='en',step=0,paused=reduce.matches,elapsed=0,running=false,started=0,tickId,playId;
+const t=k=>D[k][langs.indexOf(lang)],logText=$('log').textContent;
+function timerTick(){const s=Math.floor((elapsed+(running?performance.now()-started:0))/1000);$('clock').textContent=[Math.floor(s/60),s%60].map(n=>String(n).padStart(2,'0')).join(':')}
+function stopTimer(){if(running)elapsed+=performance.now()-started;running=false;clearInterval(tickId);$('run').textContent=t('run');timerTick()}
+$('run').onclick=()=>{if(running)return stopTimer();started=performance.now();running=true;tickId=setInterval(timerTick,200);$('run').textContent=t('hold')};$('reset').onclick=()=>{stopTimer();elapsed=0;timerTick()};
+function choose(i){step=i;tabs.forEach((b,n)=>b.setAttribute('aria-pressed',String(i===n)));$('prompt').textContent=['› /agent '+t('prompt'),'› '+t('review')+' · app.js','› /preview index.html'][i];$('output').textContent=[['+ index.html   '+t('controls'),'+ style.css    '+t('layout'),'+ app.js       '+t('logic')].join('\n'),'+ function reset() {\n+   clearInterval(timer);\n+   seconds = 0;\n+   render();\n+ }',''][i];$('timer').hidden=i!==2;if(i!==2)stopTimer();if(!reduce.matches&&!paused)$('screen').animate([{transform:'translateY(6px)',opacity:.4},{transform:'none',opacity:1}],{duration:230});draw()}
+tabs.forEach((b,i)=>b.onclick=()=>choose(i));
+const data={},sources=[['downloads','https://api.npmjs.org/downloads/point/last-week/novyxai','downloads','period'],['stars','https://api.github.com/repos/artemrecomendac-collab/novyxai','stargazers_count','timestamp']];
+function counts(){for(const [id,,,sub] of sources){const x=data[id];if(!x)continue;$(id).textContent=x.error?'—':x.n.toLocaleString(lang);$(sub).textContent=x.error?t('missing'):x.range||new Date(x.time).toLocaleDateString(lang)}}
+async function metric([id,url,key]){const cache='novyx-stat-'+id;try{const v=JSON.parse(localStorage.getItem(cache));if(v&&Number.isSafeInteger(v.n)&&v.n>=0&&Date.now()-v.time<900000){data[id]=v;counts();return}}catch{}const ctl=new AbortController(),timeout=setTimeout(()=>ctl.abort(),9000);try{const res=await fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',signal:ctl.signal});if(!res.ok)throw Error();const v=await res.json();if(!Number.isSafeInteger(v[key])||v[key]<0)throw Error();data[id]={n:v[key],time:Date.now(),range:v.start&&v.end?v.start+' — '+v.end:''};try{localStorage.setItem(cache,JSON.stringify(data[id]))}catch{}}catch{data[id]={error:true}}finally{clearTimeout(timeout);counts()}}
+const canvas=$('ribbon'),c=canvas.getContext('2d');let w,h,frame,visible=true,last=0,phase=0,mx=.5,xTarget=.5;
+function draw(){if(!c||!w)return;c.clearRect(0,0,w,h);c.fillStyle='#baffdb21';for(let x=8;x<w;x+=15)for(let y=7;y<h;y+=15)c.fillRect(x,y,1,1);const gradient=c.createLinearGradient(0,0,w,0);gradient.addColorStop(0,'#4fe2ce18');gradient.addColorStop(.26,'#58e1cd');gradient.addColorStop(.72,'#ceff78');gradient.addColorStop(1,'#cfff8020');c.strokeStyle=gradient;c.lineWidth=1;
+const point=(u,k)=>h*(.5+Math.sin(Math.PI*u)**.9*(.26*Math.sin(u*(7.8+step*1.6)+k*.058+phase+mx*1.5)+.13*Math.cos(u*14-phase*.68+k*.042+step))+(k-20)*.005);
+for(let k=0;k<41;k++){c.beginPath();for(let j=0;j<=120;j++)c.lineTo(w*j/120,point(j/120,k));c.globalAlpha=.37+.48*Math.sin(k*.12+phase)**2;c.stroke()}c.globalAlpha=1;c.fillStyle='#e2ffc8';for(let i=0;i<6;i++){let u=(.15+phase*.073+i/6)%1;c.fillRect(w*u-2,point(u,4+i*6)-2,4,4)}}
+function size(){if(!c)return;w=canvas.clientWidth;h=canvas.clientHeight;const d=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);c.setTransform(d,0,0,d,0,0);draw()}
+function animate(now){if(now-last>32){phase+=Math.min(50,now-last)*.00065;last=now;mx+=(xTarget-mx)*.1;draw()}frame=requestAnimationFrame(animate)}
+function sync(){cancelAnimationFrame(frame);$('motion').textContent=paused?'▶':'Ⅱ';$('motion').title=t(paused?'play':'pause');$('motion').setAttribute('aria-label',$('motion').title);if(c&&visible&&!paused&&!document.hidden)frame=requestAnimationFrame(animate)}
+$('motion').onclick=()=>{paused=!paused;sync()};reduce.addEventListener('change',()=>{paused=reduce.matches;sync()});window.addEventListener('resize',size);document.addEventListener('visibilitychange',sync);canvas.onpointermove=e=>xTarget=e.offsetX/w;canvas.onpointerleave=()=>xTarget=.5;
+if('IntersectionObserver' in window){new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()}).observe(canvas);const appear=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){e.target.classList.add('entered');appear.unobserve(e.target)}});document.querySelectorAll('.guide').forEach(el=>appear.observe(el))}
+function localize(v){lang=langs.includes(v)?v:'en';document.documentElement.lang=lang;$('language').value=lang;$('language').setAttribute('aria-label',t('lang'));document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));document.title='Novyx — '+t('lead').split('. ')[0];document.querySelector('meta[name=description]').content=t('lead');$('task').textContent='/agent '+t('prompt')+' (index.html, style.css, app.js)';$('run').textContent=t(running?'hold':'run');$('error').textContent='';choose(step);sync();counts()}
+$('language').onchange=e=>{localize(e.target.value);try{localStorage.setItem('novyx-lang',lang)}catch{}};let saved;try{saved=localStorage.getItem('novyx-lang')}catch{}size();localize(saved||navigator.language.split('-')[0]);sources.forEach(metric);
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{let text=$(b.dataset.copy);try{await navigator.clipboard.writeText(text.textContent);b.firstElementChild.textContent=t('copied')}catch{const r=document.createRange();r.selectNodeContents(text);const s=getSelection();s.removeAllRanges();s.addRange(r);b.firstElementChild.textContent=t('manual')}setTimeout(()=>b.firstElementChild.textContent=t('copy'),1800)});
+$('play').onclick=()=>{clearInterval(playId);const p=$('log');p.scrollTop=0;if(reduce.matches||paused){p.textContent=logText;return}const lines=logText.split('\n');let i=0;function tick(){p.textContent=lines.slice(0,++i).join('\n');p.scrollTop=p.scrollHeight;if(i>=lines.length)clearInterval(playId)}playId=setInterval(tick,310);tick()};
+$('report').oninput=()=>$('error').textContent='';$('report').onsubmit=e=>{e.preventDefault();const msg=$('details').value.trim(),os=$('os').value.trim();if(msg.length<5||/(sk-|ghp_|github_pat_|AIza|npm_|Bearer\s+|-----BEGIN .*PRIVATE KEY)/i.test(msg+' '+os)){$('error').textContent=t('error');return}const u=new URL('https://github.com/artemrecomendac-collab/novyxai/issues/new');u.searchParams.set('title','['+$('topic').selectedOptions[0].textContent+'] '+msg.split('\n')[0].slice(0,60));u.searchParams.set('body',msg+'\n\n'+os);window.open(u.href,'_blank','noopener,noreferrer')};
+</script></body></html>
