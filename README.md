@@ -2,7 +2,25 @@
 
 [![npm](https://img.shields.io/npm/v/novyxai?label=npm&color=12634a)](https://www.npmjs.com/package/novyxai) ![Node.js 22.18+](https://img.shields.io/badge/Node.js-22.18%2B-243633) ![Alpha](https://img.shields.io/badge/stage-alpha-f2b754)
 
-**A coding assistant for your terminal.** Ask questions about a file, review a patch, or build a small project with an agent. Choose a local Ollama model or connect your own cloud provider.
+[![MIT](https://img.shields.io/badge/license-MIT-12634a)](LICENSE) [![Install check](https://github.com/artemrecomendac-collab/novyxai/actions/workflows/install.yml/badge.svg)](https://github.com/artemrecomendac-collab/novyxai/actions/workflows/install.yml)
+
+**Build a small app from your terminal. Review the changes before Novyx writes them.**
+
+Choose a local Ollama model or connect a cloud provider with your own key. Start with one file, then hand a multi-file task to Agent.
+
+[**Try the interactive demo ↗**](https://novyxai.pulseone.top/#demo) · [Website](https://novyxai.pulseone.top/) · [npm](https://www.npmjs.com/package/novyxai)
+
+### Try a change in your browser
+
+Open the demo, paste each command separately and watch the glow change. This runs entirely in the page, with no API key or installation.
+
+```text
+/read style.css
+/edit style.css #ab96ff
+/undo
+```
+
+The demo simulates a CSS edit. For a real project, use the CLI below.
 
 [Quick start](#quick-start) · [Command guide](#command-guide) · [Report a bug](https://github.com/artemrecomendac-collab/novyxai/issues/new)
 
@@ -65,8 +83,14 @@ Try pausing and resuming the timer. Use `/stop` to close the preview server. To 
 
 Cloud providers receive prompts and approved context. Charges depend on your provider and plan. Keep secrets out of prompts, code excerpts and saved drafts. Review generated commands before running them. Use version control for lasting backups.
 
-## Feedback
+## Help test the alpha
 
-This repository hosts the website, documentation and issue tracker. The CLI is distributed through [npm](https://www.npmjs.com/package/novyxai).
+Try the timer above in an empty directory. Did the preview open? Did the timer stop when you clicked Pause? Tell us which step was confusing or failed.
+
+[Send private feedback](mailto:support@novyxai.pulseone.top) · [Open a public issue](https://github.com/artemrecomendac-collab/novyxai/issues/new)
 
 When [reporting a bug](https://github.com/artemrecomendac-collab/novyxai/issues/new), include your OS, Node.js version, Novyx version, provider and the smallest example that reproduces it. Remove keys, private paths and personal data.
+
+## License
+
+The files in this repository are available under the [MIT License](LICENSE).
