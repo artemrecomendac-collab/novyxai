@@ -1,0 +1,30 @@
+name: Novyx install check
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/install.yml']
+permissions: {}
+jobs:
+  cli:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.18.0'
+      - name: Install and run Novyx from npm
+        shell: bash
+        run: |
+          set -eo pipefail
+          export npm_config_cache="$RUNNER_TEMP/novyx-cache"
+          npm install --ignore-scripts --no-audit --no-fund novyxai@0.2.0
+          npx --no-install novyxai --help | tee help.txt
+          grep -q '/agent' help.txt
+          printf '/help\n/exit\n' | npx --no-install novyxai --plain | tee session.txt
+          grep -q 'Novyx' session.txt
+          echo '### Novyx 0.2.0' >> "$GITHUB_STEP_SUMMARY"
+          sed 's/^/    /' session.txt >> "$GITHUB_STEP_SUMMARY"
