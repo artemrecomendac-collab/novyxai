@@ -1,0 +1,7 @@
+node_modules/
+dist/
+playground/
+*.tgz
+.env*
+.npmrc
+*.log

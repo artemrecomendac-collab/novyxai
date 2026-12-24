@@ -1,0 +1,94 @@
+name: Novyx npm release
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Exact release version
+        required: true
+        default: '0.2.1'
+        type: string
+      stage:
+        description: Send to npm for approval after checks
+        required: true
+        default: false
+        type: boolean
+permissions:
+  contents: read
+concurrency:
+  group: novyx-npm-release
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Build and inspect package
+        env:
+          RELEASE: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          test -f cli/package.json || { echo "::error::Upload the reviewed Novyx sources to cli/ first"; exit 1; }
+          cd cli
+          npm test
+          node locale.test.js
+          mkdir ../package
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs'
+          import assert from 'node:assert/strict'
+          const pkg=JSON.parse(fs.readFileSync('package.json'))
+          assert.equal(pkg.name,'novyxai')
+          assert.equal(pkg.license,'MIT')
+          assert.equal(pkg.bin.novyxai,'dist/novyxai.js')
+          const version=process.env.RELEASE
+          assert.match(version,/^\d+\.\d+\.\d+$/)
+          const out='../package/'
+          fs.mkdirSync(out+'dist')
+          const files='agent api config core experience language launch-runtime launch novyxai platform response session ui vault workspace'.split(' ').map(n=>'dist/'+n+'.js')
+          for(const file of [...files,'README.md','LICENSE']){
+            const src=fs.readFileSync(file,'utf8')
+            assert(!/-----BEGIN [A-Z ]*PRIVATE KEY-----|(?:npm_|sk-|ghp_|github_pat_|AIza)[\w-]{24,}/.test(src),'Check '+file)
+            fs.writeFileSync(out+file,src.replace(/\b0\.2\.0\b/g,version))
+          }
+          const {name,type,description,bin,engines,license,repository,dependencies}=pkg
+          fs.writeFileSync(out+'package.json',JSON.stringify({name,version,type,description,bin,engines,license,repository,dependencies},null,2))
+          NODE
+          cd ../package
+          chmod +x dist/novyxai.js
+          node dist/novyxai.js --help > "$RUNNER_TEMP/help.txt"
+          grep -F "$RELEASE" "$RUNNER_TEMP/help.txt"
+          npm pack --dry-run --ignore-scripts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: novyx-package
+          path: package/
+          retention-days: 3
+  stage:
+    needs: build
+    if: inputs.stage && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: novyx-package
+          path: package
+      - run: npm install -g npm@11.20.0 --ignore-scripts
+      - working-directory: package
+        run: |
+          chmod +x dist/novyxai.js
+          npm stage publish --registry=https://registry.npmjs.org/

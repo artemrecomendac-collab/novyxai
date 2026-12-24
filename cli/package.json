@@ -1,0 +1,43 @@
+{
+  "name": "novyxai",
+  "version": "0.2.0",
+  "description": "Novyx terminal coding assistant with local and cloud model support",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "bin": {
+    "novyxai": "dist/novyxai.js"
+  },
+  "files": [
+    "dist/novyxai.js",
+    "dist/core.js",
+    "dist/workspace.js",
+    "dist/agent.js",
+    "dist/response.js",
+    "dist/api.js",
+    "dist/vault.js",
+    "dist/ui.js",
+    "dist/session.js",
+    "dist/config.js",
+    "dist/launch.js",
+    "dist/launch-runtime.js",
+    "dist/experience.js",
+    "dist/language.js",
+    "dist/platform.js",
+    "README.md"
+  ],
+  "scripts": {
+    "start": "node cli.ts",
+    "build": "node build.js",
+    "verify": "node verify-release.js",
+    "prepublishOnly": "npm run verify",
+    "prepack": "node build.js",
+    "test": "node startup.test.js && node checks.ts && node ui.test.js && node api.test.js && node response.test.js && node agent.test.js && node session.test.js && node launch.test.js && node experience.test.js && node build.js && node dist/novyxai.js --help"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/artemrecomendac-collab/novyxai.git"
+  }
+}
