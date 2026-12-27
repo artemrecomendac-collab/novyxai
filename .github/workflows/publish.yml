@@ -37,7 +37,11 @@ jobs:
           set -euo pipefail
           test -f cli/package.json || { echo "::error::Upload the reviewed Novyx sources to cli/ first"; exit 1; }
           cd cli
+          # verify changes HOME. Keep the same cache and prime the registry
+          # metadata needed to resolve the tarball's dependency range offline.
+          export npm_config_cache="$RUNNER_TEMP/novyx-npm-cache"
           npm ci --ignore-scripts --no-audit --no-fund
+          npm cache add "playwright-core@$(node -p "require('./package-lock.json').packages['node_modules/playwright-core'].version")"
           npm run verify
           npm run test:browser
           mkdir ../package
