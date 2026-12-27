@@ -7,7 +7,7 @@ import {fileURLToPath} from 'node:url'
 const root=fileURLToPath(new URL('.',import.meta.url))
 const pkg=JSON.parse(fs.readFileSync(path.join(root,'package.json'),'utf8').replace(/^\uFEFF/,''))
 assert.equal(pkg.name,'novyxai')
-assert.equal(pkg.version,'0.2.0')
+assert.equal(pkg.version,'0.8.0')
 assert.equal(pkg.bin.novyxai,'dist/novyxai.js')
 const npm=process.env.npm_execpath
 assert(npm&&path.isAbsolute(npm),'Run npm.cmd run verify')
@@ -27,7 +27,7 @@ try{
  console.log(run(process.execPath,[npm,'test']))
  console.log('2/4  Pack and inspect')
  const [pack]=JSON.parse(run(process.execPath,[npm,'pack','--ignore-scripts','--json','--pack-destination',sandbox]))
- assert.equal(pack.filename,'novyxai-0.2.0.tgz')
+ assert.equal(pack.filename,'novyxai-0.8.0.tgz')
  assert.deepEqual(pack.files.map(f=>f.path).sort(),[...pkg.files,'package.json'].sort(),'Unexpected or missing package files')
  console.log('3/4  Offline install into temporary folder')
  const target=path.join(sandbox,'test')
@@ -39,7 +39,7 @@ try{
  const exec=process.platform==='win32'?path.join(process.env.SystemRoot,'System32','cmd.exe'):path.join(target,'node_modules','.bin','novyxai')
  assert.match(run(exec,[...args,'--help'],target),/npm install -g novyxai/)
  assert.match(run(exec,[...args,'--plain'],target,'/checkpoints\n/exit\n'),/Нет точек восстановления|No checkpoints/)
- console.log('PASS novyxai@0.2.0 · archive, install, help, startup. Nothing published.')
+ console.log('PASS novyxai@0.8.0 · archive, install, help, startup. Nothing published.')
 }finally{
  if(path.dirname(sandbox)===os.tmpdir()&&path.basename(sandbox).startsWith('novyxai-verify-'))fs.rmSync(sandbox,{recursive:true,force:true})
 }

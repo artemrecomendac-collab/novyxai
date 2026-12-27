@@ -5,7 +5,7 @@ on:
       version:
         description: Exact release version
         required: true
-        default: '0.2.1'
+        default: '0.8.0'
         type: string
       stage:
         description: Send to npm for approval after checks
@@ -37,8 +37,9 @@ jobs:
           set -euo pipefail
           test -f cli/package.json || { echo "::error::Upload the reviewed Novyx sources to cli/ first"; exit 1; }
           cd cli
-          npm test
-          node locale.test.js
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run verify
+          npm run test:browser
           mkdir ../package
           node --input-type=module <<'NODE'
           import fs from 'node:fs'
@@ -49,16 +50,17 @@ jobs:
           assert.equal(pkg.bin.novyxai,'dist/novyxai.js')
           const version=process.env.RELEASE
           assert.match(version,/^\d+\.\d+\.\d+$/)
+          assert.equal(version,pkg.version,'Workflow version must match the tested package')
           const out='../package/'
           fs.mkdirSync(out+'dist')
-          const files='agent api config core experience language launch-runtime launch novyxai platform response session ui vault workspace'.split(' ').map(n=>'dist/'+n+'.js')
-          for(const file of [...files,'README.md','LICENSE']){
+          for(const file of pkg.files){
+            assert.match(file,/^(?:dist\/[a-z0-9-]+\.js|README\.md|LICENSE)$/)
             const src=fs.readFileSync(file,'utf8')
             assert(!/-----BEGIN [A-Z ]*PRIVATE KEY-----|(?:npm_|sk-|ghp_|github_pat_|AIza)[\w-]{24,}/.test(src),'Check '+file)
-            fs.writeFileSync(out+file,src.replace(/\b0\.2\.0\b/g,version))
+            fs.writeFileSync(out+file,src)
           }
-          const {name,type,description,bin,engines,license,repository,dependencies}=pkg
-          fs.writeFileSync(out+'package.json',JSON.stringify({name,version,type,description,bin,engines,license,repository,dependencies},null,2))
+          const {name,type,description,bin,engines,license,repository,dependencies,homepage}=pkg
+          fs.writeFileSync(out+'package.json',JSON.stringify({name,version,type,description,bin,engines,license,repository,dependencies,homepage},null,2))
           NODE
           cd ../package
           chmod +x dist/novyxai.js

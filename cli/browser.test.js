@@ -1,0 +1,53 @@
+import fs from 'node:fs'
+import assert from 'node:assert/strict'
+import {checkSite} from './browser.js'
+
+const dir=fs.mkdtempSync('novyx-browser-')
+const html=dir+'/index.html'
+const js=dir+'/app.js'
+try{
+ fs.writeFileSync(html,'<!doctype html><meta name="viewport" content="width=device-width"><body><script src="app.js"></script>')
+ const store='document.body.innerHTML="<button id=add>Add</button><output id=cart>0</output>";'
+ const checks=[{name:'Cart',steps:[{action:'click',selector:'#add'},{action:'text',selector:'#cart',value:'1'}]}]
+ // A disappearing remove button is not proof of a working cart. Check the
+ // computed total after removing the product on both viewport sizes.
+ const cartTest=[{name:'Cart',steps:[...checks[0].steps,
+  {action:'text',selector:'#total',value:'10'},
+  {action:'click',selector:'#remove'},
+  {action:'text',selector:'#total',value:'7'}
+ ]}]
+ fs.writeFileSync(js,store+`
+ document.body.insertAdjacentHTML('beforeend','<output id="total">7</output><button id="remove">Remove</button>');
+ const total=document.querySelector('#total')
+ document.querySelector('#add').addEventListener('click',()=>{
+  document.querySelector('#cart').textContent='1'
+  total.textContent=String(Number(total.textContent)+3)
+ })
+ document.querySelector('#remove').addEventListener('click',()=>total.textContent=String(Number(total.textContent)-3))
+ `)
+ const good=await checkSite(html,AbortSignal.timeout(35000),undefined,cartTest,true)
+ assert.ok(good.ok,good.log)
+ assert(!good.incomplete)
+ assert.deepEqual(good.screenshots.map(s=>s.width),[1280,390])
+ assert.ok(good.screenshots.every(s=>s.data.startsWith('/9j/')&&s.data.length<=409600))
+ fs.writeFileSync(js,`document.body.innerHTML='<button id="add" aria-controls="cart" aria-expanded="false">Add</button><div style="opacity:0;pointer-events:none"><output id="cart">1</output></div>';
+ document.querySelector("#add").onclick=e=>e.target.setAttribute("aria-expanded","true")`)
+ const invisible=await checkSite(html,AbortSignal.timeout(35000),undefined,checks)
+ assert.equal(invisible.ok,false)
+ assert.match(invisible.log,/Expanded panel: transparent element or parent/)
+ fs.writeFileSync(js,store)
+ const inert=await checkSite(html,AbortSignal.timeout(35000),undefined,checks)
+ assert.equal(inert.ok,false)
+ assert.match(inert.log,/Cart step 2/)
+ fs.writeFileSync(js,'document.body.innerHTML="<div style=width:650px>Novyx</div>";throw Error("fixture-error")')
+ const bad=await checkSite(html,AbortSignal.timeout(35000))
+ assert.equal(bad.unavailable,undefined,bad.log)
+ assert.equal(bad.ok,false)
+ assert.match(bad.log,/390px/)
+ assert.match(bad.log,/fixture-error/)
+ console.log('PASS browser: rendering, mobile overflow, script errors and inert cart detection')
+}finally{
+ fs.rmSync(html,{force:true})
+ fs.rmSync(js,{force:true})
+ fs.rmdirSync(dir)
+}

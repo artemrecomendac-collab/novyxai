@@ -1,4 +1,4 @@
-export const commands=['/agent','/ask','/checkpoints','/connect','/continue','/cost','/disconnect','/edit','/exit','/help','/history','/install','/lang','/launch','/memory','/model','/models','/new','/pick','/preview','/read','/resume','/route','/run','/save','/saver','/setup','/stop','/undo']
+export const commands=['/image','/design','/access','/live','/dashboard','/debug','/visual','/reviewer','/browser','/check','/mcp','/repair','/review','/roles','/agent','/ask','/budget','/checkpoints','/compare','/connect','/continue','/cost','/disconnect','/edit','/exit','/help','/history','/install','/lang','/launch','/memory','/model','/models','/new','/parallel','/pick','/rate','/preview','/read','/resume','/route','/run','/save','/saver','/setup','/stop','/undo']
 export function validateDraft(resume,writes,originals){
  if(!resume)return []
  if(!Array.isArray(resume.drafts)||resume.drafts.length>writes.length||JSON.stringify([...originals])!==JSON.stringify(resume.originals))
@@ -15,7 +15,7 @@ export function recall(){
  let pos=0,draft=''
  return {
   add(line){
-   if(line&&line.length<4000&&!/^(?:\/(?:connect|disconnect|run|memory)\b)|(?:sk-|AIza|gsk_|api[_ -]?key|password|secret|bearer\s)/i.test(line)&&list.at(-1)!==line)list.push(line)
+   if(line&&line.length<4000&&!/^(?:\/(?:connect|disconnect|run|memory|mcp)\b)|(?:sk-|AIza|gsk_|api[_ -]?key|password|secret|bearer\s)/i.test(line)&&list.at(-1)!==line)list.push(line)
    if(list.length>60)list.shift()
    pos=list.length
   },
@@ -26,13 +26,29 @@ export function recall(){
   }
  }
 }
-export const EnglishHelp=`Novyx 0.2.0 · novyxai
+export const EnglishHelp=`Novyx 0.8.0 · novyxai
 Install · npm install -g novyxai
 Run · novyxai or npx novyxai
 Plain text · novyxai --plain
 Tab — Chat / Plan / Code / Debug / Agent
 Chat answers questions. Plan outlines steps. Code shows examples. Debug explains errors.
 Agent edits up to 20 files per task and asks before writing.
+/roles                      show team and repair settings
+/review on | off            ask Reviewer for an extra review before writing
+/reviewer MODEL_ID | off    choose a reviewer on this provider or reset to task model
+/access ask | project | full   session permissions (default ask)
+/dashboard                  show the latest agent timeline
+/live on | off              preview draft HTML and CSS without scripts
+/debug on | off             add Tester diagnosis and recheck within /repair
+/memory map | prefer TEXT   show file links or save a project preference
+/visual on | off            offer screenshot review for Agent sites (default off)
+/repair 0–5                 maximum repair rounds (default 2)
+/browser on | off           offer automatic site checks
+/check index.html           rerun the last matching scenarios or check layout only
+/mcp                        local tool server commands
+/rate auto                  refresh OpenRouter prices and clear manual override
+/image file.png | question   ask about an image without editing files
+/design file.png | task      give Agent a visual reference
 /agent task                 plan edits and run checks
 /setup                      open the start menu
 /lang en | ru               select English or Russian
@@ -44,9 +60,13 @@ Agent edits up to 20 files per task and asks before writing.
 Use ↑ ↓ for history. Type / and press Tab to complete a command.
 /launch calculator.py       check and run a Python or Node.js file
 Try “Create and run a Python calculator” in Chat.
-/checkpoints                list the last 10 sets of edits in memory
-/memory text                save a project note (clear to remove)
-/route ID                   choose a model for short tasks (off to disable)
+/budget N [USD]             request cap per task and optional estimated USD cap (off resets)
+/rate IN OUT                current model USD per million input/output tokens
+/compare ID | question      two independent replies, same provider, no file changes
+/parallel 1-4               Agent workers (default 1)
+/checkpoints [on|off]       list edits or toggle local snapshot storage
+/memory [add] text          replace or append project notes (clear removes all)
+/route ID                   alternate model by complexity and rates (off resets)
 /connect                    connect a cloud provider and select a model
 /disconnect                 remove a saved API key
 /pick                       choose a local model
@@ -55,7 +75,7 @@ Try “Create and run a Python calculator” in Chat.
 /read file                  read a local file
 /ask file | question        send file contents and a question to the model
 /edit file | task           preview changes before saving
-/undo                       undo the last write in this session
+/undo                       undo the latest available batch
 /run command                run a command after approval
 /cost                       show session token usage
 /history                    show the conversation

@@ -46,11 +46,11 @@ function execute(bin,args,source){
   })
  })
 }
-export async function launchInteractive(name,expected,read,rl,ui,ask,log){
+export async function launchInteractive(name,expected,read,rl,ui,ask,log,auto=false){
  if(!process.stdin.isTTY||!process.stdout.isTTY)throw Error('Для запуска программы открой интерактивный терминал.')
  let bin
  return launchFile(name,{
-  read,log,cwd:process.cwd(),
+  read,log,auto,cwd:process.cwd(),
   pick:(options,current)=>ui.pick(ask,options,current),
   check:async(spec,source)=>{
    bin=interpreter(spec.tool)

@@ -45,7 +45,7 @@ export async function launchFile(name,host,expected){
  const check=await host.check(spec,original)
  if(!check.ok)return check
  host.log('Синтаксис проверен.')
- if(!await confirmCommand(host.pick,host.log,cmd,host.cwd)){
+ if(!host.auto&&!await confirmCommand(host.pick,host.log,cmd,host.cwd)){
   host.log('Запуск отменён. Файл сохранён.')
   return
  }

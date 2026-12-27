@@ -1,7 +1,9 @@
 import {statusLine} from './session.js'
 // Display layer. Readline remains responsible for Unicode input, paste and editing.
-import {recall,commands} from './experience.js'
-export function createUI(rl, stdin, stdout, enabled,tr=s=>s){
+import {recall} from './experience.js'
+import {screen} from './screen.js'
+export function createUI(rl, stdin, stdout, enabled,tr=s=>s,lang=()=> 'en'){
+ const view=screen(stdout,enabled,lang)
  const write=s=>stdout.write(tr(s))
  const history=recall()
  const color=(n,s)=>enabled?'\x1b[38;5;'+n+'m'+s+'\x1b[0m':s
@@ -9,6 +11,7 @@ export function createUI(rl, stdin, stdout, enabled,tr=s=>s){
  const width=()=>Math.max(16,Math.min(84,(stdout.columns||80)-2))
  const fit=(s,n)=>s.length<=n?s:s.slice(0,n-3)+'...'
  const modes=['Chat','Plan','Code','Debug','Agent']
+ let currentModel='',currentProvider='',currentTokens=0
  let mode=0,typing=false,choose=false,choice=0,options=[],timer=null
  const prompt=()=>light('>>> ')+violet(modes[mode])+light('  > ')
  function drawChoice(){
@@ -30,20 +33,22 @@ export function createUI(rl, stdin, stdout, enabled,tr=s=>s){
    }
   }else if(typing&&key.name==='tab'&&!rl.line?.startsWith('/')){
    mode=(mode+(key.shift?-1:1)+modes.length)%modes.length
-   rl.setPrompt(prompt());rl.prompt(true)
+   view.update(statusLine(currentProvider,currentModel,currentTokens,width()),modes[mode]);rl.setPrompt(prompt());rl.prompt(true)
   }else if(typing&&_==='/'&&rl.line==='/'){
-   write('\r\x1b[2K'+blue(commands.join('  '))+'\r\n')
+   write('\r\x1b[2K'+blue(fit('/agent   /access   /undo   /help   · Tab',width()))+'\r\n')
    rl.prompt(true)
   }
  })
  function close(){
   if(timer!==null){clearInterval(timer);timer=null;write('\r\x1b[2K')}
  }
- rl.on('close',close)
+ rl.on('close',()=>{close();view.close()})
  return {
+  status:view.status,close(){close();view.close()},
   get mode(){return modes[mode]},
   banner(cwd){
-   if(!enabled){write('Novyx / 0.2.0\n'+cwd+'\n');return}
+   view.open(cwd)
+   if(!enabled){write('Novyx / 0.8.0\n'+cwd+'\n');return}
    const logo=[
     '##  #  ###  #   # #   # #   #',
     '# # # #   # #   #  # #   # # ',
@@ -51,18 +56,20 @@ export function createUI(rl, stdin, stdout, enabled,tr=s=>s){
     '#  ##  ###    #     #    # # '
    ]
    if(width()>38)logo.forEach((line,i)=>write(color([194,157,121,79][i],'  '+line.replace(/#/g,'█'))+'\n'))
-   write('\n'+violet('  Novyx  /  0.2.0')+'\n'+blue(fit('  '+cwd,width()))+'\n')
+   write('\n'+violet('  Novyx  /  0.8.0')+'\n'+blue(fit('  '+cwd,width()))+'\n')
    write(light('  /agent')+' задача   '+light('/checkpoints')+' история правок\n')
    write(light('  /connect')+' подключить API   '+light('/disconnect')+' удалить ключ\n')
    write(light('  Tab')+' режим   '+light('/pick')+' модель   '+light('/help')+' команды\n')
   },
   async input(ask,model,provider,tokens){
+   currentProvider=provider;currentModel=model;currentTokens=tokens
    if(!enabled)return ask(model+' > ')
    const w=width()
    // Move down within the viewport without clearing scrollback or moving to row 1.
-   if(stdout.rows>=8)write('\x1b[999B\r\n')
+   view.update(statusLine(provider,model,tokens,width()),modes[mode])
+   if(!view.active&&stdout.rows>=8)write('\x1b[999B\r\n')
    const title=fit(statusLine(provider,model,tokens,w),w)
-   write(blue(title)+'\r\n')
+   if(!view.active)write(blue(title)+'\r\n')
    typing=true
    let line
    try{line=await ask(prompt())}finally{typing=false}
@@ -91,7 +98,7 @@ export function createUI(rl, stdin, stdout, enabled,tr=s=>s){
     return names[n]
    }finally{
     choose=false
-    if(enabled)write('\r\x1b[0J')
+    if(enabled&&!view.active)write('\r\x1b[0J')
    }
   },
   start(){

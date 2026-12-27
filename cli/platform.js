@@ -54,6 +54,9 @@ export async function preview(name,yes,log){
  await new Promise((resolve,reject)=>{srv.once('error',reject);srv.listen(0,'127.0.0.1',resolve)})
  server=srv
  const url='http://127.0.0.1:'+srv.address().port+'/'+encodeURIComponent(page)
+ openUrl(url,log)
+}
+export function openUrl(url,log){
  log(url+'  ·  /stop')
  const win=process.platform==='win32'
  const exe=win?path.join(process.env.SystemRoot,'System32','rundll32.exe'):process.platform==='darwin'?'open':'xdg-open'

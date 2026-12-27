@@ -42,3 +42,14 @@ async function verify(){
  return 'PASS: '+count+' response checks'
 }
 console.log(await verify())
+import {unwrapDraft} from './response.js'
+import {strict as verifyWrapper} from 'node:assert'
+{
+ const files={'add.mjs':'export function add(a, b) { return a + b; }\n','square.mjs':'export function square(x) { return x * x; }\n'}
+ const list=Object.entries(files).map(([path,content])=>({path,content}))
+ verifyWrapper.equal(unwrapDraft('add.mjs',JSON.stringify({files:list})),files['add.mjs'])
+ verifyWrapper.equal(unwrapDraft('square.mjs',JSON.stringify(files)),files['square.mjs'])
+ verifyWrapper.throws(()=>unwrapDraft('wrong.mjs',JSON.stringify(files)))
+ verifyWrapper.throws(()=>unwrapDraft('add.mjs',JSON.stringify({files:[...list,list[0]]})))
+ verifyWrapper.equal(unwrapDraft('data.json',JSON.stringify(files)),JSON.stringify(files))
+}

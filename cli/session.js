@@ -1,13 +1,16 @@
 export const WAIT_MS=120000
 export function taskClock(now=()=>performance.now()){
- let left=WAIT_MS
+ let left=WAIT_MS,active=0,start=0
+ const remaining=()=>left-(active?now()-start:0)
  const fail=()=>new Error('Истекли 2 минуты ожидания модели. Текущий запрос остановлен. Попробуй задачу поменьше или другую модель.')
  return {
-  remaining:()=>Math.max(0,Math.ceil(left/1000)),
+  remaining:()=>Math.max(0,Math.ceil(remaining()/1000)),
   async run(signal,fn){
-   if(left<=0)throw fail()
-   const start=now()
-   const timeout=AbortSignal.timeout(Math.max(1,Math.ceil(left)))
+   const available=remaining()
+   if(available<=0)throw fail()
+   if(!active)start=now()
+   active++
+   const timeout=AbortSignal.timeout(Math.max(1,Math.ceil(available)))
    const combined=AbortSignal.any([signal,timeout])
    try{
     const answer=await fn(combined)
@@ -16,7 +19,7 @@ export function taskClock(now=()=>performance.now()){
    }catch(error){
     if(timeout.aborted)throw fail()
     throw error
-   }finally{left-=now()-start}
+   }finally{if(--active===0)left-=now()-start}
   }
  }
 }

@@ -80,11 +80,44 @@ function pause(ms,signal){
   signal.addEventListener('abort',abort,{once:true})
  })
 }
+const visionProviders=new Set(['gemini','openai','openrouter','anthropic','ollama'])
+export function supportsVision(provider){return visionProviders.has(provider)}
+// Determine transport type from bytes, not the file extension supplied by a caller.
+export function imageType(image){
+ if(image.length>=5&&image[0]===255&&image[1]===216&&image[2]===255&&image.at(-2)===255&&image.at(-1)===217)return 'image/jpeg'
+ if(image.length>=45&&image.subarray(0,8).toString('hex')==='89504e470d0a1a0a'&&
+    image.readUInt32BE(8)===13&&image.toString('latin1',12,16)==='IHDR'&&image.toString('latin1',image.length-8,image.length-4)==='IEND')return 'image/png'
+ if(image.length>=24&&image.toString('latin1',0,4)==='RIFF'&&image.readUInt32LE(4)===image.length-8&&
+    /^WEBPVP8[ LX]$/.test(image.toString('latin1',8,16)))return 'image/webp'
+ throw Error('Expected a JPEG, PNG or WebP screenshot.')
+}
+const mime=data=>imageType(Buffer.from(data,'base64'))
+function validateImages(provider,messages){
+ for(const [index,message] of messages.entries()){
+  if(message.images===undefined)continue
+  if(!supportsVision(provider))throw Error('Visual review is unavailable for this provider.')
+  if(index!==messages.length-1||message.role!=='user'||typeof message.content!=='string'||!message.content.trim())
+   throw Error('Screenshots require a final user message with a prompt.')
+  if(!Array.isArray(message.images)||message.images.length<1||message.images.length>2)
+   throw Error('Visual review expects one or two screenshots.')
+  const limit=2*1024*1024
+  for(const data of message.images){
+   if(typeof data!=='string'||data.length>4*Math.ceil(limit/3))throw Error('Invalid or oversized screenshot.')
+   const image=Buffer.from(data,'base64')
+   if(image.length>limit||image.toString('base64')!==data)throw Error('Invalid or oversized screenshot.')
+   imageType(image)
+  }
+ }
+}
 export function geminiPayload(messages,fileDraft=false){
+ validateImages('gemini',messages)
  const text=messages.filter(m=>m.role==='system').map(m=>m.content).join('\n')
  return {
   ...(text?{systemInstruction:{parts:[{text}]}}:{}),
-  contents:messages.filter(m=>m.role!=='system').map(m=>({role:m.role==='assistant'?'model':'user',parts:[{text:m.content}]})),
+  contents:messages.filter(m=>m.role!=='system').map(m=>({
+   role:m.role==='assistant'?'model':'user',
+   parts:[{text:m.content},...(m.images||[]).map(data=>({inlineData:{mimeType:mime(data),data}}))]
+  })),
   generationConfig:{maxOutputTokens:fileDraft?8192:2048}
  }
 }
@@ -157,6 +190,18 @@ export async function catalog(p,key,signal,request=fetch){
 }
 export function payload(p,model,messages,fileDraft=false){
  if(p==='gemini')return geminiPayload(messages,fileDraft)
+ validateImages(p,messages)
+ if(p==='ollama')return {model,messages,stream:true,...(model.startsWith('qwen3.5')?{think:false}:{}),options:{num_predict:fileDraft?4096:2048}}
+ if(messages.at(-1)?.images){
+  messages=messages.map(m=>{
+   if(!m.images)return m
+   const text={type:'text',text:m.content}
+   const images=m.images.map(data=>p==='anthropic'?
+    {type:'image',source:{type:'base64',media_type:mime(data),data}}:
+    {type:'image_url',image_url:{url:'data:'+mime(data)+';base64,'+data}})
+   return {role:m.role,content:p==='anthropic'?[...images,text]:[text,...images]}
+  })
+ }
  if(fileDraft&&p==='openrouter'&&(model==='openrouter/free'||model.endsWith(':free')))
   return {model,messages,stream:true,max_tokens:8192,stream_options:{include_usage:true}}
  if(p==='anthropic')return {model,stream:true,max_tokens:2048,system:messages.filter(m=>m.role==='system').map(m=>m.content).join('\n'),messages:messages.filter(m=>m.role!=='system')}

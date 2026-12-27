@@ -1,6 +1,13 @@
 {
   "name": "novyxai",
-  "version": "0.2.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/artemrecomendac-collab/novyxai.git",
+    "directory": "cli"
+  },
+  "homepage": "https://novyxai.pulseone.top/",
+  "version": "0.8.0",
   "description": "Novyx terminal coding assistant with local and cloud model support",
   "type": "module",
   "engines": {
@@ -10,7 +17,11 @@
     "novyxai": "dist/novyxai.js"
   },
   "files": [
+    "LICENSE",
     "dist/novyxai.js",
+    "dist/reference.js",
+    "dist/storage.js",
+    "dist/limits.js",
     "dist/core.js",
     "dist/workspace.js",
     "dist/agent.js",
@@ -25,19 +36,31 @@
     "dist/experience.js",
     "dist/language.js",
     "dist/platform.js",
-    "README.md"
+    "README.md",
+    "dist/browser.js",
+    "dist/mcp.js",
+    "dist/pricing.js",
+    "dist/runtime.js",
+    "dist/screen.js",
+    "dist/team.js",
+    "dist/project.js",
+    "dist/scenarios.js",
+    "dist/contracts.js",
+    "dist/quality.js",
+    "dist/live.js",
+    "dist/studio.js",
+    "dist/access.js"
   ],
   "scripts": {
+    "test:browser": "node browser.test.js",
     "start": "node cli.ts",
     "build": "node build.js",
     "verify": "node verify-release.js",
     "prepublishOnly": "npm run verify",
     "prepack": "node build.js",
-    "test": "node startup.test.js && node checks.ts && node ui.test.js && node api.test.js && node response.test.js && node agent.test.js && node session.test.js && node launch.test.js && node experience.test.js && node build.js && node dist/novyxai.js --help"
+    "test": "node startup.test.js && node checks.ts && node ui.test.js && node api.test.js && node response.test.js && node agent.test.js && node session.test.js && node launch.test.js && node experience.test.js && node limits.test.js && node storage.test.js && node parallel.test.js && node build.js && node locale.test.js && node integration.test.js && node dist/novyxai.js --help && node next.test.js && node project.test.js && node scenarios.test.js && node intelligence.test.js && node contracts.test.js && node vision.test.js && node quality.test.js && node studio.test.js && node debug.test.js && node access.test.js && node browser-launch.test.js && node scenarios071.test.js && node repair071.test.js && node context080.test.js && node patch080.test.js && node visual080.test.js && node reference080.test.js"
   },
-  "license": "MIT",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/artemrecomendac-collab/novyxai.git"
+  "dependencies": {
+    "playwright-core": "^1.56.0"
   }
 }
