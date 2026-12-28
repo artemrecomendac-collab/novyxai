@@ -6,6 +6,9 @@ const step=(action,selector,value)=>({action,selector,value})
 const click=step('click','#add')
 const result=step('text','#cart','1')
 const plan=(...steps)=>[{name:'Cart',steps}]
+for(const key of '0123456789.+-*/'){
+ assert.equal(normalizeScenarios(plan(step('press','#search',key),result))[0].steps[0].value,key)
+}
 const rejected=[]
 assert.deepEqual(generatedScenarios([{action:'eval'},...plan(click,result)],i=>rejected.push(i)),normalizeScenarios(plan(click,result)))
 assert.deepEqual(rejected,[1])
@@ -103,6 +106,8 @@ try{
   assert.equal(weakResult.incomplete,true,weakResult.log)
   assert.match(weakResult.log,/1280px.*390px/)
  }
+ const keyboard=await verify(plan(step('press','#search','/'),step('contains','#status','/')))
+ assert.ok(keyboard.ok&&!keyboard.incomplete,keyboard.log)
  const realChange=await verify(plan(step('fill','#search','book'),click,result))
  assert.ok(realChange.ok&&!realChange.incomplete,realChange.log)
  const captured=await checkSite(page,AbortSignal.timeout(10000),driver,[...plan(click,result),...actions],true)

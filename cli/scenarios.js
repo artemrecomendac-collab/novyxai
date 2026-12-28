@@ -1,7 +1,7 @@
 export const scenarioPrompt = [
  'Return a JSON array of 1-4 {name,steps} objects with no extra keys. One per criterion. Short names like "[1] Search".',
  'Start fresh on desktop and mobile for each scenario. Use 2-12 steps with action, selector and only when required value.',
- 'Actions: click, fill, select (option value), press (Enter, Tab, Escape, Space, ArrowDown, ArrowUp).',
+ 'Actions: click, fill, select (option value), press (Enter, Tab, Escape, Space, ArrowDown, ArrowUp, or one digit or arithmetic key 0-9 . + - * /).',
  'Assertions: text (exact), contains, value (field), count (visible matches), visible, hidden.',
  'Omit value for click, visible, hidden. Use an integer for count and a string otherwise.',
  'Use simple CSS from these files. Match one element except count. Only :first-child, :last-child, :nth-child(N) are allowed. No scripts or XPath.',
@@ -12,7 +12,7 @@ export const scenarioPrompt = [
 
 const inputs = new Set(['click','fill','select','press'])
 const assertions = new Set(['text','contains','value','count','visible','hidden'])
-const keys = new Set(['Enter','Tab','Escape','Space','ArrowDown','ArrowUp'])
+const keys = new Set(['Enter','Tab','Escape','Space','ArrowDown','ArrowUp',...'0123456789.+-*/'])
 const simple = (s,max) => typeof s==='string' && s.length<=max && !/[\x00-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069]/.test(s)
 function object(item,fields){
  return item && typeof item==='object' && !Array.isArray(item) &&
@@ -180,14 +180,16 @@ export async function runScenario(page,scenario,signal){
   try{
    if(inputs.has(action))await ready(locator,'action',signal)
    if(index===last){
-    for(const expected of results){
+    // Baselines are read-only. Complete all probes before the interaction.
+    await Promise.all(results.map(async expected=>{
      signal.throwIfAborted()
      if(expected.action==='value'&&scenario.steps.some(s=>
-      (s.action==='fill'||s.action==='select')&&s.selector===expected.selector&&s.value===expected.value))continue
+      (s.action==='fill'||s.action==='select')&&s.selector===expected.selector&&s.value===expected.value))return
      try{
       if(!await matches(page.locator('css='+expected.selector),expected,true))changed.add(expected)
      }catch{signal.throwIfAborted()} // An ambiguous baseline cannot prove a change.
-    }
+    }))
+    signal.throwIfAborted()
    }
    if(action==='click'){
     await locator.click(opts)

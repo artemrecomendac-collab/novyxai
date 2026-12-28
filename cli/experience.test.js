@@ -16,6 +16,12 @@ function testInterface(){
  ok(diffLines(null,'x\ny').includes('+2  −0'))
  ok(diffLines('x\nx','x').includes('−1'))
  const s=contextSaver()
+ const team={dependencies:['a'],peers:[{name:'a',role:'Developer',excerpt:'export const x=1'}],memory:[{name:'b',excerpt:'unique'}]}
+ const reduced=s.team(team,[['a','export const x=1'],['b','other']])
+ ok(reduced.peers[0].role==='Developer'&&!('excerpt' in reduced.peers[0]))
+ ok(reduced.memory[0].excerpt==='unique'&&team.peers[0].excerpt==='export const x=1')
+ ok(contextSaver(false).team(team,[])===team)
+ ok(s.team(team,[['b','export const x=1']]).peers[0].excerpt==='export const x=1')
  const long='irrelevant line\n'.repeat(200)+'function checkout() { return 2 }\n'
  const hints=s.related([['f',long],['f',long]],'checkout')
  ok(hints.length===1&&hints[0][1].includes('checkout'))

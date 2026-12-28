@@ -1,6 +1,6 @@
 import {syntaxIssue,answerIssues} from './preflight.js'
 import {accessControl} from './access.js'
-import {validateOutput,applyEdits,patchPrompt} from './response.js'
+import {validateOutput,applyEdits,patchPrompt,arithmeticGuidance} from './response.js'
 import {reference} from './reference.js'
 import {dashboard} from './studio.js'
 import {liveDraft} from './live.js'
@@ -603,7 +603,7 @@ try{while(true){
   Code:' Дай готовый пример кода в блоке Markdown и краткое объяснение запуска.',
   Debug:' Найди вероятную причину ошибки, предложи минимальную правку и способ проверки.'
  }
- const messages:Msg[]=[{role:'system',content:system+(edit?'':style[ui.mode])},...(withFile?[]:saver.chat(chat,prompt)),{role:'user',content:prompt}]
+ const messages:Msg[]=[{role:'system',content:system+(edit?'':style[ui.mode])+arithmeticGuidance(withFile?arg.slice(arg.indexOf('|')+1):prompt)},...(withFile?[]:saver.chat(chat,prompt)),{role:'user',content:prompt}]
  const started=performance.now()
  ctrl=new AbortController()
  info(edit?'Предложенная версия · '+name:'Novyx · '+provider)

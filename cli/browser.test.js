@@ -61,7 +61,15 @@ try{
  assert.equal(bad.ok,false)
  assert.match(bad.log,/390px/)
  assert.match(bad.log,/fixture-error/)
- console.log('PASS browser: rendering, mobile overflow, script errors and inert cart detection')
+ fs.writeFileSync(js,`document.body.innerHTML='<input id="key"><output id="echo">Ready</output>';
+ document.querySelector('#key').onkeydown=e=>document.querySelector('#echo').textContent+=e.key`)
+ const sequence=['1','/','0','.','5','+','2','Enter']
+ const keyboard=await checkSite(html,AbortSignal.timeout(35000),undefined,[{name:'Keys',steps:[
+  ...sequence.map(value=>({action:'press',selector:'#key',value})),
+  {action:'text',selector:'#echo',value:'Ready'+sequence.join('')}
+ ]}])
+ assert.ok(keyboard.ok&&!keyboard.incomplete,keyboard.log)
+ console.log('PASS browser: rendering, overflow, script errors, inert cart, mobile search and arithmetic keys')
 }finally{
  fs.rmSync(html,{force:true})
  fs.rmSync(js,{force:true})

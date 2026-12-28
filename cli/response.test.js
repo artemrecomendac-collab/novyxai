@@ -1,5 +1,6 @@
-import {streamLines,fileText,providerFailure,verifyReply,draftFile} from './response.js'
+import {arithmeticGuidance,streamLines,fileText,providerFailure,verifyReply,draftFile} from './response.js'
 async function checkDraft(){
+ if(arithmeticGuidance('Style a menu')||!arithmeticGuidance('Calculator')||!arithmeticGuidance('Калькулятор'))throw Error('arithmetic guidance')
  const check=v=>{if(!v)throw Error('draft check failed')}
  for(const [args,why] of [[['partial',true,false,'length'],'limit'],[['',true,false,'stop'],'empty'],[['partial',false,false,''],'interrupted'],[['partial',true,true,''],'limit']]){
   let reason

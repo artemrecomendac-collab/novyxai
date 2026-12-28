@@ -148,6 +148,16 @@ export function contextSaver(initial=true){
    }
    return account(all,result)
   },
+  team(context,related){
+   if(!enabled)return context
+   const shown=new Map(related)
+   const compact=items=>items.map(item=>{
+    if(!item.excerpt||!shown.get(item.name)?.includes(item.excerpt))return item
+    const {excerpt,...reference}=item
+    return reference
+   })
+   return account(context,{...context,peers:compact(context.peers),memory:compact(context.memory)})
+  },
   related(pairs,query){
    const unique=new Map(pairs)
    const base=pairs.map(([n,s])=>[n,s.slice(0,1400)])

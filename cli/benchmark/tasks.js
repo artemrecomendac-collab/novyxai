@@ -1,0 +1,8 @@
+export const tasks=[
+ ['calc','Calculator with digit and operator buttons, decimals, clear, keyboard and Enter. Output #display. 0.1+0.2 must show 0.3, division by zero Error, Escape clears to 0 and permits more input.'],
+ ['todo','Persistent localStorage todo list. Input #task adds with Enter. Each li has a checkbox and .delete button. Button #active hides completed items. Preserve completed state on reload.'],
+ ['shop','Shop with Pen $3 and Book $7. #query filters .product elements by title on input. Each has an .add button. Separate cart #total in dollars and .remove button deleting the entire line. Allow multiple quantities.'],
+ ['sales','Sales dashboard. #month select values Jan and Feb. Jan has two sales 12 and 8, Feb has one sale 35. Include Mar empty month. Show one tbody tr per sale and #total plain numeric, zero for empty.'],
+ ['dialog','Fix the following existing page. Keep #keep unchanged. #open opens #box as a modal. Escape closes and restores focus to #open. <button id="open">Open</button><dialog id="box">Details</dialog><p id="keep">Original</p><script>document.querySelector("#missing").onclick=()=>box.show()</script>'],
+ ['notes','Local notes app. Return a single server.mjs using only node:http and node:fs. Listen on 127.0.0.1 port Number(process.env.PORT). Serve UI at / with #note input, #save button and li with .delete. GET /notes returns JSON array of {id,text}, POST /notes accepts JSON {text}, reject blank with 400. DELETE /notes/:id. Persist to notes.json across restarts.']
+].map(([id,t])=>[id,t+(id==='notes'?' Return only server.mjs source.':' Return one complete standalone HTML page with inline CSS and JS, responsive at 390 and 1280px.')+' No external resources, tools, explanations or Markdown.'])

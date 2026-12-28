@@ -4,6 +4,9 @@
 
 - Browser Tester checks whether an expected result changed after the final action. An unchanged result or a field echo alone leaves the scenario unconfirmed.
 - Report which viewport lacks evidence. A working desktop search can no longer hide a static mobile result in the regression fixture.
+- Test arithmetic keyboard input and read independent pre-action assertions concurrently.
+- Avoid duplicate team excerpts when Token Saver already supplies the same text from the same file.
+- Give numeric tasks specific guidance on fractional inputs and zero handling.
 - See [benchmark notes](BENCHMARK.md) for test coverage and limitations.
 
 ## 0.9.0

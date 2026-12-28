@@ -29,3 +29,17 @@ Use clean copies of identical fixtures, the same provider and pinned model, nati
 6. Build a notes API and UI with local persistence. Create a note, restart the server, reload, reject blank input and delete.
 
 No application results have been recorded in this table yet. Keep generated projects isolated from personal files and credentials.
+
+## Single-response pilot, 2026-12-28
+
+Gemini 3.5 Flash-Lite via a shared relay, tools disabled, 8192 output token ceiling. An earlier truncated calibration at 2048 is excluded. This tests Chat output, not the native agent comparison above. The run stopped early. Missing outputs are unscored. Browser checks ran on Windows at 390 and 1280 px.
+
+| Saved answer | Input / output tokens | Original checks at both widths | Additional 1 / 0.5 test |
+| --- | --- | --- | --- |
+| Novyx calculator | 126 / 1731 | Pass | Fail |
+| OpenCode calculator | 3695 / 3030 | Pass | Pass |
+| Novyx tasks | 112 / 1192 | Pass | N/A |
+
+The extra case was added after inspecting the answers. Novyx generated a textual zero check that also matched fractional divisors. The updated prompt and tester changes came after this sample. Fresh outputs are required to measure the effect. No overall ranking or cost estimate follows from this pilot.
+
+See cli/benchmark/tasks.js for prompts. From cli, run `node benchmark/score.js PATH_TO_ANSWERS` to score available static pages. Each UTF-8 JSON file (e.g. novyx-calc.json or oc-shop.json) must contain an answer string. Markdown HTML fences are stripped. Use a dedicated results directory. The browser runner never starts the generated notes server. That scenario requires separate isolated server testing.
