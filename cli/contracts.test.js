@@ -25,3 +25,22 @@ assert.equal(check({'index.html':'<img src="other.png"><img src="https://example
 assert.equal(check({'a.html':'<div id="x">','b.html':'<div id="x">'}).errors.length,0)
 assert.equal(check({'a.html':'<div>','a.css':Array.from({length:50},(_,i)=>'.missing'+i+'{}').join('')}).warnings.length,16)
 console.log('PASS cross-file validation: assets, CSS state, DOM selectors, data actions, dynamic content and bounds')
+
+const salesTask='Sales dashboard. #month select values Jan and Feb.'
+function controls(html,task=salesTask){
+ return validateContracts(new Map([['index.html',html]]),[],task)
+}
+assert.match(controls('<select id="monthSelect"></select>').errors.join(' '),/Requested control #month /)
+assert.deepEqual(controls('<select id="month"></select>'),{errors:[],warnings:[]})
+assert.deepEqual(controls('<button id="new"></button>','Rename button #old to #new.'),{errors:[],warnings:[]})
+assert.deepEqual(controls('<div></div>','Color #abc and issue #10.'),{errors:[],warnings:[]})
+assert.equal(controls('<div></div>','Input #task').warnings.length,1)
+assert.equal(controls('<div></div>','Кнопка #save').warnings.length,1)
+assert.equal(controls('<select id="monthSelect"></select><script>node.id="month"</script>').errors.length,0)
+
+import {pageFindings} from './contracts.js'
+assert.match(pageFindings('<html><select id="monthSelect"></select></html>',salesTask).join(' '),/Requested control #month/)
+assert.deepEqual(pageFindings('plain text',salesTask),[])
+assert.deepEqual(pageFindings('<html><script src="app.js"></script></html>',''),[])
+const dead='<html><button data-action="add">Add</button><button data-action="sign">Sign</button><script>if(el.dataset.action==="add")add()</script></html>'
+assert.match(pageFindings('```html\n'+dead+'\n```','').join(' '),/handler found for sign/)

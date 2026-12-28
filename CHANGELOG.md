@@ -2,6 +2,9 @@
 
 ## 0.10.0 (unreleased)
 
+- Check explicitly requested control IDs in single-page Agent tasks. Flag likely renames and warn about unverified dynamic controls.
+- Report possible missing event handlers and control IDs in standalone HTML answers.
+
 - Browser Tester checks whether an expected result changed after the final action. An unchanged result or a field echo alone leaves the scenario unconfirmed.
 - Report which viewport lacks evidence. A working desktop search can no longer hide a static mobile result in the regression fixture.
 - Test arithmetic keyboard input and read independent pre-action assertions concurrently.

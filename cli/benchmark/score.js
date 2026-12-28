@@ -47,6 +47,7 @@ async function inspect(p,id){
   assert.equal(await el('.remove:visible').count(),0,'empty cart')
  }else if(id==='sales'){
   for(const [month,n,sum] of [['Jan',2,20],['Feb',1,35],['Mar',0,0]]){
+   assert.equal(await el('#month').count(),1,'missing #month')
    await el('#month').selectOption(month)
    assert.equal(await el('tbody tr:visible').count(),n,month+' rows')
    assert.equal(await amount(),sum,month+' sum')
@@ -56,7 +57,7 @@ async function inspect(p,id){
   assert(await el('#box:modal').isVisible(),'open modal')
   await press('Escape')
   await el('#box').waitFor({state:'hidden'})
-  assert(await el('#open:focus').count(),'focus')
+  await el('#open:focus').waitFor({state:'visible'})
   assert.equal(await text('#keep'),'Original','unchanged')
  }
 }
@@ -64,7 +65,7 @@ const root=path.resolve(process.argv[2]||'.')
 const browser=await startBrowser(AbortSignal.timeout(35000))
 const rows=[]
 try{
- for(const [id] of tasks.slice(0,5))for(const tool of ['novyx','oc']){
+ for(const [id] of tasks.slice(0,5))for(const tool of (process.argv.includes('--novyx')?['novyx']:['novyx','oc'])){
   const name=tool+'-'+id
   const f=path.join(root,name+'.json')
   if(!fs.existsSync(f)){console.log(name,'missing');continue}
@@ -83,6 +84,7 @@ try{
     await p.goto(url)
     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'overflow')
     await inspect(p,id)
+    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'overflow after interaction')
     assert.equal(errors.length,0,'script error')
    }catch(e){status='FAIL '+e.message.split('\n')[0].replace(/[^ -~]/g,'').slice(0,100)}
    finally{await c.close()}

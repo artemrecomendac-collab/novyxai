@@ -31,7 +31,23 @@ function attrs(tag){
   a[m[1].toLowerCase()]=m[2]??m[3]??m[4]
  return a
 }
-export function validateContracts(files,conflicts=scriptConflicts(files)){
+// Only infer explicit control IDs. A fragment, issue number or color alone is not a requirement.
+export function requestedIds(task=''){
+ const ids=new Set()
+ for(const clause of task.split(/[.!?;\n]+/)){
+  if(/\b(?:remove|replace|rename|delete|without|instead|avoid|from|not)\b|удал|замен|переимен|вместо|без\s/iu.test(clause))continue
+  for(const m of clause.matchAll(/(?:^|\s)(?:(?:input|button|select|output|form|dialog|поле|кнопка|список)\s+#([a-z_][\w-]*)|#([a-z_][\w-]*)\s+(?:input|button|select|output|form|dialog)(?![\w-]))/giu)){
+   ids.add('#'+(m[1]||m[2]))
+   if(ids.size===12)return [...ids]
+  }
+ }
+ return [...ids]
+}
+export function selectorGuidance(task){
+ const ids=requestedIds(task)
+ return ids.length?' Preserve these requested HTML IDs exactly, including case, in markup and event bindings: '+ids.join(', ')+'.':''
+}
+export function validateContracts(files,conflicts=scriptConflicts(files),task=''){
  const errors=new Set(),warnings=new Set()
  function note(group,name,text){
   if(group.size<16)group.add((name+': '+text).replace(/[\x00-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069]/g,' ').slice(0,220))
@@ -118,6 +134,13 @@ export function validateContracts(files,conflicts=scriptConflicts(files)){
      note(warnings,name,'No markup found for data-action='+m[1])
    }
   }
+  if(pages.length===1)for(const id of requestedIds(task)){
+   if(dom.has(id))continue
+   // A runtime-created control may be valid. Require verification instead of rewriting it.
+   const similar=[...dom].find(d=>d.startsWith(id)&&/^(?:select|input|button|field|form|dialog|output)$/i.test(d.slice(id.length)))
+   const definite=similar&&!js.includes(id.slice(1)+'"')&&!js.includes(id.slice(1)+"'")
+   note(definite?errors:warnings,pages[0].name,'Requested control '+id+' missing from static HTML'+(similar?' (found '+similar+')':''))
+  }
   const fixed=pages.length===1&&!external&&!/\b(?:createElement|innerHTML|outerHTML|insertAdjacentHTML|setAttribute|className|customElements|document\.write|import|hydrateRoot|createRoot)\b|\$\{/.test(js)
   const branches=new Set()
   for(const [name,body] of scripts){
@@ -149,4 +172,14 @@ export function validateContracts(files,conflicts=scriptConflicts(files)){
    note(warnings,name,'Unmatched CSS selector '+t)
  }
  return {errors:[...errors],warnings:[...warnings]}
+}
+
+// Check standalone answers without following links or executing scripts.
+export function pageFindings(answer,task){
+ if(answer.length>100000)return []
+ const page=answer.trim().replace(/^\x60{3}html\s*|\s*\x60{3}$/gi,'')
+ if(!/^(?:<!doctype\s+html\b|<html\b)/i.test(page)||!/<\/html>\s*$/i.test(page))return []
+ const files=new Map([['index.html',page]])
+ const {errors,warnings}=validateContracts(files,[],task)
+ return [...errors,...warnings.filter(w=>w.startsWith('data-action:')||w.includes('Requested control #'))].slice(0,5)
 }

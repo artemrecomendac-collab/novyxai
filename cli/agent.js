@@ -330,7 +330,7 @@ export async function runAgent(task,h){
    for(let i=rows.length-1;i>=0;i--)if(rows[i].after===rows[i].before)rows.splice(i,1)
   }
   const files=new Map([...originals,...drafts])
-  const contracts=validateContracts(files,conflicts)
+  const contracts=validateContracts(files,conflicts,task)
   for(const issue of [...contracts.errors,...contracts.warnings])h.log('Cross-file · '+issue)
   let reviewed
   if(rows.length){

@@ -43,3 +43,18 @@ Gemini 3.5 Flash-Lite via a shared relay, tools disabled, 8192 output token ceil
 The extra case was added after inspecting the answers. Novyx generated a textual zero check that also matched fractional divisors. The updated prompt and tester changes came after this sample. Fresh outputs are required to measure the effect. No overall ranking or cost estimate follows from this pilot.
 
 See cli/benchmark/tasks.js for prompts. From cli, run `node benchmark/score.js PATH_TO_ANSWERS` to score available static pages. Each UTF-8 JSON file (e.g. novyx-calc.json or oc-shop.json) must contain an answer string. Markdown HTML fences are stripped. Use a dedicated results directory. The browser runner never starts the generated notes server. That scenario requires separate isolated server testing.
+
+## Novyx-only follow-up, 2026-12-28
+
+Five fresh Gemini 3.5 Flash-Lite single responses were saved using the Novyx Chat system message and arithmetic guidance with a file-generation output allowance. This measures generated code, not interactive CLI latency. Run the browser scorer with the answers directory followed by --novyx to skip other tools.
+
+| Task | 390 px | 1280 px | Additional inspection |
+| --- | --- | --- | --- |
+| Calculator | Pass | Pass | Includes fractional division. Extra sign and percent controls had no handlers. |
+| Tasks | Pass | Pass | Reload, completion, active filter, deletion |
+| Shop | Pass | Pass | Two pens, search, total, remove line |
+| Sales | Fail | Fail | Requested #month was renamed #monthSelect. Row tests did not run. |
+| Dialog | Pass | Pass | Open, Escape, focus, unchanged text |
+| Notes | Not run | Not run | No response saved |
+
+The run stopped before notes and a separate multi-file generation. No ranking follows from these results. Later code changes detected the missing ID and unhandled actions in the original answers. Offline replay used a scripted correction for the dashboard and extracted the shop's CSS and JS into separate files to exercise the multi-file pipeline. Neither replay is a fresh model result.

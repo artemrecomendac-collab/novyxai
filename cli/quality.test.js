@@ -48,3 +48,6 @@ await app.before('/roles','','gemini')
 assert.equal(app.cfg.reviewer,'')
 app.close()
 console.log('PASS 0.6: invisible panels, selector mismatch, coverage, visual consent, failures and reviewer isolation')
+
+const partialControls=validateContracts(new Map([['index.html','<button data-action="add">Add</button><button data-action="percent">%</button><script>if(el.dataset.action==="add")add()</script>']]))
+assert.equal((await qualityGate(h,{task:'Calculator',criteria,checks,page:'index.html',contracts:partialControls,result:{ok:true}})).incomplete,true)
