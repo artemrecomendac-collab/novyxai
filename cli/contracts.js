@@ -1,4 +1,27 @@
 import {posix as path} from 'node:path'
+import {scriptLinks,browserScriptIssue} from './preflight.js'
+
+// Check each approved local file in the context the browser will use.
+// Never resolve a reference by reading a new file from disk.
+export function scriptConflicts(files){
+ const cache=new Map(),issues=[]
+ for(const [page,html] of files){
+  if(!html||!/\.html?$/i.test(page)||/<base\s[^>]*href\s*=/i.test(html))continue
+  scriptLinks(html,(src,mode)=>{
+   if(!src||/^(?:[\w+.-]+:|\/\/|[?#])/.test(src))return
+   const raw=src.split(/[?#]/,1)[0]
+   const file=path.normalize(raw.startsWith('/')?raw.slice(1):path.join(path.dirname(page),raw))
+   const code=files.get(file)
+   if(!code||!/\.[cm]?js$/i.test(file))return
+   const key=mode+' '+file
+   if(!cache.has(key))cache.set(key,browserScriptIssue(code,mode))
+   const reason=cache.get(key)
+   if(reason)issues.push({page,file,detail:page+' loads '+file+' as '+mode+'. '+reason+
+    (mode==='script'?' Use type="module" for ES modules or provide classic JavaScript.':' Use valid module syntax.')})
+  })
+ }
+ return issues
+}
 
 // A static check of approved files. Never load a dependency or run a draft.
 const state=/^\.(?:is-|has-)?(?:visible|active|open|opened|show|shown|expanded|hidden|closed)$/i
@@ -8,11 +31,12 @@ function attrs(tag){
   a[m[1].toLowerCase()]=m[2]??m[3]??m[4]
  return a
 }
-export function validateContracts(files){
+export function validateContracts(files,conflicts=scriptConflicts(files)){
  const errors=new Set(),warnings=new Set()
  function note(group,name,text){
   if(group.size<16)group.add((name+': '+text).replace(/[\x00-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069]/g,' ').slice(0,220))
  }
+ for(const issue of conflicts)note(errors,issue.page,issue.detail)
  function resource(name,spec,type){
   if(!spec||/^(?:[\w+.-]+:|\/\/|[?#])|[{}$%\\&]/.test(spec))return
   const raw=spec.split(/[?#]/,1)[0]

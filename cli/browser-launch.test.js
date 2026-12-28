@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
-import {checkSite} from './browser.js'
+import {checkSite,startBrowser} from './browser.js'
 import {runtime} from './runtime.js'
 
 const dir=fs.mkdtempSync('novyx-launch-')
@@ -43,6 +43,28 @@ try{
   assert.equal(Object.keys(options.env).some(k=>/token|key|secret|password/i.test(k)),false)
  }
  const broken={launch:async()=>{throw Error(crash)}}
+ const events=[]
+ function engine(label,works){
+  return {browserType:()=>label,close:async()=>events.push(label+' closed'),
+   async newContext(opts){
+    assert.equal(opts.offline,true)
+    assert.equal(opts.serviceWorkers,'block')
+    return {async close(){events.push(label+' context closed')},async newPage(){
+     return {setContent(html){assert.match(html,/button/)},click(){events.push(label+' click')},textContent(){return works?'42':'test'}}
+    }}
+   }}
+ }
+ let first=true
+ const fallback=await startBrowser(signal,'en',{
+  chromium:{async launch(){if(!first)throw Error(crash);first=false;return engine('chromium',false)}},
+  firefox:{executablePath:()=>process.execPath,async launch(opts){
+   assert.equal(opts.headless,true)
+   assert.equal(opts.chromiumSandbox,undefined)
+   return engine('firefox',true)
+  }}
+ })
+ assert.deepEqual(events,['chromium click','chromium context closed','chromium closed','firefox click','firefox context closed'])
+ await fallback.close()
  let generated=0
  const host=driver=>runtime({driver,lang:()=> 'en',yes:async()=>false,status:()=>{},info:()=>{},withSignal:fn=>fn(signal)})
  const prepare=async()=>{generated++;return []}

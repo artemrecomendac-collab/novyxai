@@ -1,3 +1,4 @@
+import {syntaxIssue,answerIssues} from './preflight.js'
 import {accessControl} from './access.js'
 import {validateOutput,applyEdits,patchPrompt} from './response.js'
 import {reference} from './reference.js'
@@ -40,10 +41,11 @@ function logAgent(s:string){
   for(const l of clean(s).split('\n'))console.log(paint(/^.{10}\+ /.test(l)?120:/^.{10}- /.test(l)?210:153,l))
  }else info(s)
 }
-const help=`Novyx 0.8.0 · novyxai
+const help=`Novyx 0.9.0 · novyxai
 Установка: npm install -g novyxai
 Запуск: novyxai или npx novyxai
 Режим без оформления: novyxai --plain
+novyxai --check-browser   проверить браузер без API
 Tab — Chat / Plan / Code / Debug / Agent
 Chat — диалог, Plan — план, Code — пример кода, Debug — разбор ошибки.
 Agent готовит правки нескольких файлов. Для записи нужно подтверждение.
@@ -94,7 +96,22 @@ Agent готовит правки нескольких файлов. Для за
 /history   /new             показать диалог или очистить его
 /save      /resume          сохранить или открыть локальную копию диалога
 /exit                       выйти`
-if(process.argv.includes('--help')){console.log(prefs.lang==='en'?EnglishHelp:help);process.exit(0)}
+if(process.argv.includes('--help')){
+ console.log(prefs.lang==='en'?EnglishHelp:help)
+ process.exit(0)
+}
+if(process.argv.includes('--check-browser')){
+ const {startBrowser}=await import('./browser.js')
+ try{
+  const browser=await startBrowser(AbortSignal.timeout(35000),prefs.lang)
+  try{console.log('PASS · '+browser.browserType().name()+' '+browser.version()+' · '+(prefs.lang==='ru'?'кнопка работает':'button click verified'))}
+  finally{await browser.close()}
+ }catch(e){
+  console.error(clean(e instanceof Error?e.message:String(e)))
+  process.exitCode=1
+ }
+ process.exit(process.exitCode||0)
+}
 const interactive=!!process.stdin.isTTY && !!process.stdout.isTTY
 const decorated=interactive&&!process.argv.includes('--plain')&&!process.env.NO_COLOR&&process.env.TERM!=='dumb'&&(process.stdout.columns||80)>=40
 let hidden=false
@@ -386,7 +403,7 @@ try{while(true){
   closeLive()
   let previewFailed=false
   try{await runAgent(task,{
-   debug,track:board.track,cloudTask,permit,scoped,strictPage:true,deferScenarios:true,patch:true,
+   debug,track:board.track,cloudTask,permit,scoped,preflight:true,strictPage:true,deferScenarios:true,patch:true,
    retry:(q:string)=>scoped?(provider==='ollama'?true:permit('retry',q)):yes(q),
    remember:(entries:any)=>{try{storage.rememberMap(entries)}catch{info(msg('Project map was not saved','Карта проекта не сохранена'))}},
    live:async(page:string,files:any,label:string)=>{
@@ -417,12 +434,12 @@ try{while(true){
    }:undefined,
    bytes:(s:string)=>Buffer.byteLength(s),normalize:fileText,note:getNote(),yes,log:logAgent,compact:access.autoWrite,
    check:async(kind:string,names:string[],{page,checks,prepare}:any)=>{
-    if(!page)return checkProject(kind,names,native(kind),info)
+    if(!page)return checkProject(kind,names,native(kind),info,prefs.lang)
     let skipped=false
     if(['node','npm','python'].includes(kind)){
-     const test=await checkProject(kind,names,native(kind),info)
-     if(test&&!test.ok)return test
-     skipped=!test
+     const test=await checkProject(kind,names,native(kind),info,prefs.lang)
+     if(test&&!test.ok&&!test.incomplete)return test
+     skipped=!test||!!test.incomplete
     }
     const browserResult=await verifyPage(page,checks,prepare)
     return skipped&&browserResult?.ok?{...browserResult,incomplete:true}:browserResult
@@ -591,20 +608,30 @@ try{while(true){
  ctrl=new AbortController()
  info(edit?'Предложенная версия · '+name:'Novyx · '+provider)
  const stream=ui.stream(edit)
+ const bufferCode=ui.mode==='Code'||edit
  ui.start()
- const result=await taskClock().run(ctrl.signal,signal=>generate(provider,model,messages,s=>stream.push(s),signal,undefined,false,undefined,budget)).finally(()=>stream.finish())
+ const result=await taskClock().run(ctrl.signal,signal=>generate(provider,model,messages,s=>{if(!bufferCode)stream.push(s)},signal,undefined,false,undefined,budget)).finally(()=>{stream.finish()})
  ctrl=undefined;console.log();usage.record(provider,model,result)
  info('Время · '+((performance.now()-started)/1000).toFixed(1)+' s')
  if(edit){
   const after=patch?applyEdits(before,result.answer):fileText(result.answer,before)
   validateOutput(name,after,/\.html?$/i.test(name))
   if(Buffer.byteLength(after)>48000)throw Error(msg('File exceeds 48,000 bytes.','Файл превышает 48 000 байт.'))
+  const issue=syntaxIssue(name,after)
+  if(issue)throw Error(name+' · '+issue)
   if(after===before){info('Без изменений.');continue}
   logAgent('\n'+name+'\n'+diffLines(before,after))
   if(await access.task().permit('write','Записать '+name+' ('+Buffer.byteLength(after)+' байт)?',[name])){
    history.apply([{name,before,after}],{read:(n:string)=>read(file(n)),write:commit});lastProgram=entry([name],'')||'';info('Записано. Отмена: /undo')
   }else info('Файл не изменён.')
- }else if(!withFile)chat.push({role:'user',content:line},{role:'assistant',content:result.answer})
+ }else {
+  if(bufferCode){
+   const errors=answerIssues(result.answer)
+   if(errors.length)throw Error(msg('Code check failed: ','Ошибка проверки кода: ')+errors.join(' · '))
+   stream.push(clean(result.answer));stream.finish();console.log()
+  }
+  if(!withFile)chat.push({role:'user',content:line},{role:'assistant',content:result.answer})
+ }
  cost()
  }catch(e:any){console.log(paint(210,'\n'+clean(ctrl?.signal.aborted?'Остановлено.':e.message==='fetch failed'?'Не удалось подключиться. Проверь Ollama или сеть.':String(e.message))));ctrl=undefined}
  finally{const report=budget?.report();if(report&&budget.used)info(report)}

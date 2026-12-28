@@ -17,7 +17,7 @@ export function screen(out,enabled,language){
  function draw(){
   if(!active)return
   const ru=language()==='ru'
-  out.write('\x1b7'+bar(1,22,194,'◆ NOVYX   0.8.0    /    '+(model||cwd))+
+  out.write('\x1b7'+bar(1,22,194,'◆ NOVYX   0.9.0    /    '+(model||cwd))+
    bar(2,235,121,(role||'Novyx')+'    '+(detail||cwd))+
    bar(rows,235,157,ru?'Tab  режим    /help  команды    Ctrl+C  стоп    /exit':'Tab  mode    /help  commands    Ctrl+C  cancel    /exit')+'\x1b8')
  }

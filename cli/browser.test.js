@@ -35,6 +35,14 @@ try{
  const invisible=await checkSite(html,AbortSignal.timeout(35000),undefined,checks)
  assert.equal(invisible.ok,false)
  assert.match(invisible.log,/Expanded panel: transparent element or parent/)
+ fs.writeFileSync(js,store+`
+ document.querySelector('#add').onclick=()=>{
+  document.querySelector('#cart').textContent='1'
+  document.body.insertAdjacentHTML('beforeend','<button style="width:46px;overflow:hidden;white-space:nowrap">Proceed to checkout</button>')
+ }`)
+ const clipped=await checkSite(html,AbortSignal.timeout(35000),undefined,checks)
+ assert.equal(clipped.ok,false,clipped.log)
+ assert.match(clipped.log,/after Cart .*clipped label/)
  fs.writeFileSync(js,store)
  const inert=await checkSite(html,AbortSignal.timeout(35000),undefined,checks)
  assert.equal(inert.ok,false)

@@ -82,6 +82,21 @@ try{
    newPage:async()=>({on(){},setViewportSize(){},goto(){},waitForTimeout(){},evaluate:fixture({...options,width})})
   })
  })})
+ const opened=await checkSite(html,AbortSignal.timeout(5000),{launch:async()=>({
+  async close(){},newContext:async({viewport:{width}})=>{
+   let clicked=false
+   const button={...clipped,style:{...clipped.style,textOverflow:'clip'}}
+   return {route(){},routeWebSocket(){},close(){},newPage:async()=>({
+    on(){},setViewportSize(){},goto(){},waitForTimeout(){},
+    locator:()=>({waitFor(){},scrollIntoViewIfNeeded(){},evaluate(){return null},count(){return 1},
+     click(){clicked=true},isVisible(){return clicked},innerText(){return '1'}}),
+    evaluate:fn=>fixture({width,controls:clicked&&width===390?[button]:[]})(fn)
+   })}
+  }
+ })},[{name:'Cart',steps:[{action:'click',selector:'#add'},{action:'text',selector:'#cart',value:'1'}]}])
+ assert.equal(opened.ok,false)
+ assert.match(opened.log,/390px after Cart .*clipped label/)
+ assert.doesNotMatch(opened.log,/1280px/)
  const failed=await verify({images:[broken],scrollWidth:510})
  assert.equal(failed.ok,false)
  assert.match(failed.log,/Horizontal overflow at 390px by 120px/)

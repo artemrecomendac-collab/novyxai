@@ -57,15 +57,37 @@ function launchFailure(error,ru){
  return ru?'не запустился':'launch failed'
 }
 
-async function launchBrowser(chromium,signal,ru){
+async function probe(browser,signal){
+ const context=await browser.newContext({serviceWorkers:'block',acceptDownloads:false,offline:true})
+ try{
+  signal.throwIfAborted()
+  const page=await context.newPage()
+  await page.setContent('<button onclick="this.textContent=42">test</button>',{timeout:2500})
+  await page.click('button',{timeout:2500})
+  if(await page.textContent('button',{timeout:1200})!=='42')throw Error('Renderer check failed')
+ }finally{await context.close()}
+}
+
+async function launchBrowser(chromium,signal,ru,firefox){
  const env=Object.fromEntries(Object.entries(process.env).filter(([k])=>/^(HOME|PATH|SYSTEMROOT|USERPROFILE|LOCALAPPDATA|APPDATA|TEMP|TMP|TMPDIR|LANG|WINDIR|PROGRAMFILES|PROGRAMFILES\(X86\)|PROGRAMDATA|COMSPEC)$/i.test(k)))
  const failures=[]
- for(const [name,executablePath] of browserCandidates(chromium)){
+ const candidates=browserCandidates(chromium)
+ // Only use the matching Playwright Firefox build. Stock Firefox lacks its protocol.
+ if(firefox && fs.existsSync(firefox.executablePath()))candidates.push(['Firefox',undefined,firefox])
+ for(const [name,executablePath,alternative] of candidates){
   signal.throwIfAborted()
+  let browser
   try{
-   return await chromium.launch({headless:true,chromiumSandbox:true,executablePath,timeout:6500,env})
+   const common={headless:true,timeout:6500,env}
+   browser=alternative?await alternative.launch(common):await chromium.launch({...common,chromiumSandbox:true,executablePath})
+   signal.throwIfAborted()
+   if(browser.browserType)await probe(browser,signal)
+   signal.throwIfAborted()
+   return browser
   }catch(error){
-   failures.push(name+' — '+launchFailure(error,ru))
+   if(browser)await browser.close().catch(()=>{})
+   signal.throwIfAborted()
+   failures.push(name+' — '+(browser?(ru?'сбой теста кнопки':'button probe failed'):launchFailure(error,ru)))
   }
  }
  const hint=failures.some(x=>x.includes('Crashpad'))
@@ -74,8 +96,9 @@ async function launchBrowser(chromium,signal,ru){
  throw Error(failures.join(' · ')+'. '+hint)
 }
 
-export function startBrowser(signal,lang='en',driver){
- return launchBrowser(driver||createRequire(import.meta.url)('playwright-core').chromium,signal,lang==='ru')
+export async function startBrowser(signal,lang='en',driver){
+ const engines=driver?(driver.chromium?driver:{chromium:driver}):createRequire(import.meta.url)('playwright-core')
+ return launchBrowser(engines.chromium,signal,lang==='ru',engines.firefox)
 }
 
 export async function checkSite(name,outerSignal,driver,scenarios=[],capture=false,lang='en',readyBrowser){
@@ -152,6 +175,8 @@ export async function checkSite(name,outerSignal,driver,scenarios=[],capture=fal
      try{
       await runScenario(page,scenario,signal)
       await layout()
+      const after=await page.evaluate(visualAudit)
+      for(const issue of after?.errors||[])fail('Visual · '+width+'px after '+scenario.name+' · '+issue)
      }catch(e){
       signal.throwIfAborted()
       fail(width+'px: '+e.message)

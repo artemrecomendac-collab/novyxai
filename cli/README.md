@@ -1,6 +1,12 @@
-# Novyx 0.8.0 · preview
+# Novyx 0.9.0
 
-Novyx is a terminal coding assistant for local and cloud models. Use `npx novyxai` for the published release or `node cli.ts` in this source folder to try the preview with Node.js 22.18+.
+Novyx is a terminal coding assistant for local and cloud models. Use `npx novyxai` for the published release or `node cli.ts` in this source folder to run from source with Node.js 22.18+.
+
+### Changes in 0.9.0
+
+- Agent and /edit parse JavaScript, JSON and JavaScript embedded in HTML before writing. Parsing never runs the generated code. Code mode checks tagged JS, JSON and HTML fences before display. Plain chat still streams. Untagged blocks and plain code use language detection, which may miss ambiguous snippets. Other languages are outside this check.
+- Agent can retry a broken draft within /repair and the task budget. New drafts retain the number of syntax repairs across /continue. Older drafts have no saved count. It stops on a repeated parser error. Failed project tests retain the first failure in long logs. Rechecks use the same test plan and permissions. Recognized zero-test summaries are reported as incomplete.
+- Browser checks inspect the final screen after each scenario at both widths, including newly visible buttons and images. Enable browser checks to run them. Passing syntax alone says nothing about behavior.
 
 ### Changes in 0.8.0
 
@@ -59,6 +65,8 @@ Run these commands in Novyx inside an empty working directory.
 - Tester associates scenarios with numbered acceptance criteria through names such as `[1] Open the cart`. This mapping is model-generated. Inspect the listed steps for omitted or superficial assertions. Unmapped criteria, skipped browser checks or unresolved warnings yield incomplete verification. A passed scenario only confirms the listed steps.
 
 Run `npm run test:browser` from the source directory for a strict offline fixture with working and broken carts. No model or credentials are required.
+
+Run `novyxai --check-browser` to verify a real click on an offline test page without loading project files or calling a model. From source use `node cli.ts --check-browser`. If Chrome and Edge fail with Crashpad IPC errors, try a regular Windows terminal. An optional fallback is available from the source directory with `npm.cmd run setup:firefox` (downloads Playwright Firefox). Then run `npm.cmd run test:browser` to verify both viewport sizes. A system Firefox installation alone is insufficient.
 
 ## Check a user flow
 

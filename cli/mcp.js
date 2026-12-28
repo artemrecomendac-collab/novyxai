@@ -83,7 +83,7 @@ export function createMcp({yes,info,lang}){
    if(!await yes(msg('Run local server with your user permissions? ','Запустить сервер с правами пользователя? ')+JSON.stringify(args)))return
    close();start(args)
    try{
-    const init=await request('initialize',{protocolVersion:version,capabilities:{},clientInfo:{name:'novyxai',version:'0.8.0'}},signal)
+    const init=await request('initialize',{protocolVersion:version,capabilities:{},clientInfo:{name:'novyxai',version:'0.9.0'}},signal)
     if(![version,'2025-03-26','2024-11-05'].includes(init.protocolVersion)||!init.capabilities?.tools)throw Error('MCP protocol or tools unsupported')
     send({method:'notifications/initialized'})
     await list(signal)

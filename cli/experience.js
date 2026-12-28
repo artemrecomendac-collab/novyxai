@@ -26,10 +26,11 @@ export function recall(){
   }
  }
 }
-export const EnglishHelp=`Novyx 0.8.0 · novyxai
+export const EnglishHelp=`Novyx 0.9.0 · novyxai
 Install · npm install -g novyxai
 Run · novyxai or npx novyxai
 Plain text · novyxai --plain
+novyxai --check-browser   test browser locally without API calls
 Tab — Chat / Plan / Code / Debug / Agent
 Chat answers questions. Plan outlines steps. Code shows examples. Debug explains errors.
 Agent edits up to 20 files per task and asks before writing.

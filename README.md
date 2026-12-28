@@ -8,11 +8,17 @@
 [![Node.js 22.18+](https://img.shields.io/badge/Node.js-22.18%2B-243633)](https://nodejs.org/)
 [![MIT](https://img.shields.io/badge/license-MIT-12634a)](LICENSE)
 
-[Interactive demo](https://novyxai.pulseone.top/#demo) · [Quick start](#quick-start) · [Try the preview](#try-the-preview) · [Command guide](cli/README.md) · [Русский](cli/README.md#руководство-на-русском)
+[Interactive demo](https://novyxai.pulseone.top/#demo) · [Quick start](#quick-start) · [Build from source](#build-from-source) · [Command guide](cli/README.md) · [Русский](cli/README.md#руководство-на-русском)
 
 </div>
 
 Give Novyx a task in plain language. Review the plan, inspect the diff and decide what runs on your machine. Use an installed Ollama model or connect a cloud provider.
+
+## What changed in 0.9.0
+
+Novyx checks JavaScript, JSON and inline scripts before writing them. If a check fails, the agent can repair the draft within your budget and rerun the original checks. A test run that finds no tests is reported as incomplete.
+
+Try `novyxai --check-browser` to verify a local button click without sending a prompt. [Read the changelog](CHANGELOG.md).
 
 ## Quick start
 
@@ -28,9 +34,9 @@ For a global install, run `npm install -g novyxai` and then `novyxai`. On Window
 - **Cloud** · Use `/connect` with Gemini, OpenRouter, OpenAI, Anthropic, Groq or DeepSeek. Model features and charges vary by provider.
 - **Language** · English is the default. Switch with `/lang ru` or `/lang en`.
 
-## Try the preview
+## Build from source
 
-The **0.8.0 source preview** includes features that may not yet be on npm. To try this exact source tree with Node.js 22.18 or newer:
+Run the 0.9.0 source with Node.js 22.18 or newer.
 
 ```sh
 git clone https://github.com/artemrecomendac-collab/novyxai.git
@@ -88,7 +94,7 @@ Cloud requests can include prompts, project paths, source code and diagnostics. 
 
 ## Contributing
 
-From the `cli` directory, install dependencies with `npm ci --ignore-scripts`. Run `npm run verify` to build, test, pack and install in a temporary directory. Run `npm run test:browser` separately for the strict browser suite. It needs a compatible Chrome, Edge or Playwright Chromium installation.
+From the `cli` directory, install dependencies with `npm ci --ignore-scripts`. Run `npm run verify` to build, test, pack and install in a temporary directory. Run `npm run test:browser` separately for the strict browser suite. It needs a compatible Chrome, Edge, Playwright Chromium or Playwright Firefox installation.
 
 Start with the [CLI](cli/cli.ts), [task planner](cli/agent.js), [browser tester](cli/browser.js) or [quality checks](cli/quality.js). Include a regression test with fixes.
 

@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Novyx — Terminal coding assistant for Ollama and cloud models</title>
 <meta name="description" content="Plan edits, review patches and preview a site in your terminal. Run Novyx with npx and choose Ollama, Gemini, OpenRouter or another provider.">
-<meta property="og:title" content="Novyx — A coding assistant for your terminal"><meta property="og:description" content="Build a timer, review a patch and preview it with Novyx. Get started with npx novyxai.">
+<meta property="og:title" content="Novyx — A coding assistant for your terminal"><meta property="og:description" content="Explore Novyx 0.9.0. Review a patch, test a cart and try the coding agent with Ollama or a cloud model.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2036%2032%22%20aria-hidden%3D%22true%22%3E%3Cpath%20fill%3D%22%23003e2e%22%20d%3D%22M0%2032V0H10L25%2015V0H36V32H26L10%2019V32Z%22%2F%3E%3Cpath%20fill%3D%22%23fff5e5%22%20d%3D%22M10%209H14L20%2015L15%2020H11L16%2015Z%22%2F%3E%3Cpath%20fill%3D%22%23adf700%22%20d%3D%22M20%2018H24V22H20Z%22%2F%3E%3C%2Fsvg%3E">
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:22px}body{--ink:#0b352a;--muted:#435d54;--line:#c6d3c7;--mint:#c6fc83;--paper:#f7f7ef;margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 system-ui,Arial,sans-serif;overflow-wrap:anywhere}header,main,footer{width:min(1180px,90%);margin:auto}header,nav,footer,.bar,.copy,.tabs,.brand,.stats,.flex{display:flex;align-items:center;justify-content:space-between;gap:20px}header,footer{padding:22px 0;border-bottom:1px solid var(--line);font-size:15px}a{color:inherit;text-underline-offset:4px}nav a,.brand,.stats a{text-decoration:none}nav a:hover,.stats a:hover,a.brand:hover{text-decoration:underline}.brand{font-size:27px;font-weight:750;letter-spacing:-1.4px;gap:10px}.brand svg{width:34px;transition:transform .3s}.brand:hover svg{transform:rotate(-8deg)}h1,h2,h3,p,pre{margin:0}h1,h2{font-weight:650;line-height:1.02;letter-spacing:-.068em;text-wrap:balance}h1{font-size:clamp(48px,5.7vw,79px);margin:18px 0 26px}h1 em{font:italic 1.1em/.98 Georgia,serif;color:#267257;letter-spacing:-.067em}h2{font-size:clamp(38px,4.3vw,60px)}h3{font-size:23px;letter-spacing:-.035em}p{color:var(--muted)}.lead{font-size:clamp(18px,1.6vw,21px);max-width:44ch;line-height:1.5}.hero,.guide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:5%;align-items:center;padding:clamp(54px,6.6vw,98px) 0}.guide{grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:start;padding:64px 0;border-top:1px solid var(--line)}.guide>div:first-child p,.row p{margin:12px 0}.row{border-bottom:1px solid var(--line);padding:24px 0}.row:first-child{padding-top:0}.row:last-child{border:none;padding-bottom:0}code,pre,.label,.term,button,.small{font:15px/1.55 Consolas,'Courier New',monospace}.label,.small{font-size:13px}.label{font-weight:700;color:#23694d}.dot{display:inline-block;width:8px;height:8px;background:#3c8a63;border-radius:50%;box-shadow:0 0 0 4px #deeed1;margin:0 10px 0 4px}.copy{background:#103f32;color:#fff;padding:8px 9px 8px 19px;max-width:390px;border-radius:9px;margin:28px 0 12px;gap:8px}.copy code{font-size:17px}.copy code:before{content:'$ ';color:var(--mint)}button,select{cursor:pointer}button{border:0;background:transparent;color:inherit;padding:10px 14px;border-radius:5px;transition:background-color .2s,transform .2s}button:hover{box-shadow:inset 0 0 0 1px currentColor}button:active{transform:scale(.97)}.copy button,.tabs button[aria-pressed=true]{background:var(--mint);color:#092d20}.stats{justify-content:flex-start;align-items:stretch;margin-top:27px;font-size:13px;color:var(--muted)}.stats a+a{border-left:1px solid var(--line);padding-left:24px}.stats strong{display:block;font:600 26px/1.25 monospace;color:var(--ink)}.stats small{display:block;min-height:16px}.term{background:#082c26;color:#f4f9ed;border-radius:16px;overflow:hidden;box-shadow:0 24px 48px -25px #052f2e77;min-width:0}.bar{padding:13px 22px;border-bottom:1px solid #ffffff22;color:#bfdbcf;font-size:13px}.bar button{color:var(--mint);padding:6px 10px}#ribbon{display:block;width:100%;height:180px;background:radial-gradient(ellipse at 55% 50%,#154e40,transparent 72%)}#screen{padding:12px 24px 20px;min-height:225px}#prompt{color:var(--mint)}#output,#log{white-space:pre-wrap;overflow-wrap:anywhere}#output{margin-top:18px}.tabs{justify-content:flex-start;gap:4px;padding:12px;border-top:1px solid #ffffff22;flex-wrap:wrap}.tabs button{font-size:14px}#timer{text-align:center}#clock{font-size:38px;letter-spacing:-2px;margin-top:10px}#timer button{color:var(--mint);border:1px solid #5d8373;padding:7px 10px}.snippet{background:#e6eee1;padding:11px 15px;border-radius:6px;font:15px/1.5 monospace;color:#154638}.snippet.flex{gap:6px}.snippet button{font-size:13px;padding:5px}.guide .label{display:block;margin-bottom:16px;font-size:14px}.row h3 b{color:#367458;font:15px monospace;margin-right:12px}details{border-bottom:1px solid var(--line);padding:18px 0}summary{cursor:pointer;font-size:21px;font-weight:600;letter-spacing:-.035em;list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:'+';float:right}details[open] summary:after{content:'−'}details p{margin:15px 0}#log{height:300px;overflow:auto;padding:20px;font-size:14px}form,label{display:grid;gap:7px;min-width:0}form{gap:17px}label{font-size:15px;font-weight:600}select,textarea,input{color:var(--ink);background:#fffef8;border:1px solid #9fb3a8;border-radius:7px;padding:12px;font:16px/1.4 system-ui;min-width:0;width:100%}textarea{resize:vertical}#language{width:auto;padding:7px 10px;font-size:15px;background:transparent}form button{background:var(--ink);color:var(--mint);padding:14px 19px;justify-self:start}#error{color:#a32b16}#error:empty{display:none}footer{border-top:1px solid var(--line);border-bottom:0;flex-wrap:wrap}footer nav{flex-wrap:wrap}#support a{font-size:16px}:focus-visible{outline:3px solid #50a578;outline-offset:4px}::selection{background:#c6fc83;color:#0b352a}
@@ -10,60 +10,284 @@
 @media(max-width:950px){main,header,footer{width:min(90%,660px)}.hero,.guide{grid-template-columns:minmax(0,1fr);gap:38px;padding:44px 0}h1{font-size:clamp(47px,10vw,72px)}header{flex-wrap:wrap;gap:14px}header nav{order:3;width:100%;gap:10px;flex-wrap:wrap}#ribbon{height:155px}.guide h2{font-size:43px}}
 @media(max-width:520px){body{font-size:16px}header{padding:15px 0}nav{font-size:14px}header nav a:nth-child(2){display:none}.bar{padding:12px 14px;gap:6px}.hero{padding-top:34px}.tabs{padding:10px 6px;gap:2px}.tabs button{font-size:12px;padding:10px 6px}#screen{padding:10px 14px;min-height:225px}#output,#prompt,#log{font-size:13px}.copy{padding-left:12px}.copy button{font-size:14px;padding:10px}.stats{gap:12px}.stats a+a{padding-left:12px}.snippet.flex{flex-wrap:wrap}#ribbon{height:130px}.guide h2{font-size:38px}.copy code{font-size:15px}#timer button{font-size:13px}#language{max-width:50%}}
 
-.hero{padding:clamp(26px,4vw,55px) 0}.guide{padding:38px 0;gap:4%}.row{padding:16px 0}#screen{min-height:178px}.term{background:#062821;border:1px solid #194f42}.bar{padding:11px 17px}#demo{align-items:center}.orb{--glow:#bbff78;position:relative;display:grid;place-items:center;isolation:isolate;border-radius:14px;height:152px;margin:20px 0 12px;overflow:hidden;background:radial-gradient(ellipse at 50% 120%,color-mix(in srgb,var(--glow) 35%,#03201e),transparent 70%),#061e1c;color:var(--glow)}.orb:before,.orb:after{content:'';position:absolute;height:82px;width:82px;border:2px solid;border-radius:50%;transform:rotate(-18deg) scaleX(2.1);box-shadow:0 0 15px,inset 0 0 12px;opacity:.7;z-index:-1}.orb:after{transform:rotate(18deg) scaleX(2.1)}.orb b{font:900 55px/1 system-ui;text-shadow:0 0 25px}.orb code{position:absolute;right:12px;bottom:8px;font-size:12px}.palette,.quick,.mailtools{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.palette button{padding:0;width:34px;height:34px;border-radius:50%;background:var(--sw);border:1px solid #163b3333}.palette button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:2px}.palette input{width:44px;height:35px;padding:2px}.palette code{margin-left:auto;font-size:13px}#log{height:188px;margin:0;padding:16px 18px;color:#d5f9e5;line-height:1.55}.quick{padding:10px 16px;gap:6px}.quick button{border:1px solid #5c8275;color:#d5ffb2;padding:6px 10px;font-size:13px}.quick button:hover,.quick button[aria-pressed=true]{color:#062821;background:var(--mint)}#shellDemo{display:flex;align-items:center;gap:6px;background:#133e34;padding:9px 14px;color:var(--mint)}#shellDemo input{flex:1;border:0;background:transparent;color:white;font:16px Consolas,monospace;padding:8px 3px}#shellDemo button{background:var(--mint);color:var(--ink);padding:5px 14px;font-size:20px}#shellDemo input::placeholder{color:#b1d0bd}.mailtools{font-size:14px;margin-top:10px}.mailtools button{padding:4px 9px;border:1px solid var(--line)}#supportMail{display:inline-block;background:var(--ink);color:var(--mint);padding:10px 16px;border-radius:8px;text-decoration:none;margin:6px 0 10px}#mailAddress{overflow-wrap:anywhere;font-size:14px}#start>div:first-child,#features>div:first-child{position:sticky;top:26px}@media(max-width:950px){.guide,.hero{gap:20px;padding:28px 0}#start>div:first-child,#features>div:first-child{position:static}.orb{height:138px}}@media(max-width:520px){#log{height:200px;padding:12px}.quick{padding:10px}.palette{gap:6px}.palette button{width:29px;height:29px}.palette code{display:none}}</style></head><body id="top"><header><a class="brand" href="#top"><svg viewBox="0 0 36 32" aria-hidden="true"><path fill="#003e2e" d="M0 32V0H10L25 15V0H36V32H26L10 19V32Z"/><path fill="#fff5e5" d="M10 9H14L20 15L15 20H11L16 15Z"/><path fill="#adf700" d="M20 18H24V22H20Z"/></svg>Novyx</a><nav><a href="#start"><span data-t="start">Quick start</span></a><a href="#features"><span data-t="features">Features</span></a><a href="#support"><span data-t="feedback">Feedback</span></a><a href="https://github.com/artemrecomendac-collab/novyxai">GitHub ↗</a></nav><select id="language" aria-label="Language"><option value="en" lang="en">English</option><option value="ru" lang="ru">Русский</option><option value="uk" lang="uk">Українська</option><option value="es" lang="es">Español</option><option value="de" lang="de">Deutsch</option><option value="fr" lang="fr">Français</option></select></header>
-<main><section class="hero"><div><a class="label" href="https://www.npmjs.com/package/novyxai"><i class="dot"></i>novyxai / v0.2.0 · alpha</a><h1><span data-t="title">From prompt</span><br><em><span data-t="accent">to patch.</span></em></h1><p class="lead"><span data-t="lead">A coding assistant in your terminal. Choose a local or cloud model, review the changes and decide what runs.</span></p>
-<div class="copy"><code id="cmd">npx novyxai</code><button data-copy="cmd"><span data-t="copy">Copy</span></button></div><p class="small"><a href="https://nodejs.org/">Node.js 22.18+</a> · <a href="#demo"><span data-t="watch">Try commands</span> ↓</a></p>
-<div class="stats"><a href="https://www.npmjs.com/package/novyxai"><strong id="downloads">…</strong><span data-t="downloads">npm downloads · 7 days</span><small id="period"></small></a><a href="https://github.com/artemrecomendac-collab/novyxai/stargazers"><strong id="stars">…</strong><span data-t="stars">GitHub stars</span><small id="timestamp"></small></a></div></div>
-<div class="term"><div class="bar"><span>~/timer</span><span>Novyx · <span data-t="example">Example</span></span><button id="motion" aria-label="Pause animation">Ⅱ</button></div><canvas id="ribbon" aria-hidden="true"></canvas><div id="screen"><b id="prompt"></b><pre id="output"></pre><div id="timer" hidden><div id="clock">00:00</div><button id="run"><span data-t="run">Start</span></button> <button id="reset"><span data-t="reset">Reset</span></button></div></div><div class="tabs"><button aria-pressed="true">01 <span data-t="plan">Plan</span></button><button aria-pressed="false">02 <span data-t="review">Review</span></button><button aria-pressed="false">03 <span data-t="preview">Preview</span></button></div></div></section>
-<section id="start" class="guide"><div><span class="label">01 / CLI</span><h2><span data-t="first">First session</span></h2><p>Windows · macOS · Linux</p><a href="https://github.com/artemrecomendac-collab/novyxai/actions/runs/51019579408"><span data-t="test">Test results</span> ↗</a></div><div><div class="row"><h3><b>01</b><span data-t="folder">Open an empty folder</span></h3><p><span data-t="setup">Run npx novyxai with Node.js 22.18+. On Windows, try npx.cmd novyxai if PowerShell blocks scripts. For a global install, run the command below, then type novyxai.</span></p><div class="snippet flex"><code id="install">npm install -g novyxai</code><button data-copy="install"><span data-t="copy">Copy</span></button></div></div><div class="row"><h3><b>02</b><span data-t="model">Choose your model</span></h3><p><span data-t="models">Use /pick for an installed Ollama model or /connect for a cloud API key. Cloud providers receive selected context and may charge for usage.</span></p><div class="snippet">Ollama · Gemini · OpenRouter · Groq · OpenAI · Anthropic · DeepSeek</div></div><div class="row"><h3><b>03</b><span data-t="task">Try a three-file project</span></h3><p><span data-t="try">Paste this into Novyx. Check the proposed edits before accepting. Open the result with /preview index.html and stop the server with /stop.</span></p><div class="snippet flex"><code id="task"></code><button data-copy="task"><span data-t="copy">Copy</span></button></div></div></div></section>
-<section id="features" class="guide"><div><span class="label">02 / Novyx</span><h2><span data-t="work">Inside Novyx</span></h2></div><div><details open><summary><span data-t="ask">Understand a file</span></summary><p><span data-t="askBody">Read a file locally with /read. Use /ask to send it to your model with a question about a specific line or function.</span></p><code>/read app.js</code></details><details ><summary><span data-t="changes">Control each edit</span></summary><p><span data-t="changesBody">Use /edit for one file or /agent for several. Inspect the plan before writing. /undo reverts the last write in this session. Keep a Git backup for lasting history.</span></p><code>/checkpoints</code></details><details ><summary><span data-t="ctx">Manage context</span></summary><p><span data-t="ctxBody">Save a project note with /memory, trim context with /saver on and check reported token usage with /cost. Resume an unfinished agent task with /continue.</span></p><code>/saver on</code></details></div></section>
-<section id="demo" class="guide"><div><span class="label">03 / CSS</span><h2><span data-t="record">Change the glow</span></h2><p><span data-t="recordBody">Pick a color or type /edit style.css #ff9955. Compare the CSS and undo your edit. This demo stays in your browser. The real CLI supports English and Russian.</span></p><div class="orb" id="orbDemo"><b>N</b><code id="hexDemo">#bbff78</code></div><div class="palette"><button style="--sw:#bbff78" aria-label="#bbff78" data-hue="#bbff78"></button><button style="--sw:#51ecdd" aria-label="#51ecdd" data-hue="#51ecdd"></button><button style="--sw:#ab96ff" aria-label="#ab96ff" data-hue="#ab96ff"></button><button style="--sw:#ff82b0" aria-label="#ff82b0" data-hue="#ff82b0"></button><button style="--sw:#ff9955" aria-label="#ff9955" data-hue="#ff9955"></button><input type="color" id="colorDemo" aria-label="CSS --glow" value="#bbff78"><code>style.css</code></div></div><div class="term"><div class="bar"><span>Novyx / style.css</span><span data-t="localDemo">Browser demo</span></div><div class="quick"><button data-demo="/read style.css">/read style.css</button><button data-demo="/edit style.css">/edit style.css</button><button data-demo="/undo">/undo</button><button data-demo="/help">/help</button></div><pre id="log" lang="en" tabindex="0">Novyx / 0.2.0
-/home/runner/work/novyxai/novyxai
-Start Ollama or use /connect.
-/help · commands   /exit · exit   Ctrl+C · cancel
+.hero{padding:clamp(26px,4vw,55px) 0}.guide{padding:38px 0;gap:4%}.row{padding:16px 0}#screen{min-height:178px}.term{background:#062821;border:1px solid #194f42}.bar{padding:11px 17px}#pixel-editor{align-items:center}.orb{--glow:#bbff78;position:relative;display:grid;place-items:center;isolation:isolate;border-radius:14px;height:152px;margin:20px 0 12px;overflow:hidden;background:radial-gradient(ellipse at 50% 120%,color-mix(in srgb,var(--glow) 35%,#03201e),transparent 70%),#061e1c;color:var(--glow)}.orb:before,.orb:after{content:'';position:absolute;height:82px;width:82px;border:2px solid;border-radius:50%;transform:rotate(-18deg) scaleX(2.1);box-shadow:0 0 15px,inset 0 0 12px;opacity:.7;z-index:-1}.orb:after{transform:rotate(18deg) scaleX(2.1)}.orb b{font:900 55px/1 system-ui;text-shadow:0 0 25px}.orb code{position:absolute;right:12px;bottom:8px;font-size:12px}.palette,.quick,.mailtools{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.palette button{padding:0;width:34px;height:34px;border-radius:50%;background:var(--sw);border:1px solid #163b3333}.palette button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:2px}.palette input{width:44px;height:35px;padding:2px}.palette code{margin-left:auto;font-size:13px}#log{height:188px;margin:0;padding:16px 18px;color:#d5f9e5;line-height:1.55}.quick{padding:10px 16px;gap:6px}.quick button{border:1px solid #5c8275;color:#d5ffb2;padding:6px 10px;font-size:13px}.quick button:hover,.quick button[aria-pressed=true]{color:#062821;background:var(--mint)}#shellDemo{display:flex;align-items:center;gap:6px;background:#133e34;padding:9px 14px;color:var(--mint)}#shellDemo input{flex:1;border:0;background:transparent;color:white;font:16px Consolas,monospace;padding:8px 3px}#shellDemo button{background:var(--mint);color:var(--ink);padding:5px 14px;font-size:20px}#shellDemo input::placeholder{color:#b1d0bd}.mailtools{font-size:14px;margin-top:10px}.mailtools button{padding:4px 9px;border:1px solid var(--line)}#supportMail{display:inline-block;background:var(--ink);color:var(--mint);padding:10px 16px;border-radius:8px;text-decoration:none;margin:6px 0 10px}#mailAddress{overflow-wrap:anywhere;font-size:14px}#start>div:first-child,#features>div:first-child{position:sticky;top:26px}@media(max-width:950px){.guide,.hero{gap:20px;padding:28px 0}#start>div:first-child,#features>div:first-child{position:static}.orb{height:138px}}@media(max-width:520px){#log{height:200px;padding:12px}.quick{padding:10px}.palette{gap:6px}.palette button{width:29px;height:29px}.palette code{display:none}}</style><style>body{--paper:#f8faf5;--ink:#092e26;--mint:#c4f886;--line:#d7ded4;--muted:#52665e;font-family:"Segoe UI",Arial,sans-serif}
+header,main,footer{width:min(1200px,88%)}
+header{padding:20px 0;font-size:15px;gap:30px}
+.brand{font-size:28px;gap:9px;font-weight:720}
+header nav{gap:30px}
+header nav a:hover,footer a:hover,.links a:hover{color:#00784e;text-decoration:none}
+.demoNav{order:-1}
+.actions,.lang,.git,.git span,.launch,.try,.copy button,.oss,.termPath{display:flex;align-items:center}
+.actions{gap:23px}
+.lang{position:relative;gap:6px}
+.lang svg{position:absolute;pointer-events:none}
+#language{border:0;padding:6px 2px 6px 23px;background:transparent;color:inherit;font:inherit;max-width:none}
+.git{border:1px solid #ced8ce;border-radius:24px;gap:7px;padding:8px 15px;text-decoration:none;font-size:14px}
+.git:hover,.try:hover{background:#ebf2e6;border-color:#8baf99}
+.git span{gap:5px;padding-left:10px;margin-left:4px;border-left:1px solid var(--line)}
+.git strong,.git b{font-weight:600}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:2%;padding:clamp(42px,5vw,80px) 0;align-items:center}
+.oss{font:600 12px/1.4 Consolas,monospace;text-transform:uppercase;letter-spacing:.105em;color:#27745a;gap:3px}
+.dot{background:#2da56b;box-shadow:0 0 0 4px #daf1dc}
+h1{font:700 clamp(54px,6.28vw,87px)/1.01 "Segoe UI",Arial,sans-serif;letter-spacing:-.071em;margin:22px 0 23px}
+h1 em{font:italic 1.065em/1.04 Georgia,serif;color:#167452;letter-spacing:-.061em}
+.lead{font-size:clamp(17px,1.42vw,20px);line-height:1.5;max-width:485px;text-wrap:pretty}
+.launch{margin-top:31px;gap:14px;flex-wrap:wrap}
+.copy{margin:0;background:#0a382d;gap:23px;border-radius:12px;height:55px;padding:0 8px 0 18px}
+.copy button{border-radius:8px;padding:10px;color:var(--mint);background:#ffffff12;justify-content:center;position:relative}
+.copy button span{position:absolute;bottom:calc(100% + 12px);background:#0a382d;color:white;padding:5px 10px;font-size:12px;white-space:nowrap;border-radius:5px;opacity:0;pointer-events:none}
+.copy button:hover span,.copy button:focus span{opacity:1}
+.copy code{font-size:17px;white-space:nowrap}
+.try{height:55px;border-radius:12px;padding:0 20px;gap:9px;text-decoration:none;font-size:16px;font-weight:600;border:1px solid #bbcbbf}
+.art{position:relative;isolation:isolate;display:grid;place-items:center;min-width:0;aspect-ratio:1.28}
+.art:before{content:"";position:absolute;inset:-10% -6%;background:radial-gradient(#79a78e77 .9px,transparent 1px) 0 0/17px 17px;mask-image:radial-gradient(ellipse,black 38%,transparent 76%);z-index:-2}
+.art:after{content:"";position:absolute;inset:87% 17% -3%;background:radial-gradient(ellipse,#134c3638,transparent 67%);filter:blur(9px);z-index:-1}
 
-Novyx > /help
-Novyx 0.2.0 · novyxai
-Install · npm install -g novyxai
-Run · novyxai or npx novyxai
-Plain text · novyxai --plain
-Tab — Chat / Plan / Code / Debug / Agent
-Chat answers questions. Plan outlines steps. Code shows examples. Debug explains errors.
-Agent edits up to 20 files per task and asks before writing.
-/agent task                 plan edits and run checks
-/setup                      open the start menu
-/lang en | ru               select English or Russian
-/continue                   resume an unfinished Agent task
-/preview index.html         preview a static site in the browser
-/stop                       stop the preview server
-/install                    review a dependency installation
-/saver on | off             control context saving and view stats
-Use ↑ ↓ for history. Type / and press Tab to complete a command.
-/launch calculator.py       check and run a Python or Node.js file
-Try “Create and run a Python calculator” in Chat.
-/checkpoints                list the last 10 sets of edits in memory
-/memory text                save a project note (clear to remove)
-/route ID                   choose a model for short tasks (off to disable)
-/connect                    connect a cloud provider and select a model
-/disconnect                 remove a saved API key
-/pick                       choose a local model
-/models                     list local models and providers
-/model ollama qwen3.5:4b    switch provider and model and clear chat
-/read file                  read a local file
-/ask file | question        send file contents and a question to the model
-/edit file | task           preview changes before saving
-/undo                       undo the last write in this session
-/run command                run a command after approval
-/cost                       show session token usage
-/history                    show the conversation
-/new                        clear the conversation
-/save                       save the conversation locally
-/resume                     open a saved conversation
-/help                       show this command list
-/exit                       quit Novyx
+.art i{position:absolute;width:12px;height:12px;background:linear-gradient(#799584,#799584) center/100% 1px no-repeat,linear-gradient(#799584,#799584) center/1px 100% no-repeat}
+.art i:nth-of-type(odd){left:2%}.art i:nth-of-type(even){right:2%}.art i:nth-of-type(-n+2){top:3%}.art i:nth-of-type(n+3){bottom:3%}
+.showcase{display:grid;grid-template-columns:54% 46%;background:#062b23;border:1px solid #154735;box-shadow:0 14px 30px -17px #1b503b55;border-radius:20px;margin-bottom:64px}
+.showcase .bar,.showcase .tabs{grid-column:1/-1;padding:12px 27px}
+.termPath{gap:16px}
+.termPath i{width:8px;height:8px;background:#8bb2a5;box-shadow:14px 0 #8bb2a588,28px 0 #8bb2a555;border-radius:50%;margin-right:28px}
+.showcase #screen{grid-area:2/1;padding:30px 0 22px 30px;min-height:232px}
+.showcase #ribbon{grid-area:2/2;align-self:center;height:220px;mask-image:linear-gradient(90deg,transparent,black 15%,black 95%,transparent)}
+.showcase .tabs{gap:12px}
+.tabs button{border-radius:8px}
+.guide{padding:68px 0;gap:7%}
+.guide .label{font-size:13px;letter-spacing:.04em}
+.guide h2{font-size:clamp(34px,3.9vw,54px)}
+.guide a,footer a{text-decoration:none;font-weight:550;color:#196349}
+.links{display:grid;gap:12px;margin:20px 0 14px;justify-items:start}
+.links a,.guide a[href*="actions"]{font-size:14px}
+.npm{background:#e6f1df;padding:7px 12px;border-radius:20px}
+.snippet{border-radius:10px;background:#ecf1e8}
+.row{padding:24px 0}
+.row h3 b{background:#e1efdb;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;width:32px;height:32px;font-size:13px}
+details{padding:24px 0}
+summary:after{font-family:Arial,sans-serif;font-weight:400;color:#1b7d50}
+footer{padding:30px 0}
+@media(max-width:1080px){header,main,footer{width:92%}header nav{gap:17px}.actions{gap:13px}.launch{gap:10px}.try{padding:0 14px}.hero{grid-template-columns:1.1fr 1fr}.copy{gap:13px}.showcase #screen{min-height:255px}}
+@media(max-width:950px){header{flex-wrap:nowrap;gap:10px}header nav{order:0;width:auto;font-size:14px}.hero{gap:0}.git b{display:none}.art{aspect-ratio:1}.try,.copy{height:48px;font-size:14px}.copy code{font-size:15px}.copy{padding-left:12px;gap:9px}.copy button{padding:7px}.guide{grid-template-columns:1fr;gap:25px;padding:42px 0}.guide>div:first-child{max-width:640px}.showcase{margin-bottom:40px}footer{flex-wrap:wrap}h1{font-size:5.9vw}}
+@media(max-width:800px){header{flex-wrap:wrap;padding:14px 0;gap:14px}header nav{width:100%;order:3;justify-content:space-between}header nav a:nth-child(2){display:block}.hero{grid-template-columns:1fr;justify-items:center;text-align:center;gap:32px;padding:38px 0 24px}.hero>div:first-child{max-width:580px}.oss,.launch{justify-content:center}.art{width:min(100%,430px);aspect-ratio:1.48}h1{font-size:clamp(41px,10vw,70px);margin:17px 0}.lead{margin:auto}.launch{margin-top:23px}.showcase{display:flex;flex-direction:column}.showcase #ribbon{height:130px}.showcase #screen{padding:10px 20px 18px;min-height:200px}.showcase .bar,.showcase .tabs{padding:11px 15px}.showcase .tabs{justify-content:center;gap:4px}.tabs button{font-size:13px;padding:8px}.guide h2{font-size:37px}.art:before{inset:-8% 0}.brand{font-size:24px}.brand svg{width:28px}.git{padding:7px 10px}footer nav{flex-wrap:wrap}}
+@media(max-width:490px){.lead{font-size:16px}.actions{gap:10px}.lang{font-size:14px}header nav{font-size:13px;gap:6px}.launch{gap:8px}.try{padding:0 11px;font-size:13px;gap:5px}.bar{font-size:12px}.guide{padding:32px 0}.showcase #screen{min-height:211px}.showcase .tabs{padding:10px 4px}.tabs button{font-size:12px;padding:8px 6px}.snippet{font-size:14px}.git span{margin:0;padding-left:6px}.termPath i{display:none}}
+/* Interaction layout */
+[data-copy],[data-copy] span{white-space:nowrap;overflow-wrap:normal;word-break:normal;flex:0 0 auto}
+.snippet.flex{align-items:center;gap:12px;flex-wrap:nowrap}
+.snippet.flex code{min-width:0;overflow-wrap:anywhere}
+.snippet.flex button{padding:7px 10px;background:#dce9d7}
+.sculpt{width:100%;min-width:0}
+.sculpt .art{width:100%;cursor:grab;touch-action:none;user-select:none}
+.sculpt .art:active{cursor:grabbing}
+.sculpt .art:focus-visible,#pixels:focus-visible{outline:2px solid #378f64;outline-offset:4px}
 
-Novyx ></pre><form id="shellDemo" autocomplete="off"><b>❯</b><input id="lineDemo" aria-label="Novyx CLI" maxlength="80" spellcheck="false" placeholder="/edit style.css #ff9955"><button type="submit" id="enterDemo">↵</button></form></div></section>
-<section class="guide" id="support"><div><span class="label">04 / GitHub</span><h2><span data-t="share">Help improve Novyx</span></h2><p><span data-t="privacy">This opens a public GitHub issue draft. Remove secrets and personal details first. You choose whether to publish.</span></p><a id="supportMail" target="_blank" rel="noopener noreferrer" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=support%40novyxai.pulseone.top&amp;su=Novyx%20support"><span data-t="support">Email support</span> · Gmail ↗</a><br><code id="mailAddress">support@novyxai.pulseone.top</code><div class="mailtools"><button data-copy="mailAddress"><span data-t="copy">Copy</span></button><a href="mailto:support@novyxai.pulseone.top"><span data-t="mailApp">Mail app</span> ↗</a></div></div><form id="report"><label><span data-t="topic">Topic</span><select id="topic"><option value="start" data-t="start">Quick start</option><option value="model" data-t="model">Choose your model</option><option value="site" data-t="site">Website</option><option value="idea" data-t="idea">Suggestion</option><option>Agent</option></select></label><label><span data-t="message">What happened? What did you expect?</span><textarea id="details" rows="4" required maxlength="600"></textarea></label><label><span data-t="system">System and version (optional)</span><input id="os" maxlength="75" placeholder="Windows 11 · Node 22.18 · Novyx 0.2.0"></label><p role="alert" id="error"></p><button><span data-t="send">Review on GitHub ↗</span></button></form></section></main>
+.sculpt .art::before,.sculpt .art::after,.sculpt .art i{pointer-events:none}
+.caption{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:12px;margin-top:30px;font:13px/1.45 Consolas,monospace;color:var(--muted)}
+.caption button{font:inherit;padding:8px 16px;min-height:44px;flex:none;touch-action:manipulation;border:1px solid var(--line);color:#16523a}
+#sliders{margin-top:18px;max-width:500px}
+#sliders label{display:grid;grid-template-columns:minmax(86px,22%) 1fr 55px;gap:12px;align-items:center;height:44px;font:15px Consolas,monospace;color:#e8f9ee}
+#sliders input{width:100%;min-width:0;cursor:pointer;accent-color:var(--mint)}
+#sliders output{text-align:right;color:var(--mint)}
+.showcase .tabs button{white-space:nowrap;color:#dbf6e6;border:1px solid #5e8979}
+.showcase .tabs #randomWave,.showcase .tabs [aria-pressed=true],#saveIcon{background:var(--mint);color:var(--ink);border-color:var(--mint)}
+.showcase #output{font-size:14px;line-height:1.65}
+#pixelFrame{display:flex;justify-content:center;align-items:center;gap:clamp(18px,4vw,54px);background:#072d25;border-radius:14px;padding:22px 18px;margin:20px 0 16px}
+#pixels,#mini{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:repeat(12,1fr);aspect-ratio:1}
+#pixels{width:min(65%,228px);touch-action:none;cursor:crosshair;user-select:none}
+#pixels i{box-shadow:inset -1px -1px #ffffff24}
+#pixels:focus-visible .cursor{outline:2px solid white;z-index:1}
+#pixels{border-top:1px solid #ffffff24;border-left:1px solid #ffffff24}
+#pixelFrame aside{display:grid;justify-items:center;gap:13px;color:#b2d6c6}
+#mini{width:48px}
+#saveIcon{font-size:14px;padding:8px 12px;white-space:nowrap}
+#pixelTip{display:block;margin-top:12px;color:var(--muted)}
+#pixel-editor #log{height:212px;white-space:pre-wrap}
+#shellDemo input{min-width:0}
+.palette{padding:3px}
+.palette input{cursor:pointer}
+@media(max-width:800px){
+ .sculpt{max-width:430px}
+ .caption{margin-top:24px;font-size:12px}
+ .showcase #screen{min-height:214px}
+ #sliders{max-width:none}
+}
+@media(max-width:520px){
+ .snippet.flex{flex-wrap:wrap}
+ .snippet.flex code{flex:1 1 165px}
+ #sliders label{font-size:13px;grid-template-columns:76px 1fr 45px;gap:8px}
+ .showcase #screen{padding:8px 16px 12px}
+ .showcase .tabs{gap:6px}
+ .showcase .tabs button{padding:8px 7px}
+ #pixelFrame{padding:16px 12px;gap:14px}
+ #saveIcon{padding:7px 9px}
+ .palette button{height:30px;width:30px}
+ #pixel-editor .quick{padding-inline:12px}
+ #pixel-editor .quick button{padding-inline:6px}
+}
+</style><style>
+body{--paper:#f6f4e9;--ink:#10372b;--line:#c7cbbb;background:var(--paper);color:var(--ink)}
+body :is(button,.git,.copy,.try,.term,.npm,.row code,.row b,.row pre,select,textarea,input:not([type=range]),.bar,.quick button,.links a,.tabs button){border-radius:3px;box-shadow:none}
+.art:before,.art:after,.art i,.termPath i,.dot,.lang svg,.try svg{display:none}
+body #language{padding-left:4px}
+header{border-color:var(--line)}
+body h1{font:700 clamp(48px,5.6vw,80px)/1.04 'Segoe UI',Arial,sans-serif;letter-spacing:-.065em}
+h1 em{font-family:Georgia,serif;color:#21644a}
+.oss a{color:#f8f7ec;background:#154e39;text-decoration:none;letter-spacing:.06em;margin-right:10px;padding:5px 9px}
+body .try{border:0;padding:0 4px;border-bottom:1px solid;height:auto;border-radius:0}
+body .try:hover{background:none}
+body .launch{gap:24px}
+#demo{border-top:1px solid #a0ac9e;align-items:center}
+#demo .label,.guide .label{color:#40644d}
+#demo small{font:14px/1.45 'Segoe UI',Arial,sans-serif;color:#536256}
+.diff080{margin:22px 0 17px;font:15px/1.65 Consolas,monospace}
+.diff080 div{font-size:13px;border-block:1px solid var(--line);padding:5px 0;margin-bottom:10px}
+.diff080 code{white-space:pre-wrap;overflow-wrap:anywhere}
+.diff080 mark{display:inline-block;background:#d2e7b7;color:#184e28;padding-right:12px}
+.act080{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+#demo button{font:600 15px/1.3 'Segoe UI',Arial,sans-serif;min-height:44px;padding:10px 16px;color:inherit;border:1px solid #87988b;background:transparent}
+#demo #patch080{background:#103c30;color:#fffcef}
+#demo #patch080:disabled{background:#d5e0c8;color:#235336;border-color:transparent;cursor:default}
+.receipt{background:#eee9d8;border:1px solid #cfccb9;padding:clamp(18px,3.4vw,50px);color:#17392c;position:relative}
+.shopHead,.sum080{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.shopHead{border-bottom:2px solid;padding-bottom:16px;font-weight:600}
+.shopHead i{font:italic 700 46px/1 Georgia,serif;letter-spacing:-3px}
+.goods{display:grid;grid-template-columns:23% 1fr auto;align-items:center;gap:14px;padding:16px 0;border-bottom:1px solid #bcbba7}
+.goods b{font:normal 23px/1.1 Georgia,serif}
+.goods small{display:block;margin-top:5px}
+.goods svg{width:100%}
+.goods.out svg,.goods.out div{opacity:.44}
+.sum080{padding-top:20px;font-size:20px}
+.sum080 strong{font:700 28px Consolas,monospace}
+#expect080{flex-basis:100%;text-align:right;color:#a1351d;min-height:25px;font-size:16px}
+#legal{padding:20px 0;border-top:1px solid var(--line)}
+#legal p{max-width:750px}
+body .showcase{margin-bottom:0}
+body .term{box-shadow:none}
+body .bar{font-family:inherit}
+@media(max-width:760px){body h1{font-size:clamp(39px,9vw,60px)}body .launch{gap:14px}#demo .goods{gap:8px;grid-template-columns:20% 1fr auto}#demo button{padding:8px 10px;font-size:14px}.goods b{font-size:18px}.shopHead i{font-size:38px}.receipt{padding:16px}body .guide{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:410px){#demo .goods{grid-template-columns:58px 1fr}#demo .goods button{grid-column:2;justify-self:start}.diff080{font-size:13px}}
+</style><style>.sculpt .knotPoster{position:absolute;width:100%;height:102%;pointer-events:none;object-fit:contain}.art [hidden]{display:none!important}</style><style>.sculpt .art{overflow:clip}.sculpt .knotPoster{height:96%;width:96%}.sculpt .caption{position:relative}</style></head><body id="top"><header><a class="brand" href="#top"><svg viewBox="0 0 36 32" aria-hidden="true"><path fill="#003e2e" d="M0 32V0H10L25 15V0H36V32H26L10 19V32Z"/><path fill="#fff5e5" d="M10 9H14L20 15L15 20H11L16 15Z"/><path fill="#adf700" d="M20 18H24V22H20Z"/></svg>Novyx</a><nav><a href="#start"><span data-t="start">Quick start</span></a><a href="#features"><span data-t="features">Features</span></a><a href="#support"><span data-t="feedback">Feedback</span></a><a href="#demo" class="demoNav" data-t="demoNav">Demo</a></nav><div class="actions"><label class="lang"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="language" aria-label="Language"><option value="en" lang="en">English</option><option value="ru" lang="ru">Русский</option><option value="uk" lang="uk">Українська</option><option value="es" lang="es">Español</option><option value="de" lang="de">Deutsch</option><option value="fr" lang="fr">Français</option></select></label><a class="git" href="https://github.com/artemrecomendac-collab/novyxai"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path stroke="none" fill="currentColor" d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.05c-3.06.67-3.7-1.29-3.7-1.29-.5-1.26-1.23-1.6-1.23-1.6-1-.68.08-.67.08-.67 1.1.08 1.68 1.14 1.68 1.14.98 1.68 2.57 1.2 3.2.92.1-.71.39-1.2.7-1.48-2.44-.28-5.01-1.22-5.01-5.44 0-1.2.43-2.19 1.13-2.96-.11-.28-.49-1.4.11-2.92 0 0 .93-.3 3.03 1.13a10.46 10.46 0 0 1 5.51 0c2.1-1.43 3.02-1.13 3.02-1.13.61 1.52.23 2.64.12 2.92a4.24 4.24 0 0 1 1.13 2.96c0 4.23-2.58 5.16-5.03 5.43.4.34.75 1.01.75 2.04v3c0 .3.2.64.76.53A11 11 0 0 0 12 1Z"/></svg><b>GitHub</b><span><svg width="15" height="15" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="m12 2 3.1 6.5 7.1 1-5.1 5 1.2 7-6.3-3.3-6.3 3.3 1.2-7-5.1-5 7.1-1Z"/></svg><strong id="stars">…</strong></span><small hidden id="timestamp"></small></a></div></header>
+<main><section class="hero"><div><div class="oss"><a href="https://github.com/artemrecomendac-collab/novyxai/blob/main/CHANGELOG.md">v0.9.0</a><i class="dot"></i><span data-t="oss">Open source</span></div><h1><span data-t="title">AI coding agent</span><br><em><span data-t="accent">in your terminal.</span></em></h1><p class="lead"><span data-t="lead">A coding assistant in your terminal. Choose a local or cloud model, review the changes and decide what runs.</span></p>
+<div class="launch"><div class="copy"><code id="cmd">npx novyxai</code><button data-copy="cmd"><span data-t="copy">Copy</span><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></svg></button></div><a href="#demo" class="try"><svg width="15" height="15" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M6 4v16l13-8Z" fill="currentColor" stroke-width="1"/></svg><span data-t="watch">Try the demo</span></a></div></div>
+<style>
+#flow{width:100%;max-width:650px;min-width:0;margin:auto;color:#093c30;text-align:left;container-type:inline-size}
+#flow .controls,#flow .status{display:flex;align-items:center;gap:10px;border-block:1px solid #b5c4b7;padding:10px 0;font:13px Consolas,monospace}
+#flow .controls{border-top:0}
+#flow select{flex:1;min-width:0;background:transparent;border:0;color:inherit;font:600 16px system-ui;padding:5px;cursor:pointer}
+#flow button{border:0;box-shadow:none;border-radius:0;padding:0;color:inherit;cursor:pointer;background:transparent}
+#flow .play{width:40px;height:36px;background:#103f32;color:#ceff95;font:bold 16px monospace}
+#flow .map{position:relative;aspect-ratio:600/365;margin:1% 0}
+#flow svg{display:block;width:100%;height:100%}
+#flow .chip{position:absolute;width:24%;aspect-ratio:1.35;transform:translate(-50%,-50%);overflow:visible}
+#flow .chip svg{transition:translate .2s}
+#flow .chip:is(:hover,[aria-pressed=true]) svg{translate:0 -4px}
+#flow .chip span{white-space:nowrap;width:max-content;position:absolute;top:99%;left:50%;transform:translateX(-50%);font:600 clamp(11px,2.85cqw,17px) Consolas,monospace;letter-spacing:-.04em}
+#flow .chip{--lid:#d9e7d1;--ink:#165c46;--edge:#85aa92}
+#flow .chip.past{--lid:#7dcca3;--edge:#319069}
+#flow .chip[aria-pressed=true]{--lid:#103f32;--ink:#cafe84;--edge:#a0e553}
+#flow .status{border-bottom:0;justify-content:space-between;padding:12px 0 5px;color:#386351}
+#flow strong{color:#103f32;font-size:15px}
+#flow .report{font:16px/1.42 system-ui;min-height:4.3em;margin:3px 0}
+#flow .wire{fill:none;stroke:#82a292;stroke-width:1.6}
+#flow .lit{stroke:#167c55;stroke-width:3}
+#flow .pulse{fill:none;stroke:#125740;stroke-width:6;stroke-linecap:round;stroke-dasharray:5 105;animation:travel 1.3s linear 2}
+@keyframes travel{from{stroke-dashoffset:5}to{stroke-dashoffset:-105}}
+@media(prefers-reduced-motion:reduce){#flow .pulse{display:none}#flow .chip svg{transition:none}}
+@container(max-width:410px){#flow .controls{gap:4px;font-size:11px}#flow select{font-size:14px}#flow .map{margin:5% 0}#flow .report{font-size:14px}}
+</style>
+<div id="flow">
+<div class="controls"><label for="scenario"></label><select id="scenario"></select><button class="play"></button></div>
+<div class="map"><svg viewBox="0 0 600 365" aria-hidden="true">
+<defs><pattern id="meshN" width="48" height="24" patternUnits="userSpaceOnUse"><path d="M0 0L48 24M0 24L48 0" fill="none" stroke="#719b82" stroke-opacity=".14"/></pattern></defs>
+<path d="M5 180L300 12 595 180 300 348Z" fill="url(#meshN)"/>
+<g id="wiresN"></g></svg></div>
+<div class="status"><strong></strong><span></span></div><div class="report"></div>
+</div>
+<script>
+(()=>{
+const root=document.getElementById('flow'), q=s=>root.querySelector(s), sel=q('select'), play=q('.play')
+const dict={
+en:['Demo','Pause','Play','Replay','Shopping cart','Search','Contact form',
+'Plan adding and removing items and recalculating the total.|Connect the cart buttons to cart.js.|Design the quantity controls and empty cart.|Remove the last item. The total still shows $10.|Recalculate the total after removal in cart.js.|Repeat the test. The empty cart now shows $0.|Review the change and the empty cart test.',
+'Plan a search by product name.|Filter products as the visitor types.|Add a clear button and a no-results message.|Search for uppercase COFFEE. No matches appear.|Compare the query and titles in lowercase.|Check that coffee and COFFEE return the same items.|Review the filter and the empty state.',
+'Plan required fields and a confirmation message.|Validate the email before submitting.|Place the error next to the email field.|Try a blank address. The form accepts it.|Require a valid email in the form.|Test an empty address and a valid one.|Review the error and confirmation states.'],
+ru:['Демо','Пауза','Продолжить','Повторить','Корзина магазина','Поиск товаров','Форма связи',
+'Планирую добавление и удаление товаров с пересчётом суммы.|Связываю кнопки корзины с функциями в cart.js.|Размещаю кнопки количества рядом с ценой и оформляю пустую корзину.|Удаляю последний товар. В корзине пусто, но сумма осталась 10 $.|Добавляю пересчёт суммы после удаления товара в cart.js.|Повторяю проверку. Теперь в пустой корзине 0 $.|Сверяю правку с планом и тестом пустой корзины.',
+'Планирую поиск по названию товара.|Фильтрую товары по мере ввода текста.|Добавляю кнопку очистки и сообщение «Ничего не найдено».|Ввожу «КОФЕ». Поиск пропускает товар «Кофе».|Привожу запрос и названия товаров к нижнему регистру.|Проверяю «кофе» и «КОФЕ». Результаты совпадают.|Проверяю правку и вид страницы без результатов.',
+'Определяю обязательные поля и текст после отправки.|Добавляю проверку почты перед отправкой.|Размещаю пояснение об ошибке под полем почты.|Оставляю почту пустой. Форма пропускает отправку.|Делаю адрес почты обязательным.|Проверяю пустое поле и корректный адрес. Оба случая работают.|Сверяю сообщения об ошибке и успешной отправке.'],
+uk:['Демо','Пауза','Продовжити','Повторити','Кошик магазину','Пошук товарів','Форма зв’язку',
+'Планую додавання, видалення й перерахунок суми.|Підключаю кнопки до cart.js.|Оформлюю порожній кошик і вибір кількості.|Видаляю останній товар. Сума досі 10 $.|Додаю перерахунок після видалення.|Повторюю тест. Сума тепер 0 $.|Перевіряю зміни та тест кошика.',
+'Планую пошук за назвою.|Фільтрую товари під час введення.|Додаю кнопку очищення.|Запит «КАВА» не знаходить «Кава».|Порівнюю слова в нижньому регістрі.|Обидва запити дають однаковий результат.|Переглядаю фільтр та порожню видачу.',
+'Визначаю обов’язкові поля.|Перевіряю адресу пошти.|Показую помилку під полем.|Форма приймає порожню адресу.|Роблю адресу обов’язковою.|Тестую порожню й правильну адресу.|Перевіряю повідомлення форми.'],
+de:['Demo','Pause','Weiter','Wiederholen','Warenkorb','Produktsuche','Kontaktformular',
+'Artikel und Gesamtsumme planen.|Tasten mit cart.js verbinden.|Leeren Warenkorb gestalten.|Letzten Artikel entfernen. Summe bleibt bei 10 $.|Summe nach dem Entfernen neu berechnen.|Erneut testen. Summe liegt bei 0 $.|Änderung und Test prüfen.',
+'Suche nach Namen planen.|Beim Tippen filtern.|Taste zum Löschen einfügen.|KAFFEE findet Kaffee nicht.|In Kleinbuchstaben vergleichen.|Beide Anfragen liefern gleiche Treffer.|Filter und leere Liste prüfen.',
+'Pflichtfelder planen.|E-Mail prüfen.|Fehler unter dem Feld anzeigen.|Leere Adresse wird akzeptiert.|E-Mail als Pflichtfeld setzen.|Leere und gültige Adresse testen.|Meldungen prüfen.'],
+fr:['Démo','Pause','Continuer','Rejouer','Panier','Recherche','Formulaire',
+'Prévoir les articles et le total.|Relier les boutons à cart.js.|Dessiner le panier vide.|Retirer le dernier article. Le total reste à 10 $.|Recalculer après un retrait.|Refaire le test. Le total passe à 0 $.|Vérifier le correctif et le test.',
+'Prévoir la recherche par nom.|Filtrer pendant la saisie.|Ajouter un bouton pour effacer.|CAFÉ ne trouve pas Café.|Comparer en minuscules.|Les deux requêtes donnent les mêmes résultats.|Vérifier le filtre et la liste vide.',
+'Définir les champs requis.|Valider le courriel.|Afficher les erreurs sous le champ.|Une adresse vide est acceptée.|Rendre le courriel obligatoire.|Tester les deux cas.|Vérifier les messages.'],
+es:['Demo','Pausa','Continuar','Repetir','Carrito','Buscar productos','Contacto',
+'Planificar los artículos y el total.|Conectar los botones a cart.js.|Diseñar el carrito vacío.|Quitar el último artículo. El total sigue en 10 $.|Recalcular después de quitar un artículo.|Repetir la prueba. El total es 0 $.|Revisar el cambio y la prueba.',
+'Planificar la búsqueda por nombre.|Filtrar al escribir.|Añadir un botón para borrar.|CAFÉ no encuentra Café.|Comparar en minúsculas.|Ambas búsquedas coinciden.|Revisar el filtro y la lista vacía.',
+'Definir los campos obligatorios.|Validar el correo.|Mostrar el error bajo el campo.|Se acepta una dirección vacía.|Exigir un correo válido.|Probar ambas entradas.|Revisar los mensajes.']}
+const names=['Architect','Developer','Designer','Tester','Reviewer'],seq=[0,1,2,3,1,3,4]
+const coords=[[74,171],[238,65],[238,267],[382,171],[529,171]]
+const wires=['M74 171L238 65','M74 171L238 267','M238 65L382 171','M238 267L382 171','M382 171L529 171','M382 171L382 78L238 65']
+const glyph=['M-28 0L0 -24 28 0 0 24Z M-28 14L0 38 28 14 M-28 -14L0 -38 28 -14','M-14 -16L-32 0 -14 16 M14 -16L32 0 14 16 M6 -25L-6 25','M0 -29L23 2 0 28 -23 2Z M0 -29V0 M-4 0H4V8H-4Z','M-26 0L-7 19 28 -19','M-34 0Q0 -43 34 0Q0 43 -34 0Z M-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0']
+let step=0,task=0,words,timer,visible=false,run=!matchMedia('(prefers-reduced-motion:reduce)').matches
+const chips=names.map((name,i)=>{
+ const b=document.createElement('button'),[x,y]=coords[i]
+ b.className='chip';b.style.left=x/6+'%';b.style.top=y/3.65+'%'
+ b.innerHTML='<svg viewBox="-72 -53 144 106" aria-hidden="true">'+[18,12,6,0].map((dy,k)=>'<g transform="translate(0 '+dy+')"><path d="M-60 0V5L0 39 60 5V0" fill="#093f31"/><path d="M-60 0L0 -34 60 0 0 34Z" stroke="#104635" stroke-width="1.2" fill="'+(k===3?'var(--lid)':k===2?'var(--edge)':'#85b29a')+'"/></g>').join('')+'<path d="'+glyph[i]+'" transform="scale(1 .58)" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round"/></svg><span>'+name+'</span>'
+ b.onclick=()=>{run=false;step=seq.indexOf(i);render()}
+ q('.map').append(b);return b
+})
+function render(){
+ clearTimeout(timer)
+ const active=seq[step],moving=visible&&run&&!document.hidden
+ chips.forEach((b,i)=>{b.setAttribute('aria-pressed',String(i===active));b.classList.toggle('past',seq.slice(0,step).includes(i))})
+ const routes=[[],[0],[1],[2,3],[5],[2],[4]][step]
+ q('#wiresN').innerHTML=wires.map((d,i)=>'<path class="wire '+(routes.includes(i)?'lit':'')+'" d="'+d+'"/>'+(moving&&routes.includes(i)?'<path class="pulse" pathLength="100" d="'+d+'"/>':'')).join('')
+ q('strong').textContent=names[active];q('.status span').textContent='0'+(step+1)+' / 07'
+ q('.report').textContent=words[7+task].split('|')[step]
+ play.textContent=run?'Ⅱ':step===6?'↻':'▶';play.title=words[run?1:step===6?3:2];play.setAttribute('aria-label',play.title)
+ if(moving)timer=setTimeout(()=>{step++;if(step===6)run=false;render()},3600)
+}
+function localize(){
+ words=dict[document.documentElement.lang]||dict.en;q('label').textContent=words[0]
+ sel.replaceChildren(...words.slice(4,7).map((v,i)=>new Option(v,i)));sel.selectedIndex=task;render()
+}
+sel.onchange=()=>{task=sel.selectedIndex;step=0;run=true;render()}
+play.onclick=()=>{if(step===6)step=0;run=!run;render()}
+localize()
+new MutationObserver(localize).observe(document.documentElement,{attributeFilter:['lang']})
+new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;render()},{threshold:.25}).observe(root)
+document.addEventListener('visibilitychange',render)
+})()
+</script>
+
+</section>
+<section class="guide" id="demo"><div><span class="label">01 / <span data-t="demoNav"></span></span><h2 data-t="lab"></h2><p data-t="explain"></p>
+<div class="diff080"><div>/edit cart.js</div><code>  cart.splice(index, 1)<br><mark>+ updateTotal(cart)</mark><br>  renderItems(cart)</code></div>
+<div class="act080"><button id="patch080"></button><button id="restart080" data-t="reset"></button></div><small data-t="local"></small></div>
+<div class="receipt"><div class="shopHead"><i>Folio</i><span data-t="shop"></span></div>
+<div class="goods"><svg viewBox="0 0 100 80" aria-hidden="true"><g transform="rotate(-14 50 40)"><path d="M25 9h51v65H25z" fill="#102e24"/><path fill="#fff7dc" d="M27 7h48v65H27z"/><path fill="#1a5944" d="M24 5h51v64H24z"/><path stroke="#92b897" d="M30 5v64M34 46h30M34 49h20"/><path stroke="#e6b343" stroke-width="3" d="M68 5v64"/><text x="34" y="26" fill="#ffefbb" font-family="Georgia" font-style="italic" font-size="14">Folio</text></g></svg><div><b data-t="book"></b><small>$7.00</small></div><button id="book" type="button"></button></div>
+<div class="goods"><svg viewBox="0 0 100 80" aria-hidden="true"><g transform="rotate(-34 50 40)"><path fill="#dba469" d="M1 40l17-6v12z"/><path d="M1 40l6-2v4z"/><path fill="#f3ab26" d="M18 34h73v12H18z"/><path fill="#be5225" d="M18 42h73v4H18z"/><path fill="#fadb81" d="M18 34h73v3H18z"/><path fill="#123d33" d="M86 34h10v12H86z"/><path stroke="#fff3cc" d="M89 34v12"/></g></svg><div><b data-t="pencil"></b><small>$3.00</small></div><button id="pencil" type="button"></button></div>
+<div class="sum080" aria-live="polite"><span data-t="total"></span><strong id="amount080"></strong><span id="expect080"></span></div></div></section><section class="term showcase"><div class="bar"><span class="termPath"><i></i>~/wave.js</span><span>Novyx · <span data-t="wave">Wave</span></span><button id="motion" aria-label="Pause animation">Ⅱ</button></div><canvas id="ribbon" aria-hidden="true"></canvas><div id="screen"><b id="prompt">› /edit wave.js</b>
+<div id="sliders"><label><span data-t="speed"></span><input type="range" id="speed" min="25" max="200" value="100"><output id="speedOut" for="speed"></output></label><label><span data-t="height"></span><input type="range" id="height" min="10" max="100" value="72"><output id="heightOut" for="height"></output></label><label><span data-t="folds"></span><input type="range" id="folds" min="1" max="8" value="3"><output id="foldsOut" for="folds"></output></label></div>
+<pre id="output" hidden></pre></div><div class="tabs">
+<button id="randomWave" data-t="shuffle"></button><button id="resetWave" data-t="reset"></button><button id="codeWave" aria-pressed="false" data-t="codeWave"></button></div></section>
+<section id="start" class="guide"><div><span class="label">02 / CLI</span><h2><span data-t="first">First session</span></h2><p>Windows · macOS · Linux</p><div class="links"><a href="https://nodejs.org/">Node.js 22.18+ ↗</a><a class="npm" href="https://www.npmjs.com/package/novyxai"><strong id="downloads">…</strong> <span data-t="downloads"></span> ↗<small hidden id="period"></small></a></div><a href="https://github.com/artemrecomendac-collab/novyxai/actions/runs/52137793575"><span data-t="test">Test results</span> ↗</a></div><div><div class="row"><h3><b>01</b><span data-t="folder">Open an empty folder</span></h3><p><span data-t="setup">Run npx novyxai with Node.js 22.18+. On Windows, try npx.cmd novyxai if PowerShell blocks scripts. For a global install, run the command below, then type novyxai.</span></p><div class="snippet flex"><code id="install">npm install -g novyxai</code><button data-copy="install"><span data-t="copy">Copy</span></button></div></div><div class="row"><h3><b>02</b><span data-t="model">Choose your model</span></h3><p><span data-t="models">Use /pick for an installed Ollama model or /connect for a cloud API key. Cloud providers receive selected context and may charge for usage.</span></p><div class="snippet">Ollama · Gemini · OpenRouter · Groq · OpenAI · Anthropic · DeepSeek</div></div><div class="row"><h3><b>03</b><span data-t="task">Try a three-file project</span></h3><p><span data-t="try">Paste this into Novyx. Check the proposed edits before accepting. Open the result with /preview index.html and stop the server with /stop.</span></p><div class="snippet flex"><code id="task"></code><button data-copy="task"><span data-t="copy">Copy</span></button></div></div></div></section>
+<section id="features" class="guide"><div><span class="label">03 / Novyx</span><h2><span data-t="release">Inside Novyx</span></h2></div><div><details open><summary data-t="syntaxTitle"></summary><p data-t="syntaxBody"></p><code>/repair 2</code></details><details><summary data-t="probeTitle"></summary><p data-t="probeBody"></p><code>novyxai --check-browser</code></details><details><summary data-t="ref"></summary><p data-t="refBody"></p><code>/design reference.webp | …</code></details><details ><summary data-t="checks"></summary><p data-t="checkBody"></p><code>/check index.html</code></details><details ><summary data-t="track"></summary><p data-t="trackBody"></p><code>/dashboard</code></details><details><summary><span data-t="ask">Understand a file</span></summary><p><span data-t="askBody">Read a file locally with /read. Use /ask to send it to your model with a question about a specific line or function.</span></p><code>/read app.js</code></details><details ><summary><span data-t="changes">Control each edit</span></summary><p><span data-t="changesBody">Use /edit for one file or /agent for several. Inspect the plan before writing. /undo reverts the last write in this session. Keep a Git backup for lasting history.</span></p><code>/checkpoints</code></details><details ><summary><span data-t="ctx">Manage context</span></summary><p><span data-t="ctxBody">Save a project note with /memory, trim context with /saver on and check reported token usage with /cost. Resume an unfinished agent task with /continue.</span></p><code>/saver on</code></details></div></section>
+<section id="pixel-editor" class="guide"><div><span class="label">04 / SVG</span><h2 data-t="record"></h2><p data-t="recordBody"></p>
+<div id="pixelFrame"><div id="pixels" tabindex="0" role="group" aria-describedby="pixelTip"></div>
+<aside><div id="mini"></div><code>12 × 12</code><button id="saveIcon">↓ SVG</button></aside></div>
+<div class="palette"><button style="--sw:#bbff78" aria-label="#bbff78" data-hue="#bbff78"></button><button style="--sw:#51ecdd" aria-label="#51ecdd" data-hue="#51ecdd"></button><button style="--sw:#ab96ff" aria-label="#ab96ff" data-hue="#ab96ff"></button><button style="--sw:#ff82b0" aria-label="#ff82b0" data-hue="#ff82b0"></button><button style="--sw:#ff9955" aria-label="#ff9955" data-hue="#ff9955"></button><input type="color" id="colorDemo" aria-label="HEX" value="#bbff78"><code id="hexDemo"></code></div><small id="pixelTip" data-t="pixelTip"></small></div>
+<div class="term"><div class="bar"><span>Novyx / icon.svg</span><span data-t="localDemo"></span></div>
+<div class="quick"><button data-demo="/undo">/undo</button><button data-demo="/clear">/clear</button><button data-demo="/reset">/reset</button><button data-demo="/help">/help</button></div>
+<pre id="log" tabindex="0" aria-live="polite"></pre>
+<form id="shellDemo" autocomplete="off"><b>❯</b><input id="lineDemo" aria-label="Novyx demo" maxlength="80" spellcheck="false" placeholder="/paint #ff9955"><button type="submit" id="enterDemo">↵</button></form></div></section>
+<section class="guide" id="support"><div><span class="label">05 / GitHub</span><h2><span data-t="share">Help improve Novyx</span></h2><p><span data-t="privacy">This opens a public GitHub issue draft. Remove secrets and personal details first. You choose whether to publish.</span></p><a id="supportMail" target="_blank" rel="noopener noreferrer" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=support%40novyxai.pulseone.top&amp;su=Novyx%20support"><span data-t="support">Email support</span> · Gmail ↗</a><br><code id="mailAddress">support@novyxai.pulseone.top</code><div class="mailtools"><button data-copy="mailAddress"><span data-t="copy">Copy</span></button><a href="mailto:support@novyxai.pulseone.top"><span data-t="mailApp">Mail app</span> ↗</a></div></div><form id="report"><label><span data-t="topic">Topic</span><select id="topic"><option value="start" data-t="start">Quick start</option><option value="model" data-t="model">Choose your model</option><option value="site" data-t="site">Website</option><option value="idea" data-t="idea">Suggestion</option><option>Agent</option></select></label><label><span data-t="message">What happened? What did you expect?</span><textarea id="details" rows="4" required maxlength="600"></textarea></label><label><span data-t="system">System and version (optional)</span><input id="os" maxlength="75" placeholder="Windows 11 · Node 22.18 · Novyx 0.9.0"></label><p role="alert" id="error"></p><button><span data-t="send">Review on GitHub ↗</span></button></form></section><details id="legal"><summary data-t="privacy"></summary><p data-t="dataNote"></p><a href="https://github.com/artemrecomendac-collab/novyxai/blob/main/cli/LICENSE">MIT License</a></details></main>
 <footer><div><span data-t="business">Partnerships</span> · <a target="_blank" rel="noopener noreferrer" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=business%40novyxai.pulseone.top&amp;su=Novyx%20business">business@novyxai.pulseone.top</a></div><nav><a href="https://github.com/artemrecomendac-collab/novyxai#readme">README ↗</a><a href="https://www.npmjs.com/package/novyxai">npm ↗</a><a href="#top"><span data-t="back">Back to top</span> ↑</a></nav></footer><script>
 const langs=["en","ru","uk","es","de","fr"],D={
  "lang": [
@@ -510,69 +734,169 @@ const langs=["en","ru","uk","es","de","fr"],D={
  ]
 };
 Object.assign(D,{"watch":["Try commands","Попробовать команды","Спробувати команди","Probar comandos","Befehle testen","Essayer les commandes"],"record":["Change the glow","Измени свечение","Зміни світіння","Cambia el brillo","Leuchtfarbe ändern","Changez la lueur"],"recordBody":["Pick a color or type /edit style.css #ff9955. Compare the CSS and undo your edit. This demo stays in your browser. The real CLI supports English and Russian.","Выбери цвет или введи /edit style.css #ff9955. Сравни CSS и отмени правку. Демо работает в браузере. В CLI доступны английский и русский.","Вибери колір або введи /edit style.css #ff9955. Порівняй CSS і скасуй зміну. Демо працює в браузері. У CLI доступні англійська й російська.","Elige un color o escribe /edit style.css #ff9955. Compara el CSS y deshaz el cambio. Demo local en el navegador. La CLI admite inglés y ruso.","Wähle eine Farbe oder tippe /edit style.css #ff9955. Vergleiche das CSS und mache die Änderung rückgängig. Diese Demo läuft im Browser. Die CLI unterstützt Englisch und Russisch.","Choisissez une couleur ou tapez /edit style.css #ff9955. Comparez le CSS et annulez la modification. Cette démo reste dans le navigateur. Le terminal propose l’anglais et le russe."],"localDemo":["Browser demo","Демо в браузере","Демо в браузері","Demo en el navegador","Browser-Demo","Démo locale"],"emptyUndo":["Nothing to undo","Нет правок для отмены","Немає змін для скасування","Nada que deshacer","Keine Änderungen","Aucune modification"],"hintDemo":["Try a command below","Выбери команду ниже","Вибери команду нижче","Prueba un comando","Befehl unten wählen","Essayez une commande"],"mailApp":["Mail app","Почтовое приложение","Поштовий застосунок","Aplicación de correo","Mail-App","Application de messagerie"],"sendDemo":["Run command","Выполнить команду","Виконати команду","Ejecutar comando","Befehl ausführen","Exécuter la commande"]});
+Object.assign(D,{"title":["AI coding agent","ИИ-агент","ШІ-агент","Agente de IA","KI-Agent","Agent IA"],"accent":["in your terminal.","в терминале.","у терміналі.","en tu terminal.","im Terminal.","dans le terminal."],"lead":["Describe a task, review the changes and run the code. Use a local model or connect your preferred cloud provider.","Опишите задачу, проверьте правки и запустите код. Работайте с локальной моделью или подключите облачную.","Опишіть завдання, перевірте зміни й запустіть код. Оберіть локальну або хмарну модель.","Describe la tarea, revisa los cambios y ejecuta el código con un modelo local o en la nube.","Beschreibe die Aufgabe, prüfe die Änderungen und starte den Code. Nutze lokale Modelle oder Cloud-Dienste.","Décrivez la tâche, vérifiez les modifications et lancez le code avec un modèle local ou distant."],"watch":["Try the demo","Открыть демо","Відкрити демо","Probar demo","Demo starten","Essayer la démo"],"demoNav":["Demo","Демо","Демо","Demo","Demo","Démo"],"oss":["Open source","Открытый код","Відкритий код","Código abierto","Open Source","Open source"]});
+Object.assign(D,{"drag":["Drag to turn and stretch","Потяните, чтобы повернуть и растянуть","Потягніть, щоб повернути й розтягнути","Arrastra para girar y estirar","Ziehen zum Drehen und Dehnen","Glissez pour tourner et étirer"],"wave":["Wave studio","Волна","Хвиля","Onda","Wellenstudio","Onde"],"speed":["Speed","Скорость","Швидкість","Velocidad","Tempo","Vitesse"],"height":["Height","Высота","Висота","Altura","Höhe","Hauteur"],"folds":["Folds","Изгибы","Вигини","Pliegues","Kurven","Plis"],"shuffle":["Shuffle","Случайно","Випадково","Al azar","Zufall","Au hasard"],"codeWave":["View code","Показать код","Показати код","Ver código","Code anzeigen","Voir le code"],"tune":["Controls","Настройки","Налаштування","Ajustes","Regler","Réglages"],"prompt":["Build an animated wave with speed, height and fold controls.","Создай анимированную волну с настройкой скорости, высоты и изгибов.","Створи анімовану хвилю з регулюванням швидкості, висоти й вигинів.","Crea una onda animada con controles de velocidad, altura y pliegues.","Erstelle eine animierte Welle mit Reglern für Tempo, Höhe und Kurven.","Crée une onde animée avec des réglages de vitesse, hauteur et plis."],"record":["Draw an icon","Нарисуйте иконку","Намалюйте іконку","Dibuja un icono","Icon zeichnen","Dessinez une icône"],"recordBody":["Pick a color and draw on the grid. Paint the same spot again to erase it. Download your icon as an SVG.","Выберите цвет и рисуйте по клеткам. Повторный штрих тем же цветом стирает пиксель. Скачайте свою иконку в SVG.","Виберіть колір і малюйте по клітинках. Повторний штрих тим самим кольором стирає піксель. Завантажте іконку у SVG.","Elige un color y pinta. Repite el color para borrar. Descarga tu icono en SVG.","Farbe wählen und zeichnen. Dieselbe Farbe löscht ein Pixel. Lade dein Icon als SVG herunter.","Choisissez une couleur et dessinez. Repassez avec la même couleur pour effacer. Téléchargez votre SVG."],"pixelTip":["Arrow keys + Space also work.","Можно рисовать стрелками и пробелом.","Можна малювати стрілками та пробілом.","También puedes usar flechas y espacio.","Auch mit Pfeiltasten und Leertaste.","Utilisez aussi les flèches et la barre d’espace."],"drawTip":["Draw on the grid or type a new color below.","Рисуйте по сетке или введите новый цвет ниже.","Малюйте на сітці або введіть новий колір нижче.","Dibuja o escribe otro color abajo.","Zeichne oder gib unten eine Farbe ein.","Dessinez ou saisissez une couleur ci-dessous."],"localDemo":["Demo commands only","Команды только для демо","Команди лише для демо","Solo para esta demo","Nur für diese Demo","Commandes de démo"],"undoStroke":["Undo last stroke","Отменить штрих","Скасувати штрих","Deshacer trazo","Strich zurücknehmen","Annuler le trait"],"undone":["Last edit undone","Правка отменена","Зміну скасовано","Cambio deshecho","Änderung zurückgenommen","Modification annulée"],"empty":["Nothing to undo","Нет правок для отмены","Немає змін","Nada que deshacer","Keine Änderungen","Aucune modification"],"cell":["Pixel","Пиксель","Піксель","Píxel","Pixel","Pixel"],"brush":["Brush color","Цвет кисти","Колір пензля","Color","Farbe","Couleur"],"clear":["Clear grid","Очистить сетку","Очистити сітку","Borrar","Leeren","Effacer"]});
 const $=id=>document.getElementById(id),tabs=[...document.querySelectorAll('.tabs button')],reduce=matchMedia('(prefers-reduced-motion: reduce)');
-let lang='en',step=0,paused=reduce.matches,elapsed=0,running=false,started=0,tickId;
-const t=k=>D[k][langs.indexOf(lang)];
-const examples={en:$('log').textContent,...{
-  "ru": "Novyx / 0.2.0\n/home/runner/work/novyxai/novyxai\nЗапусти Ollama или выбери /connect.\n/help — команды   /exit — выход   Ctrl+C — остановить ответ\n\nNovyx > /help\nNovyx 0.2.0 · novyxai\nУстановка: npm install -g novyxai\nЗапуск: novyxai или npx novyxai\nРежим без оформления: novyxai --plain\nTab — Chat / Plan / Code / Debug / Agent\nChat — диалог, Plan — план, Code — пример кода, Debug — разбор ошибки.\nAgent готовит правки нескольких файлов. Для записи нужно подтверждение.\n/agent задача               план, изменения и тесты\n/setup    /lang en | ru     меню и язык\n/continue                   продолжить черновик Agent\n/preview index.html         открыть статический сайт\n/stop                       остановить просмотр\n/install                    предложить установку зависимостей\n/saver on | off             экономия контекста и статистика\nСтрелки вверх/вниз — история ввода. / и Tab — дополнение команды.\n/launch calculator.py       проверить и запустить Python или Node.js\nВ Chat можно написать «Создай и запусти калькулятор на Python».\n/checkpoints                последние 10 групп правок в памяти\n/memory текст               заметка проекта (clear удаляет)\n/route ID                   модель для коротких задач Agent, off выключает\n/connect                    подключить облачный API и выбрать модель\n/disconnect                 удалить локальный ключ\n/pick                       выбрать локальную модель стрелками\n/models                     локальные модели и доступные провайдеры\n/model ollama qwen3.5:4b    сменить провайдера и модель, очистить чат\n/read файл                  прочитать файл локально\n/ask файл | вопрос          отправить текст файла выбранной модели\n/edit файл | задача         показать новую версию файла и запросить запись\n/undo                       отменить последнюю запись в этой сессии\n/run команда                выполнить свою команду после подтверждения\n/cost                       токены с начала запуска\n/history   /new             показать диалог или очистить его\n/save      /resume          сохранить или открыть локальную копию диалога\n/help                       показать команды\n/exit                       выйти\n\nNovyx >",
-  "uk": "Novyx / 0.2.0\n/home/runner/work/novyxai/novyxai\nЗапусти Ollama або вибери /connect.\n/help · команди   /exit · вихід   Ctrl+C · зупинити\n\nNovyx > /help\nNovyx 0.2.0 · novyxai\nВстановлення · npm install -g novyxai\nЗапуск · novyxai або npx novyxai\nПростий текст · novyxai --plain\nTab — Chat / Plan / Code / Debug / Agent\nChat — діалог, Plan — план, Code — приклади, Debug — аналіз помилок.\nAgent змінює до 20 файлів і запитує дозвіл на запис.\n/agent завдання             спланувати зміни й перевірити код\n/setup                      відкрити меню\n/lang en | ru               вибрати англійську або російську\n/continue                   продовжити завдання Agent\n/preview index.html         відкрити сайт у браузері\n/stop                       зупинити перегляд\n/install                    переглянути пропозицію встановити залежності\n/saver on | off             економія контексту та статистика\n↑ ↓ — історія. / і Tab — доповнення команд.\n/launch calculator.py       перевірити й запустити Python або Node.js\nУ Chat спробуй «Створи й запусти калькулятор на Python».\n/checkpoints                останні 10 груп змін\n/memory текст               нотатка проєкту (clear видаляє)\n/route ID                   модель для коротких завдань (off вимикає)\n/connect                    підключити API та вибрати модель\n/disconnect                 видалити збережений ключ\n/pick                       вибрати локальну модель\n/models                     переглянути моделі й провайдерів\n/model ollama qwen3.5:4b    змінити модель і провайдера та очистити чат\n/read файл                  прочитати локальний файл\n/ask файл | запитання       надіслати файл і запитання моделі\n/edit файл | завдання       переглянути зміни перед записом\n/undo                       скасувати останній запис у сеансі\n/run команда                виконати після підтвердження\n/cost                       використання токенів за сеанс\n/history                    показати діалог\n/new                        очистити діалог\n/save                       зберегти діалог локально\n/resume                     відкрити збережений діалог\n/help                       показати команди\n/exit                       вийти\n\nNovyx >",
-  "es": "Novyx / 0.2.0\n/home/runner/work/novyxai/novyxai\nInicia Ollama o usa /connect.\n/help · comandos   /exit · salir   Ctrl+C · cancelar\n\nNovyx > /help\nNovyx 0.2.0 · novyxai\nInstalación · npm install -g novyxai\nInicio · novyxai o npx novyxai\nTexto simple · novyxai --plain\nTab — Chat / Plan / Code / Debug / Agent\nChat responde, Plan organiza pasos, Code muestra ejemplos y Debug explica errores.\nAgent edita hasta 20 archivos y pide permiso antes de guardar.\n/agent tarea                planificar cambios y ejecutar pruebas\n/setup                      abrir el menú inicial\n/lang en | ru               elegir inglés o ruso\n/continue                   reanudar la tarea de Agent\n/preview index.html         ver el sitio en el navegador\n/stop                       detener la vista previa\n/install                    revisar la instalación de dependencias\n/saver on | off             ahorro de contexto y estadísticas\n↑ ↓ para el historial. / y Tab para completar comandos.\n/launch calculator.py       comprobar y ejecutar Python o Node.js\nPrueba en Chat «Crea y ejecuta una calculadora en Python».\n/checkpoints                ver los últimos 10 grupos de cambios\n/memory texto               nota del proyecto (clear para borrar)\n/route ID                   modelo para tareas breves (off para desactivar)\n/connect                    conectar una API y elegir modelo\n/disconnect                 eliminar la clave guardada\n/pick                       elegir modelo local\n/models                     ver modelos y proveedores\n/model ollama qwen3.5:4b    cambiar de proveedor y modelo y vaciar el chat\n/read archivo               leer un archivo local\n/ask archivo | pregunta     enviar archivo y pregunta al modelo\n/edit archivo | tarea       ver cambios antes de guardar\n/undo                       deshacer el último cambio de la sesión\n/run comando                ejecutar tras confirmar\n/cost                       ver tokens usados en la sesión\n/history                    ver la conversación\n/new                        vaciar el chat\n/save                       guardar el chat localmente\n/resume                     abrir un chat guardado\n/help                       ver los comandos\n/exit                       salir\n\nNovyx >",
-  "de": "Novyx / 0.2.0\n/home/runner/work/novyxai/novyxai\nStarte Ollama oder nutze /connect.\n/help · Befehle   /exit · Beenden   Ctrl+C · Abbrechen\n\nNovyx > /help\nNovyx 0.2.0 · novyxai\nInstallation · npm install -g novyxai\nStart · novyxai oder npx novyxai\nNur Text · novyxai --plain\nTab — Chat / Plan / Code / Debug / Agent\nChat beantwortet Fragen, Plan plant Schritte, Code zeigt Beispiele und Debug erklärt Fehler.\nAgent bearbeitet bis zu 20 Dateien und fragt vor dem Speichern nach.\n/agent Aufgabe              Änderungen planen und prüfen\n/setup                      Startmenü öffnen\n/lang en | ru               Englisch oder Russisch wählen\n/continue                   Agent-Aufgabe fortsetzen\n/preview index.html         Website im Browser ansehen\n/stop                       Vorschau beenden\n/install                    Installation der Abhängigkeiten prüfen\n/saver on | off             Kontext sparen und Statistik anzeigen\n↑ ↓ für den Verlauf. / und Tab ergänzen Befehle.\n/launch calculator.py       Python oder Node.js prüfen und starten\nProbiere in Chat „Erstelle und starte einen Python-Rechner“.\n/checkpoints                letzte 10 Änderungsgruppen anzeigen\n/memory Text                Projektnotiz (clear zum Löschen)\n/route ID                   Modell für kurze Aufgaben (off zum Abschalten)\n/connect                    API verbinden und Modell wählen\n/disconnect                 gespeicherten Schlüssel löschen\n/pick                       lokales Modell wählen\n/models                     Modelle und Anbieter anzeigen\n/model ollama qwen3.5:4b    Anbieter und Modell wechseln und Chat leeren\n/read Datei                 lokale Datei lesen\n/ask Datei | Frage          Datei und Frage an das Modell senden\n/edit Datei | Aufgabe       Änderungen vor dem Speichern ansehen\n/undo                       letzten Schreibvorgang der Sitzung rückgängig machen\n/run Befehl                 nach Bestätigung ausführen\n/cost                       Tokenverbrauch der Sitzung anzeigen\n/history                    Chat anzeigen\n/new                        Chat leeren\n/save                       Chat lokal speichern\n/resume                     gespeicherten Chat öffnen\n/help                       Befehle anzeigen\n/exit                       beenden\n\nNovyx >",
-  "fr": "Novyx / 0.2.0\n/home/runner/work/novyxai/novyxai\nLancez Ollama ou utilisez /connect.\n/help · commandes   /exit · quitter   Ctrl+C · annuler\n\nNovyx > /help\nNovyx 0.2.0 · novyxai\nInstallation · npm install -g novyxai\nLancement · novyxai ou npx novyxai\nTexte brut · novyxai --plain\nTab — Chat / Plan / Code / Debug / Agent\nChat répond aux questions, Plan détaille les étapes, Code donne des exemples et Debug explique les erreurs.\nAgent modifie jusqu’à 20 fichiers et demande votre accord avant d’enregistrer.\n/agent tâche                planifier et vérifier les modifications\n/setup                      ouvrir le menu de démarrage\n/lang en | ru               choisir l’anglais ou le russe\n/continue                   reprendre la tâche de l’agent\n/preview index.html         ouvrir le site dans le navigateur\n/stop                       arrêter l’aperçu\n/install                    vérifier les dépendances à installer\n/saver on | off             économiser le contexte et voir les statistiques\n↑ ↓ pour l’historique. / et Tab pour compléter une commande.\n/launch calculator.py       vérifier et lancer Python ou Node.js\nEssayez dans Chat « Crée et lance une calculatrice en Python ».\n/checkpoints                voir les 10 derniers groupes de modifications\n/memory texte               note du projet (clear pour effacer)\n/route ID                   modèle pour tâches courtes (off pour désactiver)\n/connect                    connecter une API et choisir un modèle\n/disconnect                 supprimer la clé enregistrée\n/pick                       choisir un modèle local\n/models                     voir les modèles et fournisseurs\n/model ollama qwen3.5:4b    changer de fournisseur et de modèle et vider le chat\n/read fichier               lire un fichier local\n/ask fichier | question     envoyer le fichier et la question au modèle\n/edit fichier | tâche       voir les modifications avant d’enregistrer\n/undo                       annuler la dernière écriture de la session\n/run commande               exécuter après confirmation\n/cost                       voir les jetons utilisés pendant la session\n/history                    afficher la conversation\n/new                        vider la conversation\n/save                       enregistrer la conversation localement\n/resume                     ouvrir une conversation enregistrée\n/help                       afficher les commandes\n/exit                       quitter\n\nNovyx >"
-}};
-let logText=examples.en;
-function timerTick(){const s=Math.floor((elapsed+(running?performance.now()-started:0))/1000);$('clock').textContent=[Math.floor(s/60),s%60].map(n=>String(n).padStart(2,'0')).join(':')}
-function stopTimer(){if(running)elapsed+=performance.now()-started;running=false;clearInterval(tickId);$('run').textContent=t('run');timerTick()}
-$('run').onclick=()=>{if(running)return stopTimer();started=performance.now();running=true;tickId=setInterval(timerTick,200);$('run').textContent=t('hold')};$('reset').onclick=()=>{stopTimer();elapsed=0;timerTick()};
-function choose(i){step=i;tabs.forEach((b,n)=>b.setAttribute('aria-pressed',String(i===n)));$('prompt').textContent=['› /agent '+t('prompt'),'› '+t('review')+' · app.js','› /preview index.html'][i];$('output').textContent=[['+ index.html   '+t('controls'),'+ style.css    '+t('layout'),'+ app.js       '+t('logic')].join('\n'),'+ function reset() {\n+   clearInterval(timer);\n+   seconds = 0;\n+   render();\n+ }',''][i];$('timer').hidden=i!==2;if(i!==2)stopTimer();if(!reduce.matches&&!paused)$('screen').animate([{transform:'translateY(6px)',opacity:.4},{transform:'none',opacity:1}],{duration:230});draw()}
-tabs.forEach((b,i)=>b.onclick=()=>choose(i));
+let lang='en',paused=reduce.matches,speed=1,amp=1,folds=3
+const t=k=>D[k][langs.indexOf(lang)]
+function waveSettings(){
+ speed=+$('speed').value/100
+ amp=+$('height').value/100
+ folds=+$('folds').value
+ $('speedOut').value=speed.toFixed(2)+'×'
+ $('heightOut').value=$('height').value+'%'
+ $('foldsOut').value=folds
+ $('output').textContent='// wave.js\nconst speed = '+speed+';\nconst amp = '+amp.toFixed(3)+';\nconst folds = '+folds+';\nphase += dt * 0.00065 * speed;'
+ $('codeWave').textContent=t($('output').hidden?'codeWave':'tune')
+ draw()
+}
+for(const name of ['speed','height','folds'])$(name).oninput=waveSettings
+function setWave(a,b,d){
+ $('speed').value=a;$('height').value=b;$('folds').value=d
+ waveSettings()
+}
+$('randomWave').onclick=()=>setWave(Math.round(30+Math.random()*165),Math.round(32+Math.random()*65),1+Math.floor(Math.random()*8))
+$('resetWave').onclick=()=>{phase=0;mx=xTarget=.5;setWave(100,72,3)}
+$('codeWave').onclick=()=>{
+ $('output').hidden=!$('output').hidden
+ $('sliders').hidden=!$('output').hidden
+ $('codeWave').setAttribute('aria-pressed',String(!$('output').hidden))
+ waveSettings()
+}
+
 const data={},sources=[['downloads','https://api.npmjs.org/downloads/point/last-week/novyxai','downloads','period'],['stars','https://api.github.com/repos/artemrecomendac-collab/novyxai','stargazers_count','timestamp']];
-function counts(){for(const [id,,,sub] of sources){const x=data[id];if(!x)continue;$(id).textContent=x.error?'—':x.n.toLocaleString(lang);$(sub).textContent=x.error?t('missing'):x.range||new Date(x.time).toLocaleDateString(lang)}}
+function counts(){for(const [id,,,sub] of sources){const x=data[id];if(!x)continue;$(id).textContent=x.error?'—':x.n.toLocaleString(lang);$(sub).parentElement.title=$(sub).textContent=x.error?t('missing'):x.range||new Date(x.time).toLocaleDateString(lang)}}
 async function metric([id,url,key]){const cache='novyx-stat-'+id;try{const v=JSON.parse(localStorage.getItem(cache));if(v&&Number.isSafeInteger(v.n)&&v.n>=0&&Date.now()-v.time<900000){data[id]=v;counts();return}}catch{}const ctl=new AbortController(),timeout=setTimeout(()=>ctl.abort(),9000);try{const res=await fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',signal:ctl.signal});if(!res.ok)throw Error();const v=await res.json();if(!Number.isSafeInteger(v[key])||v[key]<0)throw Error();data[id]={n:v[key],time:Date.now(),range:v.start&&v.end?v.start+' — '+v.end:''};try{localStorage.setItem(cache,JSON.stringify(data[id]))}catch{}}catch{data[id]={error:true}}finally{clearTimeout(timeout);counts()}}
 const canvas=$('ribbon'),c=canvas.getContext('2d');let w,h,frame,visible=true,last=0,phase=0,mx=.5,xTarget=.5;
 function draw(){if(!c||!w)return;c.clearRect(0,0,w,h);c.fillStyle='#baffdb21';for(let x=8;x<w;x+=15)for(let y=7;y<h;y+=15)c.fillRect(x,y,1,1);const gradient=c.createLinearGradient(0,0,w,0);gradient.addColorStop(0,'#4fe2ce18');gradient.addColorStop(.26,'#58e1cd');gradient.addColorStop(.72,'#ceff78');gradient.addColorStop(1,'#cfff8020');c.strokeStyle=gradient;c.lineWidth=1;
-const point=(u,k)=>h*(.5+Math.sin(Math.PI*u)**.9*(.26*Math.sin(u*(7.8+step*1.6)+k*.058+phase+mx*1.5)+.13*Math.cos(u*14-phase*.68+k*.042+step))+(k-20)*.005);
+const point=(u,k)=>h*(.5+Math.sin(Math.PI*u)**.9*(.26*Math.sin(u*(3+folds*1.6)+k*.058+phase+mx*1.5)+.13*Math.cos(u*14-phase*.68+k*.042+folds))*amp+(k-20)*.005);
 for(let k=0;k<41;k++){c.beginPath();for(let j=0;j<=120;j++)c.lineTo(w*j/120,point(j/120,k));c.globalAlpha=.37+.48*Math.sin(k*.12+phase)**2;c.stroke()}c.globalAlpha=1;c.fillStyle='#e2ffc8';for(let i=0;i<6;i++){let u=(.15+phase*.073+i/6)%1;c.fillRect(w*u-2,point(u,4+i*6)-2,4,4)}}
 function size(){if(!c)return;w=canvas.clientWidth;h=canvas.clientHeight;const d=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);c.setTransform(d,0,0,d,0,0);draw()}
-function animate(now){if(now-last>32){phase+=Math.min(50,now-last)*.00065;last=now;mx+=(xTarget-mx)*.1;draw()}frame=requestAnimationFrame(animate)}
+function animate(now){if(now-last>32){phase+=Math.min(50,now-last)*.00065*speed;last=now;mx+=(xTarget-mx)*.1;draw()}frame=requestAnimationFrame(animate)}
 function sync(){cancelAnimationFrame(frame);$('motion').textContent=paused?'▶':'Ⅱ';$('motion').title=t(paused?'play':'pause');$('motion').setAttribute('aria-label',$('motion').title);if(c&&visible&&!paused&&!document.hidden)frame=requestAnimationFrame(animate)}
 $('motion').onclick=()=>{paused=!paused;sync()};reduce.addEventListener('change',()=>{paused=reduce.matches;sync()});window.addEventListener('resize',size);document.addEventListener('visibilitychange',sync);canvas.onpointermove=e=>xTarget=e.offsetX/w;canvas.onpointerleave=()=>xTarget=.5;
 if('IntersectionObserver' in window){new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()}).observe(canvas);const appear=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){e.target.classList.add('entered');appear.unobserve(e.target)}});document.querySelectorAll('.guide').forEach(el=>appear.observe(el))}
-const editsDemo=['#bbff78'];
-let lastDemo='/read style.css';
-function showDemo(){
- const hue=editsDemo.at(-1),prev=editsDemo.at(-2),p=$('log');
- $('orbDemo').style.setProperty('--glow',hue);
- $('hexDemo').textContent=hue;$('colorDemo').value=hue;
- document.querySelectorAll('[data-hue]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.hue===hue)));
- document.querySelectorAll('[data-demo]').forEach(b=>b.setAttribute('aria-pressed',String(lastDemo===b.dataset.demo)));
- const css=':root {\n  --glow: '+hue+';\n}\n.orbit { color: var(--glow); }';
- const out={'/help':logText,'/read style.css':css,'/edit style.css':'- --glow: '+prev+';\n+ --glow: '+hue+';','/undo':css,empty:t('emptyUndo'),unknown:t('hintDemo')+'\n/edit style.css #ff9955'};
- p.textContent=lastDemo==='/help'?logText:'› '+(lastDemo==='empty'?'/undo':lastDemo==='unknown'?'/help':lastDemo)+'\n\n'+out[lastDemo];p.scrollTop=0;
- if(!paused&&!reduce.matches)$('orbDemo').animate([{opacity:.72},{opacity:1}],{duration:240});
+const pixels=$('pixels'),seed=[
+ '............','.###....###.','.####...###.','.#####..###.',
+ '.##.###.###.','.###.######.','.##.##..###.','.####...###.',
+ '.###..#####.','.###...####.','.###....###.','............'
+].join('')
+const initPixels=()=>Array.from(seed,c=>c==='#'?'#bbff78':'')
+let tiles=initPixels(),ink='#51ecdd',cursor=0,stroke=null,trail=[],reportLine=''
+const cells=tiles.map(()=>pixels.appendChild(document.createElement('i')))
+const tiny=tiles.map(()=>$('mini').appendChild(document.createElement('i')))
+const log=$('log')
+function previewIcon(){
+ cells.forEach((cell,i)=>{
+  cell.style.backgroundColor=tiny[i].style.backgroundColor=tiles[i]||'transparent'
+  cell.classList.toggle('cursor',cursor===i)
+ })
+ $('hexDemo').textContent=ink
+ $('colorDemo').value=ink
+ document.querySelectorAll('[data-hue]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.hue===ink)))
+ log.textContent=reportLine||'› /paint '+ink+'\n'+t('drawTip')+'\n\n› /undo   '+t('undoStroke')+'\n› /save   icon.svg'
+ log.scrollTop=0
 }
-function tryDemo(raw){
- let cmd=raw.trim().toLowerCase().replace(/\s+/g,' ');
- const m=cmd.match(/^\/edit(?: style\.css)?(?: (#[a-f0-9]{6}))?$/);
- if(m){let hue=m[1]||(editsDemo.at(-1)==='#ab96ff'?'#51ecdd':'#ab96ff');
- if(hue!==editsDemo.at(-1)){editsDemo.push(hue);if(editsDemo.length>50)editsDemo.shift();lastDemo='/edit style.css'}else lastDemo='/read style.css';
- }else if(cmd==='/undo'){if(editsDemo.length>1){editsDemo.pop();lastDemo='/undo'}else lastDemo='empty'}
- else if(cmd==='/read'||cmd==='/read style.css')lastDemo='/read style.css';
- else lastDemo=cmd==='/help'?cmd:'unknown';
- showDemo();
+function remember(){trail.push(tiles.slice());if(trail.length>60)trail.shift()}
+function pick(hex){ink=hex;reportLine='';previewIcon()}
+function cellAt(e){
+ const r=pixels.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)*12/r.width),y=Math.floor((e.clientY-r.top)*12/r.height)
+ return x<0||y<0||x>11||y>11?-1:y*12+x
 }
-document.querySelectorAll('[data-demo]').forEach(b=>b.onclick=()=>tryDemo(b.dataset.demo));
-document.querySelectorAll('[data-hue]').forEach(b=>b.onclick=()=>tryDemo('/edit style.css '+b.dataset.hue));
-$('colorDemo').onchange=e=>tryDemo('/edit style.css '+e.target.value);
-$('shellDemo').onsubmit=e=>{e.preventDefault();tryDemo($('lineDemo').value);$('lineDemo').value=''};
-function localize(v){lang=langs.includes(v)?v:'en';document.documentElement.lang=lang;
+function startStroke(i,id){
+ remember()
+ stroke={id,last:i,paint:tiles[i]===ink?'':ink}
+ moveStroke(i)
+}
+function moveStroke(i){
+ if(i<0)return
+ const a=stroke.last%12,b=Math.floor(stroke.last/12),dx=i%12-a,dy=Math.floor(i/12)-b
+ const n=Math.max(1,Math.abs(dx),Math.abs(dy))
+ for(let j=0;j<=n;j++)tiles[Math.round(b+dy*j/n)*12+Math.round(a+dx*j/n)]=stroke.paint
+ cursor=stroke.last=i
+ reportLine='› /edit icon.svg\n\n'+t('cell')+'  '+(i%12+1)+', '+(Math.floor(i/12)+1)+'\n'+(stroke.paint?'fill   '+stroke.paint:'fill   none')+'\n\n/undo   ·   /save'
+ previewIcon()
+}
+pixels.onpointerdown=e=>{
+ const i=cellAt(e)
+ if(stroke||i<0||e.button!==0)return
+ pixels.setPointerCapture(e.pointerId);startStroke(i,e.pointerId)
+}
+pixels.onpointermove=e=>{if(stroke?.id===e.pointerId)moveStroke(cellAt(e))}
+pixels.onlostpointercapture=pixels.onpointerup=pixels.onpointercancel=e=>{if(stroke?.id===e.pointerId)stroke=null}
+pixels.onkeydown=e=>{
+ const dir={ArrowLeft:-1,ArrowRight:1,ArrowUp:-12,ArrowDown:12}
+ if(e.key in dir){cursor=Math.max(0,Math.min(143,cursor+dir[e.key]));previewIcon()}
+ else if(e.key===' '||e.key==='Enter'){startStroke(cursor,-1);stroke=null}
+ else if(e.ctrlKey&&e.key==='z')command('/undo')
+ else return
+ e.preventDefault()
+}
+function exportIcon(){
+ const rects=tiles.map((v,i)=>v?'<rect x="'+i%12+'" y="'+Math.floor(i/12)+'" width="1" height="1" fill="'+v+'"/>':'').join('')
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="384" height="384" shape-rendering="crispEdges">'+rects+'</svg>'
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));a.download='icon.svg'
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+function command(raw){
+ const cmd=raw.trim().toLowerCase(),match=cmd.match(/^\/paint\s+(#[a-f0-9]{6})$/)
+ if(match)return pick(match[1])
+ reportLine='› '+cmd+'\n\n'
+ if(cmd==='/undo'){
+  if(trail.length){tiles=trail.pop();reportLine+=t('undone')}
+  else reportLine+=t('empty')
+ }else if(cmd==='/clear'||cmd==='/reset'){
+  remember();tiles=cmd==='/clear'?Array(144).fill(''):initPixels()
+  reportLine+='icon.svg  ·  12 × 12\n/undo'
+ }else if(cmd==='/save'){exportIcon();reportLine+='↓ icon.svg'}
+ else reportLine='› /help\n/paint #ff9955  '+t('brush')+'\n/undo   '+t('undoStroke')+'\n/clear  '+t('clear')+'\n/reset  '+t('reset')+'\n/save   ↓ icon.svg'
+ previewIcon()
+}
+$('saveIcon').onclick=()=>command('/save')
+document.querySelectorAll('[data-demo]').forEach(b=>b.onclick=()=>command(b.dataset.demo))
+document.querySelectorAll('[data-hue]').forEach(b=>b.onclick=()=>pick(b.dataset.hue))
+$('colorDemo').oninput=e=>pick(e.target.value)
+$('shellDemo').onsubmit=e=>{e.preventDefault();command($('lineDemo').value);$('lineDemo').value=''}
 
-logText=examples[lang];
-$('log').lang=lang;
-$('enterDemo').setAttribute('aria-label',t('sendDemo'));showDemo();
-$('log').scrollTop=0;
-$('language').value=lang;$('language').setAttribute('aria-label',t('lang'));document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));document.title='Novyx — '+t('lead').split('. ')[0];document.querySelector('meta[name=description]').content=t('lead');$('task').textContent='/agent '+t('prompt')+' (index.html, style.css, app.js)';$('run').textContent=t(running?'hold':'run');$('error').textContent='';choose(step);sync();counts()}
-$('language').onchange=e=>{localize(e.target.value);try{localStorage.setItem('novyx-lang',lang)}catch{}};let saved;try{saved=localStorage.getItem('novyx-lang')}catch{}size();localize(saved||'en');sources.forEach(metric);
+Object.assign(D,{"prompt":["Build a cart with a $7 notebook and a $3 pencil. Update the total when I remove an item.","Создай корзину с блокнотом за $7 и карандашом за $3. Пересчитывай сумму при удалении товара.","Створи кошик із записником за $7 та олівцем за $3. Оновлюй суму після видалення товару.","Crea un carrito con un cuaderno de $7 y un lápiz de $3. Actualiza el total al quitar productos.","Erstelle einen Warenkorb mit einem Notizbuch für $7 und einem Stift für $3. Aktualisiere die Summe beim Entfernen.","Crée un panier avec un carnet à 7 $ et un crayon à 3 $. Recalcule le total après chaque retrait."],"lead":["Start with a screenshot or a few words. Novyx plans the changes, edits your files and checks the result in a browser.","Начните со скриншота или пары фраз. Novyx составит план, предложит правки в файлах и проверит сайт в браузере.","Почніть зі скриншота або кількох слів. Novyx складе план, запропонує зміни у файлах і перевірить сайт у браузері.","Empieza con una captura o unas palabras. Novyx planifica los cambios, edita archivos y prueba el sitio en el navegador.","Ein Screenshot oder ein paar Worte genügen. Novyx plant Änderungen, bearbeitet Dateien und prüft die Website im Browser.","Une capture ou quelques mots suffisent. Novyx planifie les modifications, édite les fichiers et teste le site dans un navigateur."],"lab":["Fix the cart.","Почините корзину.","Полагодьте кошик.","Arregla el carrito.","Repariere den Warenkorb.","Réparez le panier."],"explain":["Remove the pencil. The total still includes it. Apply the patch and try again.","Уберите карандаш. Его цена останется в сумме. Примените правку и попробуйте ещё раз.","Приберіть олівець. Його ціна залишиться в сумі. Застосуйте правку та спробуйте знову.","Quita el lápiz. El total aún lo incluye. Aplica el cambio y vuelve a probar.","Entferne den Stift. Der Preis bleibt gleich. Wende die Änderung an und teste erneut.","Retirez le crayon. Le total reste inchangé. Appliquez la correction et réessayez."],"local":["Interactive example in this tab. No AI requests.","Пример работает в этой вкладке без запросов к ИИ.","Приклад працює в цій вкладці без запитів до ШІ.","Ejemplo local sin llamadas a la IA.","Lokales Beispiel ohne KI-Anfragen.","Exemple local sans appel à une IA."],"patch":["Apply patch","Применить правку","Застосувати зміни","Aplicar cambio","Änderung anwenden","Appliquer la correction"],"fixed":["Patch applied","Правка применена","Зміни застосовано","Cambio aplicado","Änderung übernommen","Correction appliquée"],"total":["Total","Итого","Разом","Total","Summe","Total"],"expected":["Expected","Должно быть","Очікується","Esperado","Erwartet","Attendu"],"pencil":["Cedar pencil","Карандаш из кедра","Кедровий олівець","Lápiz de cedro","Zedernholzstift","Crayon en cèdre"],"book":["Field notebook","Полевой блокнот","Польовий записник","Cuaderno de campo","Notizbuch","Carnet de terrain"],"removeItem":["Remove","Убрать","Прибрати","Quitar","Entfernen","Retirer"],"addItem":["Add","Добавить","Додати","Añadir","Hinzufügen","Ajouter"],"shop":["Your cart","Ваша корзина","Ваш кошик","Tu carrito","Warenkorb","Votre panier"],"release":["Inside 0.9.0","Что в версии 0.9.0","Що у версії 0.9.0","En la versión 0.9.0","In Version 0.9.0","Dans la version 0.9.0"],"ref":["Work from an image","Работа по скриншоту","Робота зі знімком екрана","Trabaja con imágenes","Mit Bildern arbeiten","Partir d’une image"],"syntaxTitle":["Catch errors before saving","Проверка до записи","Перевірка до запису","Detecta errores antes de guardar","Fehler vor dem Speichern erkennen","Vérifier avant d’enregistrer"],"syntaxBody":["Agent and /edit check JavaScript, JSON and inline scripts in HTML. Set a repair limit to let Novyx fix a broken draft and repeat the checks.","Agent и /edit проверяют JavaScript, JSON и встроенные скрипты HTML. Задайте лимит попыток, чтобы Novyx исправил черновик и повторил проверку.","Agent і /edit перевіряють JavaScript, JSON і вбудовані скрипти HTML. Вкажіть ліміт спроб, щоб Novyx виправив чернетку й повторив перевірку.","Agent y /edit revisan JavaScript, JSON y scripts en HTML. Limita los intentos para que Novyx corrija el borrador y repita las pruebas.","Agent und /edit prüfen JavaScript, JSON und Skripte im HTML. Lege fest, wie oft Novyx den Entwurf korrigieren und erneut prüfen darf.","Agent et /edit vérifient JavaScript, JSON et les scripts intégrés au HTML. Limitez les tentatives de correction et de vérification."],"probeTitle":["Test your browser","Проверка браузера","Перевірка браузера","Prueba tu navegador","Browser testen","Tester le navigateur"],"probeBody":["Run this in your terminal. Novyx clicks a local test button without calling a model. Site checks also inspect the layout after interactions at 390 and 1280 px.","Запустите команду в терминале. Novyx нажмёт тестовую кнопку без обращения к ИИ. При проверке сайта агент также проверяет вёрстку после действий на ширине 390 и 1280 пикселей.","Виконайте команду в терміналі. Novyx натисне тестову кнопку без запиту до ШІ. На сайті агент також перевіряє верстку після дій за ширини 390 і 1280 пікселів.","Desde la terminal, prueba un clic local sin usar IA. Novyx también revisa el diseño tras las interacciones a 390 y 1280 px.","Teste im Terminal einen lokalen Klick ohne KI-Anfrage. Novyx prüft das Layout auch nach Interaktionen bei 390 und 1280 px.","Dans le terminal, testez un clic local sans requête IA. Novyx vérifie aussi la mise en page après interaction à 390 et 1280 px."],"refBody":["Ask about an image with /image or use /design to give the planner a reference. Use a vision model and a PNG, JPEG or WebP up to 2 MiB.","Задайте вопрос о картинке через /image или передайте образец планировщику через /design. Нужна модель с поддержкой изображений. PNG, JPEG или WebP до 2 МиБ.","Запитайте про зображення через /image або надайте зразок через /design. Потрібна модель з підтримкою зображень. PNG, JPEG або WebP до 2 МіБ.","Usa /image para preguntar o /design para dar una referencia. Modelo con visión y PNG, JPEG o WebP de hasta 2 MiB.","Mit /image fragst du nach einem Bild, mit /design gibst du eine Vorlage vor. Bildfähiges Modell, PNG, JPEG oder WebP bis 2 MiB.","Posez une question avec /image ou donnez une référence avec /design. Modèle avec vision et PNG, JPEG ou WebP de 2 Mio maximum."],"checks":["Test at two widths","Проверка на двух ширинах","Перевірка на двох ширинах","Prueba dos anchos","Zwei Breiten testen","Tester deux largeurs"],"checkBody":["Replay matching scenarios at 390 and 1280 px. Without scenarios, Novyx only checks layout and runtime errors. Set /repair 2 for up to two repair attempts.","Повторите сценарии при ширине 390 и 1280 пикселей. Без сценариев проверяются только вёрстка и ошибки выполнения. /repair 2 даёт до двух попыток исправления.","Повторіть сценарії на 390 і 1280 пікселях. Без сценаріїв перевіряються лише верстка й помилки виконання. /repair 2 дає до двох спроб виправлення.","Repite escenarios a 390 y 1280 px. Sin escenarios solo se revisan el diseño y los errores de ejecución. /repair 2 permite hasta dos intentos.","Szenarien bei 390 und 1280 px wiederholen. Ohne Szenarien prüft Novyx nur Layout und Laufzeitfehler. /repair 2 erlaubt bis zu zwei Versuche.","Rejouez les scénarios à 390 et 1280 px. Sans scénario, seuls la mise en page et les erreurs d’exécution sont vérifiées. /repair 2 permet deux tentatives."],"track":["Follow the agents","Ход работы агентов","Робота агентів","Sigue a los agentes","Agenten im Blick","Suivre les agents"],"trackBody":["Preview drafts with /live on, without scripts or external assets. Inspect roles and timing with /dashboard. /budget 8 caps each command at eight model requests, retries included.","Смотрите черновик через /live on без скриптов и внешних ресурсов. /dashboard показывает роли и время работы. /budget 8 ограничит команду восемью запросами к модели, включая повторы.","Дивіться чернетку через /live on без скриптів і зовнішніх ресурсів. /dashboard показує ролі й час. /budget 8 обмежує команду вісьмома запитами разом із повторами.","/live on muestra borradores sin scripts ni recursos externos. /dashboard indica roles y tiempos. /budget 8 limita cada comando a ocho solicitudes, incluidos los reintentos.","/live on zeigt Entwürfe ohne Skripte und externe Inhalte. /dashboard zeigt Rollen und Dauer. /budget 8 begrenzt jeden Befehl auf acht Anfragen inklusive Wiederholungen.","/live on affiche le brouillon sans scripts ni ressources externes. /dashboard indique les rôles et durées. /budget 8 limite chaque commande à huit requêtes, essais compris."],"privacy":["Data & license","Данные и лицензия","Дані й ліцензія","Datos y licencia","Daten und Lizenz","Données et licence"],"dataNote":["This page stores language and cached counts locally and requests public statistics from npm and GitHub. Feedback opens a draft. GitHub issues are public. Cloud models receive the context you share and may charge for use.","Страница сохраняет язык и статистику в браузере, запрашивает счётчики у npm и GitHub. Отзыв открывается как черновик. Обращения на GitHub публичны. Облачные модели получают выбранный контекст и могут взимать плату.","Сторінка зберігає мову й статистику в браузері та запитує дані npm і GitHub. Відгук відкривається як чернетка. Звернення на GitHub публічні. Хмарні моделі отримують обраний контекст і можуть стягувати плату.","La página guarda idioma y cifras localmente y consulta npm y GitHub. Los comentarios se abren como borrador. Los issues son públicos. Los modelos en la nube reciben el contexto elegido y pueden cobrar.","Sprache und Zahlen werden lokal gespeichert. Statistiken kommen von npm und GitHub. Feedback öffnet einen Entwurf. GitHub-Issues sind öffentlich. Cloud-Modelle erhalten ausgewählte Inhalte und können Kosten verursachen.","La page conserve la langue et les chiffres en local et interroge npm et GitHub. Les retours ouvrent un brouillon. Les tickets GitHub sont publics. Les modèles distants reçoivent le contexte choisi et peuvent être payants."]})
+const items080={book:7,pencil:3}
+let inCart080=new Set(Object.keys(items080)),patched080=false,amount080=10
+function calc080(){return [...inCart080].reduce((n,k)=>n+items080[k],0)}
+function draw080(){
+ if(patched080)amount080=calc080()
+ for(const key of Object.keys(items080)){
+ const b=$(key),has=inCart080.has(key)
+ b.textContent=t(has?'removeItem':'addItem')
+ b.setAttribute('aria-label',b.textContent+' · '+t(key))
+ b.parentElement.classList.toggle('out',!has)
+ }
+ $('amount080').textContent='$'+amount080+'.00'
+ $('expect080').textContent=amount080===calc080()?'':t('expected')+' $'+calc080()+'.00'
+ $('patch080').disabled=patched080
+ $('patch080').textContent=t(patched080?'fixed':'patch')
+}
+for(const key of Object.keys(items080))$(key).onclick=()=>{
+ if(inCart080.has(key))inCart080.delete(key)
+ else{inCart080.add(key);amount080=calc080()}
+ draw080()
+}
+$('patch080').onclick=()=>{patched080=true;draw080()}
+$('restart080').onclick=()=>{inCart080=new Set(Object.keys(items080));patched080=false;amount080=10;draw080()}
+
+function localize(v){
+ lang=langs.includes(v)?v:'en'
+ document.documentElement.lang=lang
+ $('language').value=lang;$('language').setAttribute('aria-label',t('lang'))
+ document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t))
+ draw080();document.title='Novyx 0.9.0 · '+t('title')+' '+t('accent')
+ document.querySelector('meta[name=description]').content=t('lead')
+ $('enterDemo').setAttribute('aria-label',t('sendDemo'))
+ $('task').textContent='/agent '+t('prompt')+' (index.html, style.css, app.js)'
+ $('error').textContent='';reportLine='';previewIcon();waveSettings();sync();counts()
+}
+
+$('language').onchange=e=>{localize(e.target.value);try{localStorage.setItem('novyx-lang',lang);if(location.search.includes('lang='))history.replaceState(null,'',location.pathname+location.hash)}catch{}};let saved;try{saved=localStorage.getItem('novyx-lang')}catch{}size();localize(new URLSearchParams(location.search).get('lang')||saved||'en');if(location.protocol==='file:'){ $('stars').parentElement.style.display='none';$('downloads').parentElement.textContent='npm ↗' }else{window.addEventListener('load',()=>sources.forEach(metric),{once:true})}
 document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{let text=$(b.dataset.copy);try{await navigator.clipboard.writeText(text.textContent);b.firstElementChild.textContent=t('copied')}catch{const r=document.createRange();r.selectNodeContents(text);const s=getSelection();s.removeAllRanges();s.addRange(r);b.firstElementChild.textContent=t('manual')}setTimeout(()=>b.firstElementChild.textContent=t('copy'),1800)});
 
 $('report').oninput=()=>$('error').textContent='';$('report').onsubmit=e=>{e.preventDefault();const msg=$('details').value.trim(),os=$('os').value.trim();if(msg.length<5||/(sk-|ghp_|github_pat_|AIza|npm_|Bearer\s+|-----BEGIN .*PRIVATE KEY)/i.test(msg+' '+os)){$('error').textContent=t('error');return}const u=new URL('https://github.com/artemrecomendac-collab/novyxai/issues/new');u.searchParams.set('title','['+$('topic').selectedOptions[0].textContent+'] '+msg.split('\n')[0].slice(0,60));u.searchParams.set('body',msg+'\n\n'+os);window.open(u.href,'_blank','noopener,noreferrer')};
