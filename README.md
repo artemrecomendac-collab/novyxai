@@ -1,14 +1,12 @@
 <div align="center">
 
-# Novyx
-
-**An AI coding assistant for your terminal**
+![Novyx. A coding agent for your terminal.](docs/media/novyx.svg)
 
 [![npm](https://img.shields.io/npm/v/novyxai?label=npm&color=12634a)](https://www.npmjs.com/package/novyxai)
 [![Node.js 22.18+](https://img.shields.io/badge/Node.js-22.18%2B-243633)](https://nodejs.org/)
 [![MIT](https://img.shields.io/badge/license-MIT-12634a)](LICENSE)
 
-[Interactive demo](https://novyxai.pulseone.top/#demo) · [Quick start](#quick-start) · [Build from source](#build-from-source) · [Command guide](cli/README.md) · [Русский](cli/README.md#руководство-на-русском)
+[Interactive demo](https://novyxai.pulseone.top/#demo) · [Quick start](#quick-start) · [Roadmap](ROADMAP.md) · [Build from source](#build-from-source) · [Command guide](cli/README.md) · [Русский](cli/README.md#руководство-на-русском)
 
 </div>
 
@@ -16,7 +14,7 @@ Give Novyx a task in plain language. Review the plan, inspect the diff and decid
 
 ## What changed in 0.9.0
 
-Novyx checks JavaScript, JSON and inline scripts before writing them. If a check fails, the agent can repair the draft within your budget and rerun the original checks. A test run that finds no tests is reported as incomplete.
+Novyx checks JavaScript, JSON and inline scripts before writing them. If a check fails, the agent can repair the draft within your budget and rerun the original checks. Novyx flags recognized zero-test summaries as incomplete.
 
 Try `novyxai --check-browser` to verify a local button click without sending a prompt. [Read the changelog](CHANGELOG.md).
 
@@ -34,18 +32,17 @@ For a global install, run `npm install -g novyxai` and then `novyxai`. On Window
 - **Cloud** · Use `/connect` with Gemini, OpenRouter, OpenAI, Anthropic, Groq or DeepSeek. Model features and charges vary by provider.
 - **Language** · English is the default. Switch with `/lang ru` or `/lang en`.
 
-## Build from source
+## Watch a repair
 
-Run the 0.9.0 source with Node.js 22.18 or newer.
+A notebook costs $7 and a pencil costs $3. The first draft returns $7 for both. Novyx sends the failed assertion to the developer step, applies a correction and runs the same test again.
 
-```sh
-git clone https://github.com/artemrecomendac-collab/novyxai.git
-cd novyxai/cli
-npm ci --ignore-scripts
-mkdir playground
-cd playground
-node ../cli.ts
-```
+![Cart total fails at 7 instead of 10. One repair passes the unchanged test.](docs/media/repair.gif)
+
+[Watch the 20-second walkthrough](docs/launch/novyx.mp4) · [Read the example](examples/cart/demo.mjs)
+
+This offline replay uses scripted model replies and approvals. Novyx runs the edits and Node tests in a temporary folder. To reproduce it from the repository root after installing dependencies, run `node examples/cart/demo.mjs`.
+
+## Try a task with your model
 
 ### Build a tiny store
 
@@ -91,6 +88,19 @@ A completed generation does not guarantee a working application. If a browser ca
 Each session starts in `/access ask`. Use `/access project` for automatic web edits, syntax checks and isolated browser tests. Use `/access full` only in trusted projects. Generated programs and commands can access the network and change files anywhere your account can. Undo cannot reverse command side effects.
 
 Cloud requests can include prompts, project paths, source code and diagnostics. Approved images can contain sensitive metadata. Keep credentials and private data out of your prompts and files. See the [session permissions guide](cli/README.md#session-permissions).
+
+## Build from source
+
+Run the 0.9.0 source with Node.js 22.18 or newer.
+
+```sh
+git clone https://github.com/artemrecomendac-collab/novyxai.git
+cd novyxai/cli
+npm ci --ignore-scripts
+mkdir playground
+cd playground
+node ../cli.ts
+```
 
 ## Contributing
 
