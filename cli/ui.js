@@ -48,7 +48,7 @@ export function createUI(rl, stdin, stdout, enabled,tr=s=>s,lang=()=> 'en'){
   get mode(){return modes[mode]},
   banner(cwd){
    view.open(cwd)
-   if(!enabled){write('Novyx / 0.9.0\n'+cwd+'\n');return}
+   if(!enabled){write('Novyx / 0.10.0\n'+cwd+'\n');return}
    const logo=[
     '##  #  ###  #   # #   # #   #',
     '# # # #   # #   #  # #   # # ',
@@ -56,7 +56,7 @@ export function createUI(rl, stdin, stdout, enabled,tr=s=>s,lang=()=> 'en'){
     '#  ##  ###    #     #    # # '
    ]
    if(width()>38)logo.forEach((line,i)=>write(color([194,157,121,79][i],'  '+line.replace(/#/g,'█'))+'\n'))
-   write('\n'+violet('  Novyx  /  0.9.0')+'\n'+blue(fit('  '+cwd,width()))+'\n')
+   write('\n'+violet('  Novyx  /  0.10.0')+'\n'+blue(fit('  '+cwd,width()))+'\n')
    write(light('  /agent')+' задача   '+light('/checkpoints')+' история правок\n')
    write(light('  /connect')+' подключить API   '+light('/disconnect')+' удалить ключ\n')
    write(light('  Tab')+' режим   '+light('/pick')+' модель   '+light('/help')+' команды\n')

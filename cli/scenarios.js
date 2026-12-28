@@ -6,6 +6,7 @@ export const scenarioPrompt = [
  'Omit value for click, visible, hidden. Use an integer for count and a string otherwise.',
  'Use simple CSS from these files. Match one element except count. Only :first-child, :last-child, :nth-child(N) are allowed. No scripts or XPath.',
  'Each scenario needs a user action and a final assertion of its effect. To test an initial list, search then clear and verify the restored list. Check panel contents and totals after cart edits, not just badges or input echo.',
+ 'After the last interaction assert a result that differs from before it. For search, verify a changed product count or an item disappearing. Never just read back the value you typed.',
  'Example: [{"name":"[1] Search","steps":[{"action":"fill","selector":"#search","value":"pen"},{"action":"count","selector":".item","value":1},{"action":"contains","selector":".item","value":"Pen"}]}]'
 ].join(' ')
 
@@ -118,6 +119,7 @@ function probe(element,mode){
   if(mode==='action'&&(node.inert||node.getAttribute('aria-disabled')==='true'))return 'disabled element or parent'
  }
  if(mode==='action'&&(element.matches(':disabled')||getComputedStyle(element).pointerEvents==='none'))return 'disabled or pointer-events:none'
+ if(mode==='baseline')return ''
  const r=element.getBoundingClientRect()
  const x=Math.max(0,r.left),y=Math.max(0,r.top)
  const w=Math.min(innerWidth,r.right)-x,h=Math.min(innerHeight,r.bottom)-y
@@ -145,17 +147,21 @@ async function ready(locator,mode,signal){
  }
 }
 
-async function matches(locator,{action,value}){
+async function matches(locator,{action,value},baseline=false){
  if(action==='count'){
   const rendered=await locator.evaluateAll(nodes=>nodes.filter(n=>n.getClientRects().length&&n.checkVisibility({opacityProperty:true,visibilityProperty:true})).length)
   return rendered===value
  }
  let visible=await locator.isVisible()
+ // Off-screen content is still present. Do not treat a scroll as a state change.
+ if(action==='hidden')return !visible||Boolean(await locator.evaluate(probe,'baseline',{timeout:900}))
  if(visible){
-  if(action!=='hidden')await locator.scrollIntoViewIfNeeded({timeout:900})
-  visible=!await locator.evaluate(probe,'read',{timeout:900})
+  if(baseline)visible=!await locator.evaluate(probe,'baseline',{timeout:900})
+  else{
+   await locator.scrollIntoViewIfNeeded({timeout:900})
+   visible=!await locator.evaluate(probe,'read',{timeout:900})
+  }
  }
- if(action==='hidden')return !visible
  if(!visible||action==='visible')return visible
  if(action==='value')return await locator.inputValue({timeout:500})===value
  const actual=compact(await locator.innerText({timeout:500}))
@@ -163,6 +169,9 @@ async function matches(locator,{action,value}){
 }
 
 export async function runScenario(page,scenario,signal){
+ const last=scenario.steps.findLastIndex(s=>inputs.has(s.action))
+ const results=scenario.steps.slice(last+1)
+ const changed=new Set()
  for(const [index,step] of scenario.steps.entries()){
   signal.throwIfAborted()
   const {action,selector,value}=step
@@ -170,6 +179,16 @@ export async function runScenario(page,scenario,signal){
   const opts={timeout:1800}
   try{
    if(inputs.has(action))await ready(locator,'action',signal)
+   if(index===last){
+    for(const expected of results){
+     signal.throwIfAborted()
+     if(expected.action==='value'&&scenario.steps.some(s=>
+      (s.action==='fill'||s.action==='select')&&s.selector===expected.selector&&s.value===expected.value))continue
+     try{
+      if(!await matches(page.locator('css='+expected.selector),expected,true))changed.add(expected)
+     }catch{signal.throwIfAborted()} // An ambiguous baseline cannot prove a change.
+    }
+   }
    if(action==='click'){
     await locator.click(opts)
     await ready(locator,'expanded',signal)
@@ -190,4 +209,6 @@ export async function runScenario(page,scenario,signal){
    throw Error(scenario.name+' step '+(index+1)+' '+action+' '+selector+' — '+e.message.split('\n')[0])
   }
  }
+ // All assertions passed. They may still describe the initial page.
+ return {confirmed:changed.size>0}
 }

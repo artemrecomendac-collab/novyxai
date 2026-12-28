@@ -30,6 +30,14 @@ try{
  assert(!good.incomplete)
  assert.deepEqual(good.screenshots.map(s=>s.width),[1280,390])
  assert.ok(good.screenshots.every(s=>s.data.startsWith('/9j/')&&s.data.length<=409600))
+ fs.writeFileSync(js,`document.body.innerHTML='<input id="query"><output id="result">2</output>';
+ if(innerWidth>600)document.querySelector('#query').oninput=()=>document.querySelector('#result').textContent='1';
+ else document.querySelector('#result').textContent='1'`)
+ const search=[{name:'Search',steps:[{action:'fill',selector:'#query',value:'book'},{action:'value',selector:'#query',value:'book'},{action:'text',selector:'#result',value:'1'}]}]
+ const partial=await checkSite(html,AbortSignal.timeout(35000),undefined,search)
+ assert.equal(partial.incomplete,true,partial.log)
+ assert.match(partial.log,/390px/)
+ assert.doesNotMatch(partial.log,/1280px/)
  fs.writeFileSync(js,`document.body.innerHTML='<button id="add" aria-controls="cart" aria-expanded="false">Add</button><div style="opacity:0;pointer-events:none"><output id="cart">1</output></div>';
  document.querySelector("#add").onclick=e=>e.target.setAttribute("aria-expanded","true")`)
  const invisible=await checkSite(html,AbortSignal.timeout(35000),undefined,checks)

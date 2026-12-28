@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.0 (unreleased)
+
+- Browser Tester checks whether an expected result changed after the final action. An unchanged result or a field echo alone leaves the scenario unconfirmed.
+- Report which viewport lacks evidence. A working desktop search can no longer hide a static mobile result in the regression fixture.
+- See [benchmark notes](BENCHMARK.md) for test coverage and limitations.
+
 ## 0.9.0
 
 - Check JavaScript, JSON and inline HTML scripts before Agent or /edit writes a file. Code mode also checks supported fenced blocks.

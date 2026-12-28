@@ -115,7 +115,7 @@ export async function checkSite(name,outerSignal,driver,scenarios=[],capture=fal
   browser=readyBrowser||await startBrowser(signal,lang,driver)
   signal.throwIfAborted()
   signal.addEventListener('abort',stop,{once:true})
-  const errors=new Set()
+  const errors=new Set(),unconfirmed=new Set()
   const screenshots=[],visual=[]
   const fail=s=>{if(errors.size<12)errors.add(clean(s).slice(0,260))}
   const url=origin+'/'+encodeURIComponent(path.posix.basename(name))
@@ -173,7 +173,8 @@ export async function checkSite(name,outerSignal,driver,scenarios=[],capture=fal
     }
     if(scenario){
      try{
-      await runScenario(page,scenario,signal)
+      const evidence=await runScenario(page,scenario,signal)
+      if(!evidence.confirmed)unconfirmed.add(width+'px · '+scenario.name)
       await layout()
       const after=await page.evaluate(visualAudit)
       for(const issue of after?.errors||[])fail('Visual · '+width+'px after '+scenario.name+' · '+issue)
@@ -187,6 +188,9 @@ export async function checkSite(name,outerSignal,driver,scenarios=[],capture=fal
   signal.throwIfAborted()
   const images={...(capture?{screenshots}:{}),...(visual.length?{visual}:{})}
   if(errors.size)return {ok:false,log:[...errors].join('\n'),...images}
+  if(unconfirmed.size)return {ok:true,incomplete:true,log:(lang==='ru'
+   ?'Изменение после последнего действия не подтверждено. Проверьте результат, а не введённое значение. '
+   :'No verified change after the last action. Check an outcome beyond input echo. ')+[...unconfirmed].join(', '),...images}
   if(!scenarios.length)return {ok:true,incomplete:true,log:'Desktop + mobile layout OK · interactions not checked',...images}
   return {ok:true,log:'Desktop + mobile · '+scenarios.length+' scenario(s) passed on both widths',...images}
  }catch(e){

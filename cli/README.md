@@ -1,6 +1,10 @@
-# Novyx 0.9.0
+# Novyx 0.10.0 (development)
 
 Novyx is a terminal coding assistant for local and cloud models. Use `npx novyxai` for the published release or `node cli.ts` in this source folder to run from source with Node.js 22.18+.
+
+### Browser evidence in 0.10.0
+
+Each interaction scenario needs at least one final assertion that was false before its last action. A search field echoing the entered value, a static success message or an already empty list cannot confirm behavior on its own. Check the filtered rows or changed total. An unchanged outcome is marked incomplete, even for a correct no-op. Both viewport sizes must pass. These checks do not establish causality.
 
 ### Changes in 0.9.0
 

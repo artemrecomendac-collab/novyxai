@@ -41,7 +41,7 @@ function logAgent(s:string){
   for(const l of clean(s).split('\n'))console.log(paint(/^.{10}\+ /.test(l)?120:/^.{10}- /.test(l)?210:153,l))
  }else info(s)
 }
-const help=`Novyx 0.9.0 · novyxai
+const help=`Novyx 0.10.0 · novyxai
 Установка: npm install -g novyxai
 Запуск: novyxai или npx novyxai
 Режим без оформления: novyxai --plain

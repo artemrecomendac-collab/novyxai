@@ -26,7 +26,7 @@ export function recall(){
   }
  }
 }
-export const EnglishHelp=`Novyx 0.9.0 · novyxai
+export const EnglishHelp=`Novyx 0.10.0 · novyxai
 Install · npm install -g novyxai
 Run · novyxai or npx novyxai
 Plain text · novyxai --plain

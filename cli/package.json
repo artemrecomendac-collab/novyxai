@@ -7,7 +7,7 @@
     "directory": "cli"
   },
   "homepage": "https://novyxai.pulseone.top/",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "description": "Novyx terminal coding assistant with local and cloud model support",
   "type": "module",
   "engines": {
@@ -60,7 +60,7 @@
     "verify": "node verify-release.js",
     "prepublishOnly": "npm run verify",
     "prepack": "node build.js",
-    "test": "node startup.test.js && node checks.ts && node ui.test.js && node api.test.js && node response.test.js && node agent.test.js && node session.test.js && node launch.test.js && node experience.test.js && node limits.test.js && node storage.test.js && node parallel.test.js && node build.js && node locale.test.js && node integration.test.js && node dist/novyxai.js --help && node next.test.js && node project.test.js && node scenarios.test.js && node intelligence.test.js && node contracts.test.js && node vision.test.js && node quality.test.js && node studio.test.js && node debug.test.js && node access.test.js && node browser-launch.test.js && node scenarios071.test.js && node repair071.test.js && node context080.test.js && node patch080.test.js && node visual080.test.js && node reference080.test.js && node gate090.test.js"
+    "test": "node startup.test.js && node checks.ts && node ui.test.js && node api.test.js && node response.test.js && node agent.test.js && node session.test.js && node launch.test.js && node experience.test.js && node limits.test.js && node storage.test.js && node parallel.test.js && node build.js && node locale.test.js && node integration.test.js && node dist/novyxai.js --help && node next.test.js && node project.test.js && node scenarios.test.js && node evidence.test.js && node intelligence.test.js && node contracts.test.js && node vision.test.js && node quality.test.js && node studio.test.js && node debug.test.js && node access.test.js && node browser-launch.test.js && node scenarios071.test.js && node repair071.test.js && node context080.test.js && node patch080.test.js && node visual080.test.js && node reference080.test.js && node gate090.test.js"
   },
   "dependencies": {
     "playwright-core": "^1.56.0"

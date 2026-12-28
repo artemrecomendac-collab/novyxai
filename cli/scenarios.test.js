@@ -89,6 +89,22 @@ try{
  assert.equal(closed,8)
  assert.equal(shots,0)
  blocked=false
+ assert(!good.incomplete,good.log)
+ // A matching result already on screen cannot prove the last action worked.
+ for(const weak of [
+  plan(step('fill','#search','book'),step('value','#search','book')),
+  plan(click,step('visible','#cart')),
+  plan(click,step('hidden','.empty')),
+  plan(click,step('count','.item',0)),
+  plan(step('press','#search','Enter'),step('text','#cart','0')),
+  plan(click,result,step('fill','#search','x'),result)
+ ]){
+  const weakResult=await verify(weak)
+  assert.equal(weakResult.incomplete,true,weakResult.log)
+  assert.match(weakResult.log,/1280px.*390px/)
+ }
+ const realChange=await verify(plan(step('fill','#search','book'),click,result))
+ assert.ok(realChange.ok&&!realChange.incomplete,realChange.log)
  const captured=await checkSite(page,AbortSignal.timeout(10000),driver,[...plan(click,result),...actions],true)
  assert.equal(shots,2)
  assert.deepEqual(captured.screenshots,[1280,390].map(width=>({width,data:'dGVzdA=='})))
