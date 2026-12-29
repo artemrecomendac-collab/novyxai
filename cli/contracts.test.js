@@ -44,3 +44,6 @@ assert.deepEqual(pageFindings('plain text',salesTask),[])
 assert.deepEqual(pageFindings('<html><script src="app.js"></script></html>',''),[])
 const dead='<html><button data-action="add">Add</button><button data-action="sign">Sign</button><script>if(el.dataset.action==="add")add()</script></html>'
 assert.match(pageFindings('```html\n'+dead+'\n```','').join(' '),/handler found for sign/)
+for(const task of ['Set input #fff background','Set background #abcd button','Фон кнопка #ffeedd','Color #EEFFAA88 input'])
+ assert.deepEqual(controls('<input>',task),{errors:[],warnings:[]})
+assert.equal(controls('<input>','Use input #add').warnings.length,1)

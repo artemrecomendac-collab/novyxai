@@ -37,7 +37,12 @@ export function requestedIds(task=''){
  for(const clause of task.split(/[.!?;\n]+/)){
   if(/\b(?:remove|replace|rename|delete|without|instead|avoid|from|not)\b|удал|замен|переимен|вместо|без\s/iu.test(clause))continue
   for(const m of clause.matchAll(/(?:^|\s)(?:(?:input|button|select|output|form|dialog|поле|кнопка|список)\s+#([a-z_][\w-]*)|#([a-z_][\w-]*)\s+(?:input|button|select|output|form|dialog)(?![\w-]))/giu)){
-   ids.add('#'+(m[1]||m[2]))
+   const id=m[1]||m[2]
+   if(/^(?:[a-f\d]{3,4}|[a-f\d]{6}|[a-f\d]{8})$/i.test(id)){
+    const nearby=clause.slice(Math.max(0,m.index-32),m.index+m[0].length+32)
+    if(/\b(?:background|color|colour|border|fill|stroke|text-color)\b|цвет|фон|заливк|границ/iu.test(nearby))continue
+   }
+   ids.add('#'+id)
    if(ids.size===12)return [...ids]
   }
  }

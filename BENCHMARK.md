@@ -58,3 +58,19 @@ Five fresh Gemini 3.5 Flash-Lite single responses were saved using the Novyx Cha
 | Notes | Not run | Not run | No response saved |
 
 The run stopped before notes and a separate multi-file generation. No ranking follows from these results. Later code changes detected the missing ID and unhandled actions in the original answers. Offline replay used a scripted correction for the dashboard and extracted the shop's CSS and JS into separate files to exercise the multi-file pipeline. Neither replay is a fresh model result.
+
+## Four-file browser pilot
+
+Two independent projects per build. The shop must support search, grouped cart quantities, removal and reload. The sales dashboard must validate input, keep months separate and persist additions and deletions. Both use four local files. Each project gets a separate model context without access to other answers or the scoring code.
+
+Use a fresh scratch directory as the working directory. Build each revision with node build.js in its cli directory first. Run the same benchmark/request.mjs harness against each revision's dist directory, choosing ash and elm for the baseline and pine and oak for the candidate. For each ID, run node PATH_TO_REQUEST.mjs ID to obtain q1.json. Supply only the system and data fields to the model. Save the raw response as r1.txt, then repeat until DONE. The harness regenerates agent state from prior replies. It never runs model-authored shell commands. Use only synthetic tasks. Review generated files before browser execution.
+
+Run node PATH_TO_PROJECTS.js SCRATCH_DIRECTORY with Playwright Core and a supported browser installed. Results are stored in results.json. Each row requires all four assets, a clean script console for uncaught exceptions, no horizontal overflow at checked states, and every interaction in the scenario. Stop at the first assertion failure per viewport. A mobile viewport is a size simulation. This test does not rate aesthetics or actual device speed.
+
+### 2026-12-29 generation
+
+Baseline 863b7ac and candidate a32cc5c each used two independent Codex subagents as model adapters for Novyx runAgent. One plan and four file responses per project, no repairs. No Gemini calls. The browser scorer runs independently of the agent. This is a small pilot without repeated samples, actual API cost data or a timing comparison.
+
+Both static validators accepted all four originals and rejected all four copies with data.js missing. For a separate set of four copies, the required query or month ID was renamed consistently in code and markup. The candidate flagged all four, the baseline flagged none. These injected defects assess detection only. A separate CSS color false warning was found and corrected after the baseline comparison.
+
+All eight project/viewport combinations passed the six browser checkpoints each. Baseline and candidate each scored 4/4. This sample shows no measured improvement in initial task completion. Selector defect detection improved in the controlled comparison above.
