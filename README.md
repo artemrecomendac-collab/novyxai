@@ -44,6 +44,8 @@ A notebook costs $7 and a pencil costs $3. The first draft returns $7 for both. 
 
 ![Cart total fails at 7 instead of 10. One repair passes the unchanged test.](docs/media/repair.gif)
 
+[Try the five-minute field test](docs/launch/pilot.md) · [Watch the 0.10.0 HTML check](docs/launch/novyx-010.mp4)
+
 [Watch the 20-second walkthrough](docs/launch/novyx.mp4) · [Read the example](examples/cart/demo.mjs)
 
 This offline replay uses scripted model replies and approvals. Novyx runs the edits and Node tests in a temporary folder. To reproduce it from the repository root after installing dependencies, run `node examples/cart/demo.mjs`.
