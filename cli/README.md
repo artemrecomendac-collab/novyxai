@@ -1,10 +1,14 @@
-# Novyx 0.10.0 (development)
+# Novyx 0.10.0
 
 Novyx is a terminal coding assistant for local and cloud models. Use `npx novyxai` for the published release or `node cli.ts` in this source folder to run from source with Node.js 22.18+.
 
 ### Browser evidence in 0.10.0
 
 Each interaction scenario needs at least one final assertion that was false before its last action. A search field echoing the entered value, a static success message or an already empty list cannot confirm behavior on its own. Check the filtered rows or changed total. An unchanged outcome is marked incomplete, even for a correct no-op. Both viewport sizes must pass. These checks do not establish causality.
+
+For example, ask Novyx to filter a catalog of pens and notebooks. A useful check searches for a pen and confirms that the notebook disappears. Use `novyxai --check-browser` for the local browser setup check.
+
+Browser scenarios support arithmetic keys. Novyx also flags likely missing button handlers and renamed controls in standalone HTML. These are static hints. Dynamic interfaces still need interaction tests. Token Saver omits repeated excerpts when the same file content is already included.
 
 ### Changes in 0.9.0
 

@@ -2,7 +2,10 @@
 
 The next milestone is a first task someone can reproduce and verify. These are proposals, with no fixed release dates.
 
-## Available in 0.9.0
+## In 0.10.0
+
+- Browser checks distinguish a changed result from an unchanged screen or simple input echo.
+- Standalone HTML checks flag likely missing event handlers and renamed controls.
 
 - Local Ollama and cloud connections, task budgets and reviewable edits.
 - Syntax checks on supported drafts and bounded repair attempts.

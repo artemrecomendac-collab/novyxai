@@ -1,14 +1,14 @@
 # Changelog
 
-## 0.10.0 (unreleased)
+## 0.10.0
 
 - Check explicitly requested control IDs in single-page Agent tasks. Flag likely renames and warn about unverified dynamic controls.
 - Report possible missing event handlers and control IDs in standalone HTML answers.
-
 - Browser Tester checks whether an expected result changed after the final action. An unchanged result or a field echo alone leaves the scenario unconfirmed.
 - Report which viewport lacks evidence. A working desktop search can no longer hide a static mobile result in the regression fixture.
 - Test arithmetic keyboard input and read independent pre-action assertions concurrently.
 - Avoid duplicate team excerpts when Token Saver already supplies the same text from the same file.
+- Ignore common hexadecimal color references when interpreting control IDs.
 - Give numeric tasks specific guidance on fractional inputs and zero handling.
 - See [benchmark notes](BENCHMARK.md) for test coverage and limitations.
 

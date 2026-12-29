@@ -12,9 +12,15 @@
 
 Give Novyx a task in plain language. Review the plan, inspect the diff and decide what runs on your machine. Use an installed Ollama model or connect a cloud provider.
 
-## What changed in 0.9.0
+## What changed in 0.10.0
 
-Novyx checks JavaScript, JSON and inline scripts before writing them. If a check fails, the agent can repair the draft within your budget and rerun the original checks. Novyx flags recognized zero-test summaries as incomplete.
+A search box can accept text while the product list stays frozen. Novyx now checks whether the expected result changed after the last action. If search works on desktop but the mobile result was already on screen, Novyx marks the scenario incomplete and reports the affected width.
+
+- Test keyboard input with digits, decimal points and arithmetic operators.
+- Spot likely control ID mismatches and missing button handlers in standalone HTML answers.
+- Keep shared code excerpts out of duplicate agent messages with Token Saver.
+
+[See the browser tests and their limits](BENCHMARK.md) · [Release notes](CHANGELOG.md)
 
 Try `novyxai --check-browser` to verify a local button click without sending a prompt. [Read the changelog](CHANGELOG.md).
 
@@ -91,7 +97,7 @@ Cloud requests can include prompts, project paths, source code and diagnostics. 
 
 ## Build from source
 
-Run the 0.9.0 source with Node.js 22.18 or newer.
+Run the 0.10.0 source with Node.js 22.18 or newer.
 
 ```sh
 git clone https://github.com/artemrecomendac-collab/novyxai.git
